@@ -12,6 +12,7 @@ check: test
 verify: check
 	$(PYTHON) -c 'import sqlcipher3.dbapi2, mcp.server'
 	$(PYTHON) -m tools.exercise --encrypted
+	$(PYTHON) -m tools.readers_lab
 	$(PYTHON) -m tools.https_lab
 https-test:
 	$(PYTHON) -m tools.https_lab

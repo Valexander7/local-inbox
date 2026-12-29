@@ -110,6 +110,10 @@ Restoring marks pending drafts stale, reserved simulations unknown and sources i
 
 For a future live pilot, set a retention and backup target with the owner. A daily encrypted snapshot implies up to 24 hours of local changes at risk apart from upstream replay. Rehearse recovery before upgrades and at least quarterly if running continuously. The actual recovery time is unmeasured. No automated backup or deletion is enabled by this prototype.
 
+## Local source archive
+
+A local release can be generated once from a clean Git checkout with `python3 -m tools.release`. It checks the tracked file list and each byte in the ZIP before writing the archive and SHA-256 file under `dist`. It refuses to overwrite an existing version. From that directory, run `shasum -a 256 -c local-inbox-0.1.0.zip.sha256` to compare a local copy. A checksum detects a changed copy but does not authenticate the publisher. The archive omits the virtual environment, binaries, databases and any secrets. Install from the locked source after extraction. Keep the recovery secret separate from source and data backups.
+
 ## Upgrade and rollback
 
 1. Identify the current release and lock checksums. Read provider release notes and the open-source notices. Recheck terms, scopes and any changing business eligibility. Do not upgrade a live bridge on a production account first.

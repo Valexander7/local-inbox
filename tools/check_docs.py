@@ -90,6 +90,12 @@ def main():
     evidence = DOCS / "evidence"
     for f in evidence.glob("*.json"):
         json.loads(f.read_text())
+    readers = json.loads((evidence / "readers.json").read_text())["readers"]
+    check(len(readers) == 5, "missing reader")
+    for row in readers:
+        check(row["observed"] == row["expected"] == row["replays_suppressed"] == 100, "reader coverage")
+        check(row["recovered"] == row["forced_interruptions"] == 5, "reader reconnect")
+        check(row["missing"] == row["unexpected"] == 0, "reader discrepancies")
     for f in [*evidence.glob("paced*.json"), evidence / "burst.json"]:
         stats = json.loads(f.read_text())
         check(

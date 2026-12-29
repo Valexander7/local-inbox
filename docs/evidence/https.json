@@ -1,0 +1,1 @@
+{"transport": "TLS on loopback", "data": "synthetic", "get_requests": 24, "verified": ["trusted local certificate", "rejected untrusted certificate", "two SMS pages", "Android preview", "429 delay", "truncated response", "503 recovery", "redirect refused", "authentication pause"], "mutations": 0, "stored": 3}

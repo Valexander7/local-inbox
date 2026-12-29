@@ -44,7 +44,7 @@ One UTF-8 JSON object per line, with a trailing newline. Each request receives o
 | Operation | Request fields after `v` and `op` | Result and rule |
 |---|---|---|
 | `status` | None | Scope-visible source health, permissions and local change watermark. History is never marked complete. |
-| `chats` | Optional `limit`, `cursor` | Stable conversation ID, source, label, remote room or peer, count and revision. No automatic low-priority or archive suppression. |
+| `chats` | Optional `limit`, `cursor` | Stable conversation ID, source, label, remote room or peer, count and revision. No automatic low-priority or archive suppression. The readers cannot establish upstream archive or mute state. |
 | `read` | `chat`, optional `limit`, `cursor` | Newest first. Includes direction, UTC time, form, remote ID and revision. No read receipt. |
 | `search` | `query`, optional `chat`, `limit`, `cursor` | Case-folded literal substring. Withheld messages do not match. An empty page never proves absence upstream. |
 | `delta` | Optional `after`, `limit` | Stable sequence of changed references. Keep the returned `after` only once processed. Continue while `more` is true. |
@@ -63,7 +63,7 @@ Install the optional [locked dependencies](../requirements-mcp.lock) in the proj
 
 Six tools are discoverable by default. They are `inbox_status`, `inbox_chats`, `inbox_read`, `inbox_search`, `inbox_delta` and `inbox_drafts`. Only a draft-enabled launch registers `inbox_draft`. The server makes no model calls itself. Client software can send tool outputs elsewhere, so account authorization and model data clearance must come first.
 
-A private agent session starts with zero conversations. A trusted owner-side launcher must pass `--allow-chat` once per approved conversation and unlock the process separately from its stdio stream. Do not pass a vault secret to an AI, a system prompt or an MCP configuration file. The same restrictions apply to the simple line protocol. A third-party client with arbitrary terminal access to the same user is outside the scope of this boundary.
+A private agent session starts with zero conversations. Its coverage response omits account-wide message and activity counters. Sequence references remain opaque positions and may have gaps. A trusted owner-side launcher must pass `--allow-chat` once per approved conversation and unlock the process separately from its stdio stream. Do not pass a vault secret to an AI, a system prompt or an MCP configuration file. The same restrictions apply to the simple line protocol. A third-party client with arbitrary terminal access to the same user is outside the scope of this boundary.
 
 ## Fit with JohnOS
 

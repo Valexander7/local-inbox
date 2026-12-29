@@ -141,7 +141,22 @@ class API:
                     sorted(self.policy.allowed),
                 )
             }
-        return health(self.db, sources=names, clock=self.clock)
+        rows = health(self.db, sources=names, clock=self.clock)
+        if self.policy.allowed is None:
+            return rows
+        # One grant may cover only one of many chats. Never return account-wide activity counters.
+        fields = (
+            "name",
+            "kind",
+            "last_ok",
+            "age_seconds",
+            "stale",
+            "state",
+            "error",
+            "retry_at",
+            "warnings",
+        )
+        return [{key: row[key] for key in fields} for row in rows]
 
     def call(self, obj):
         require(

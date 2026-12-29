@@ -10,10 +10,24 @@
 | Desktop | The hidden Mac WebKit view saved one sample draft through the process pipe. A fresh database connection verified its exact text, conversation and state. | No interactive daily-use trial, hardware phone or screen-reader walkthrough. |
 | Permissions and storage | Encrypted files and copies reopened with the correct test secret. The wrong secret failed. Scoped sessions started empty. Credential reuse with a different identity or endpoint was refused. | No audit of the OS, Keychain, backup host or external model provider. No independent security certification. |
 | Integrity under interruption | A separate writer exited mid-transaction. Reopening preserved the original text and cursor. Three simultaneous clients using one request key got a single stored draft. | Power loss, filesystem damage and recovery after losing all secret copies are separate cases. |
-| SMS over HTTPS | 24 loopback GETs exercised two provider pages, Android previews, untrusted TLS, rate limiting, response truncation, server errors, redirects and an authentication pause. Three unique fixture rows remained. | Real cloud ordering, token scopes, mobile history and carrier latency. |
-| Matrix interoperability | Synapse 1.143.0 ran through a temporary local Unix socket. Seven reads included a history page recovering three room-name changes after the requested timeline was limited to one. The subsequent delta was empty. Zero message submissions. | The real server test used room state only. Text, media, edits and redactions were exercised with synthetic client-server payloads. No federation, live encryption or third-party bridge was tested. |
+| [SMS over HTTPS](evidence/https.json) | 24 loopback GETs exercised two provider pages, Android previews, untrusted TLS, rate limiting, response truncation, server errors, redirects and an authentication pause. Three unique fixture rows remained. | Real cloud ordering, token scopes, mobile history and carrier latency. |
+| [Matrix interoperability](evidence/synapse.json) | Synapse 1.143.0 ran through a temporary local Unix socket. Seven reads included a history page recovering three room-name changes after the requested timeline was limited to one. The subsequent delta was empty. Zero message submissions. | The real server test used room state only. Text, media, edits and redactions were exercised with synthetic client-server payloads. No federation, live encryption or third-party bridge was tested. |
 | Business notifications | Signed synthetic events matched Page, business and number identifiers. Changed bytes and sender mismatches failed. | No signed production callback, business approval, long-term replay or independent coverage proof. |
-| Agent protocol | The official MCP client discovered six default tools. An explicit draft grant added exactly one. A subprocess saved and read back the sample. | No change was made to a production agent registry. Client-side retention still needs review. |
+| Agent protocol | The official MCP client discovered six default tools. An explicit draft grant added exactly one. A subprocess saved and read back the sample. Protocol versions 2025-06-18 and 2025-11-25 both negotiated the same read-only tool set. | No change was made to a production agent registry. Client-side retention still needs review. |
+
+## Same test for all five readers
+
+Each parser independently processed 100 distinct synthetic labels, each replayed once. The harness deliberately interrupted the input before every twentieth new record, checked the previous cursor, reopened the encrypted store and advanced a test clock to retry. It compared the retained labels with the full input set. [Machine-readable results](evidence/readers.json)
+
+| Reader | Visible | Replays suppressed | Recovered | Parse and commit p50 / p95 |
+|---|---:|---:|---:|---|
+| Twilio business SMS | 100 of 100 | 100 | 5 of 5 | 0.589 / 0.870 ms |
+| Android SMS preview | 100 of 100 | 100 | 5 of 5 | 0.557 / 0.798 ms |
+| Matrix text | 100 of 100 | 100 | 5 of 5 | 0.625 / 0.909 ms |
+| WhatsApp Business | 100 of 100 | 100 | 5 of 5 | 0.553 / 0.809 ms |
+| Messenger Page | 100 of 100 | 100 | 5 of 5 | 0.528 / 0.883 ms |
+
+No unexpected record appeared. These timings include local parsing and a database transaction on a small test profile. They exclude network transit, webhook collection and the time to reopen storage. Each Android case is still only a preview. Run `python -m tools.readers_lab` in the locked environment to reproduce the experiment.
 
 ## Reliability measurements
 
@@ -37,7 +51,7 @@ python -m tools.exercise --cycles 300 --size 80 --encrypted
 
 ## Validation coverage
 
-The local suite covers account scope, signed bytes, duplicates, timestamps, paging, late messages, changed room names, encrypted placeholders, redactions, retry exhaustion, approval expiry, ambiguous outcomes, wrong secrets, database copies, competing processes, snapshots and stdio tools. The [CI workflow](../.github/workflows/test.yml) is supplied for future repository use. Hosted CI was not invoked. Standard-library runs skip the optional encrypted and MCP cases when those packages are absent.
+The installed project passed 63 automated tests in the combined Python 3.13 environment. The local suite covers account scope, signed bytes, duplicates, timestamps, paging, late messages, changed room names, encrypted placeholders, redactions, retry exhaustion, approval expiry, ambiguous outcomes, wrong secrets, database copies, competing processes, snapshots and stdio tools. The [CI workflow](../.github/workflows/test.yml) is supplied for future repository use. The 29 combined packages also resolved for the Linux x86-64 Python 3.13 target in a package dry run. Hosted CI was not invoked. A clean source export passed the offline tests. The inbox UI was checked at eight viewport sizes in Chromium and WebKit, the report at seven widths. Tests cover keyboard focus, mobile navigation, filtering, individual drafts, empty states, arithmetic and local link structure. The local runs used Playwright Core 1.65.2 with Chromium and 1.58.2 with the available WebKit engine. The CI definition pins 1.65.2 for both. Standard-library runs skip the optional encrypted and MCP cases when those packages are absent.
 
 A real compatibility issue appeared before Synapse could start. The available Mac wheel and prometheus-client 0.27.0 raised a class inheritance error. The [upstream issue](https://github.com/element-hq/synapse/issues/19375) documented the same break. Pinning 0.23.1 in the isolated lab fixed it. This single repair provides no basis for projecting monthly support hours. The test server is isolated and pinned for reproducibility, never recommended as a production deployment.
 

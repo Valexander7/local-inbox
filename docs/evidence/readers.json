@@ -1,0 +1,65 @@
+{
+  "scope": "Synthetic parsing and commit only. Forced interruptions at the reader boundary.",
+  "readers": [
+    {
+      "reader": "twilio",
+      "observed": 100,
+      "expected": 100,
+      "unexpected": 0,
+      "missing": 0,
+      "replays_suppressed": 100,
+      "forced_interruptions": 5,
+      "recovered": 5,
+      "batch_p50_ms": 0.589,
+      "batch_p95_ms": 0.87
+    },
+    {
+      "reader": "smsgate",
+      "observed": 100,
+      "expected": 100,
+      "unexpected": 0,
+      "missing": 0,
+      "replays_suppressed": 100,
+      "forced_interruptions": 5,
+      "recovered": 5,
+      "batch_p50_ms": 0.557,
+      "batch_p95_ms": 0.798
+    },
+    {
+      "reader": "matrix",
+      "observed": 100,
+      "expected": 100,
+      "unexpected": 0,
+      "missing": 0,
+      "replays_suppressed": 100,
+      "forced_interruptions": 5,
+      "recovered": 5,
+      "batch_p50_ms": 0.625,
+      "batch_p95_ms": 0.909
+    },
+    {
+      "reader": "whatsapp-business",
+      "observed": 100,
+      "expected": 100,
+      "unexpected": 0,
+      "missing": 0,
+      "replays_suppressed": 100,
+      "forced_interruptions": 5,
+      "recovered": 5,
+      "batch_p50_ms": 0.553,
+      "batch_p95_ms": 0.809
+    },
+    {
+      "reader": "messenger-page",
+      "observed": 100,
+      "expected": 100,
+      "unexpected": 0,
+      "missing": 0,
+      "replays_suppressed": 100,
+      "forced_interruptions": 5,
+      "recovered": 5,
+      "batch_p50_ms": 0.528,
+      "batch_p95_ms": 0.883
+    }
+  ]
+}

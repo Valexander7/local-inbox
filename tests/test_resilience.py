@@ -185,3 +185,19 @@ class MatrixEdges(Fixture):
         )
         self.assertIn("redacted_edit_hidden", batch["notes"])
         self.assertEqual(self.ask("search", query="Latest text")["items"], [])
+
+
+class ScopeCounts(Fixture):
+    def test_single_grant_never_includes_account_counts(self):
+        from localinbox.api import API, Policy
+
+        self.sync(replace(E, room="!private:sample.invalid", mid="other"))
+        agent = API(self.db, Policy(frozenset({self.ch})), self.clock)
+        result = agent.call({"v": 1, "op": "chats"})
+        self.assertEqual(len(result["result"]["items"]), 1)
+        self.assertFalse(
+            set(result["coverage"][0])
+            & {"received", "changes", "duplicates", "polls", "duration_ms", "failures"}
+        )
+        self.assertIn("stale", result["coverage"][0])
+        self.assertIn("warnings", result["coverage"][0])

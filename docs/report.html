@@ -442,12 +442,12 @@ input{font-size:1.02rem;width:min(185px,100%)}
 <td>Power loss, filesystem damage and recovery after losing all secret copies are separate cases.</td>
 </tr>
 <tr>
-<td>SMS over HTTPS</td>
+<td><a href="evidence/https.json">SMS over HTTPS</a></td>
 <td>24 loopback GETs exercised two provider pages, Android previews, untrusted TLS, rate limiting, response truncation, server errors, redirects and an authentication pause. Three unique fixture rows remained.</td>
 <td>Real cloud ordering, token scopes, mobile history and carrier latency.</td>
 </tr>
 <tr>
-<td>Matrix interoperability</td>
+<td><a href="evidence/synapse.json">Matrix interoperability</a></td>
 <td>Synapse 1.143.0 ran through a temporary local Unix socket. Seven reads included a history page recovering three room-name changes after the requested timeline was limited to one. The subsequent delta was empty. Zero message submissions.</td>
 <td>The real server test used room state only. Text, media, edits and redactions were exercised with synthetic client-server payloads. No federation, live encryption or third-party bridge was tested.</td>
 </tr>
@@ -458,10 +458,59 @@ input{font-size:1.02rem;width:min(185px,100%)}
 </tr>
 <tr>
 <td>Agent protocol</td>
-<td>The official MCP client discovered six default tools. An explicit draft grant added exactly one. A subprocess saved and read back the sample.</td>
+<td>The official MCP client discovered six default tools. An explicit draft grant added exactly one. A subprocess saved and read back the sample. Protocol versions 2025-06-18 and 2025-11-25 both negotiated the same read-only tool set.</td>
 <td>No change was made to a production agent registry. Client-side retention still needs review.</td>
 </tr>
 </tbody></table></div>
+<h2>Same test for all five readers</h2>
+<p>Each parser independently processed 100 distinct synthetic labels, each replayed once. The harness deliberately interrupted the input before every twentieth new record, checked the previous cursor, reopened the encrypted store and advanced a test clock to retry. It compared the retained labels with the full input set. <a href="evidence/readers.json">Machine-readable results</a></p>
+<div class="scroll" role="region" tabindex="0" aria-label="Scrollable comparison"><table>
+<thead>
+<tr>
+<th>Reader</th>
+<th align="right">Visible</th>
+<th align="right">Replays suppressed</th>
+<th align="right">Recovered</th>
+<th>Parse and commit p50 / p95</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Twilio business SMS</td>
+<td align="right">100 of 100</td>
+<td align="right">100</td>
+<td align="right">5 of 5</td>
+<td>0.589 / 0.870 ms</td>
+</tr>
+<tr>
+<td>Android SMS preview</td>
+<td align="right">100 of 100</td>
+<td align="right">100</td>
+<td align="right">5 of 5</td>
+<td>0.557 / 0.798 ms</td>
+</tr>
+<tr>
+<td>Matrix text</td>
+<td align="right">100 of 100</td>
+<td align="right">100</td>
+<td align="right">5 of 5</td>
+<td>0.625 / 0.909 ms</td>
+</tr>
+<tr>
+<td>WhatsApp Business</td>
+<td align="right">100 of 100</td>
+<td align="right">100</td>
+<td align="right">5 of 5</td>
+<td>0.553 / 0.809 ms</td>
+</tr>
+<tr>
+<td>Messenger Page</td>
+<td align="right">100 of 100</td>
+<td align="right">100</td>
+<td align="right">5 of 5</td>
+<td>0.528 / 0.883 ms</td>
+</tr>
+</tbody></table></div>
+<p>No unexpected record appeared. These timings include local parsing and a database transaction on a small test profile. They exclude network transit, webhook collection and the time to reopen storage. Each Android case is still only a preview. Run <code>python -m tools.readers_lab</code> in the locked environment to reproduce the experiment.</p>
 <h2>Reliability measurements</h2>
 <p>The driver creates a known set of Twilio-shaped synthetic IDs with overlapping pages, shuffles their order and repeats some records. It interrupts a request after its first page, verifies that the saved cursor did not move, advances a test clock to the permitted retry time, reopens the encrypted database and submits the same <strong>read</strong>. It checks counts throughout and compares the complete ID sets against a verified backup reopened from disk.</p>
 <div class="scroll" role="region" tabindex="0" aria-label="Scrollable comparison"><table>
@@ -499,7 +548,7 @@ input{font-size:1.02rem;width:min(185px,100%)}
 python -m tools.exercise --cycles 300 --size 80 --encrypted
 </code></pre>
 <h2>Validation coverage</h2>
-<p>The local suite covers account scope, signed bytes, duplicates, timestamps, paging, late messages, changed room names, encrypted placeholders, redactions, retry exhaustion, approval expiry, ambiguous outcomes, wrong secrets, database copies, competing processes, snapshots and stdio tools. The <a href="../.github/workflows/test.yml">CI workflow</a> is supplied for future repository use. Hosted CI was not invoked. Standard-library runs skip the optional encrypted and MCP cases when those packages are absent.</p>
+<p>The installed project passed 63 automated tests in the combined Python 3.13 environment. The local suite covers account scope, signed bytes, duplicates, timestamps, paging, late messages, changed room names, encrypted placeholders, redactions, retry exhaustion, approval expiry, ambiguous outcomes, wrong secrets, database copies, competing processes, snapshots and stdio tools. The <a href="../.github/workflows/test.yml">CI workflow</a> is supplied for future repository use. The 29 combined packages also resolved for the Linux x86-64 Python 3.13 target in a package dry run. Hosted CI was not invoked. A clean source export passed the offline tests. The inbox UI was checked at eight viewport sizes in Chromium and WebKit, the report at seven widths. Tests cover keyboard focus, mobile navigation, filtering, individual drafts, empty states, arithmetic and local link structure. The local runs used Playwright Core 1.65.2 with Chromium and 1.58.2 with the available WebKit engine. The CI definition pins 1.65.2 for both. Standard-library runs skip the optional encrypted and MCP cases when those packages are absent.</p>
 <p>A real compatibility issue appeared before Synapse could start. The available Mac wheel and prometheus-client 0.27.0 raised a class inheritance error. The <a href="https://github.com/element-hq/synapse/issues/19375" target="_blank" rel="noopener noreferrer">upstream issue</a> documented the same break. Pinning 0.23.1 in the isolated lab fixed it. This single repair provides no basis for projecting monthly support hours. The test server is isolated and pinned for reproducibility, never recommended as a production deployment.</p>
 <p>No sustained real-world maintenance rate, production phone behavior, native notification delivery, account recovery, decrypted encrypted-room history, attachment bytes or live sending has been established. The <a href="#roadmap">pilot checklist</a> defines independent validation and a stop rule for each source.</p>
 <footer><a href="#budget">Continue to cost comparison</a><a href="try.html">Open demo</a></footer></article>
@@ -665,7 +714,7 @@ printf &#39;%s&#39; &#39;Sample local draft&#39; | ./linbox draft &quot;$CHAT&qu
 <tr>
 <td><code>chats</code></td>
 <td>Optional <code>limit</code>, <code>cursor</code></td>
-<td>Stable conversation ID, source, label, remote room or peer, count and revision. No automatic low-priority or archive suppression.</td>
+<td>Stable conversation ID, source, label, remote room or peer, count and revision. No automatic low-priority or archive suppression. The readers cannot establish upstream archive or mute state.</td>
 </tr>
 <tr>
 <td><code>read</code></td>
@@ -699,7 +748,7 @@ printf &#39;%s&#39; &#39;Sample local draft&#39; | ./linbox draft &quot;$CHAT&qu
 <h3>MCP option</h3>
 <p>Install the optional <a href="../requirements-mcp.lock">locked dependencies</a> in the project environment. Run <code>./linbox demo</code> once. A local MCP host can launch the absolute path to <code>linbox</code> with one argument, <code>mcp</code>. Add <code>--permit-drafts</code> only for a draft-capable session. This is a <a href="https://modelcontextprotocol.io/specification/latest/basic/transports" target="_blank" rel="noopener noreferrer">stdio transport</a>, with no network listener.</p>
 <p>Six tools are discoverable by default. They are <code>inbox_status</code>, <code>inbox_chats</code>, <code>inbox_read</code>, <code>inbox_search</code>, <code>inbox_delta</code> and <code>inbox_drafts</code>. Only a draft-enabled launch registers <code>inbox_draft</code>. The server makes no model calls itself. Client software can send tool outputs elsewhere, so account authorization and model data clearance must come first.</p>
-<p>A private agent session starts with zero conversations. A trusted owner-side launcher must pass <code>--allow-chat</code> once per approved conversation and unlock the process separately from its stdio stream. Do not pass a vault secret to an AI, a system prompt or an MCP configuration file. The same restrictions apply to the simple line protocol. A third-party client with arbitrary terminal access to the same user is outside the scope of this boundary.</p>
+<p>A private agent session starts with zero conversations. Its coverage response omits account-wide message and activity counters. Sequence references remain opaque positions and may have gaps. A trusted owner-side launcher must pass <code>--allow-chat</code> once per approved conversation and unlock the process separately from its stdio stream. Do not pass a vault secret to an AI, a system prompt or an MCP configuration file. The same restrictions apply to the simple line protocol. A third-party client with arbitrary terminal access to the same user is outside the scope of this boundary.</p>
 <h2>Fit with JohnOS</h2>
 <ol>
 <li><strong>Open.</strong> Begin with coverage. Include relevant direct and group conversations, archived, muted, low-priority and previously read items where the actual source supports them. A missing state is unknown. Keep the last complete comparison when a reader fails. A delta never replaces unresolved prior work.</li>
@@ -843,6 +892,8 @@ make verify PYTHON=.venv/bin/python
 <p>The SQLite backup API copies a consistent database into a separately opened encrypted destination. The application checks integrity, referential integrity and encrypted page integrity and reopens the copied file. The same vault passphrase unlocks that snapshot. Separate credential slots, provider keys, remote media files and end-to-end encryption keys are outside it. Reprovision reader credentials from the authorized owner. Never copy the active database with a sync tool or switch to a restored database without reconciliation.</p>
 <p>Restoring marks pending drafts stale, reserved simulations unknown and sources in need of sync. Compare source bindings, counts, oldest and newest expected IDs and a sample of conversations against the independent reference. Confirm no external state changed. Use a fresh baseline after rollback. A successful database check does not imply that missing network events were recovered.</p>
 <p>For a future live pilot, set a retention and backup target with the owner. A daily encrypted snapshot implies up to 24 hours of local changes at risk apart from upstream replay. Rehearse recovery before upgrades and at least quarterly if running continuously. The actual recovery time is unmeasured. No automated backup or deletion is enabled by this prototype.</p>
+<h2>Local source archive</h2>
+<p>A local release can be generated once from a clean Git checkout with <code>python3 -m tools.release</code>. It checks the tracked file list and each byte in the ZIP before writing the archive and SHA-256 file under <code>dist</code>. It refuses to overwrite an existing version. From that directory, run <code>shasum -a 256 -c local-inbox-0.1.0.zip.sha256</code> to compare a local copy. A checksum detects a changed copy but does not authenticate the publisher. The archive omits the virtual environment, binaries, databases and any secrets. Install from the locked source after extraction. Keep the recovery secret separate from source and data backups.</p>
 <h2>Upgrade and rollback</h2>
 <ol>
 <li>Identify the current release and lock checksums. Read provider release notes and the open-source notices. Recheck terms, scopes and any changing business eligibility. Do not upgrade a live bridge on a production account first.</li>
