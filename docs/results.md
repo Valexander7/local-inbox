@@ -36,9 +36,12 @@ The driver creates a known set of Twilio-shaped synthetic IDs with overlapping p
 | Run | Expected | Missing or unexpected | Replays removed | Recovered on first eligible retry | Batch p50 / p95 / max |
 |---|---:|---:|---:|---:|---|
 | [Early 30-minute run](evidence/paced-early.json), Python 3.15 | 18,010 | 0 / 0 | 9,002 | 44 of 44 | 7.931 / 29.908 / 1,563.660 ms |
+| [Second 30-minute run](evidence/paced-final.json), Python 3.13 | 21,612 | 0 / 0 | 9,002 | 44 of 44 | 8.978 / 11.053 / 40.862 ms |
 | [Burst](evidence/burst.json), Python 3.13 | 24,000 | 0 / 0 | 1,497 | 8 of 8 | 11.046 / 13.397 / 19.896 ms |
 
 For the early paced run, 1,801 cycles at a target of one per second took 1,800.501 seconds, including 62 database reopens. The backup contained 18,010 records with no ID mismatches. Search p95 for a fixed query was 41.931 ms. The 1.56-second outlier is retained in the evidence. Its cause is unknown. The first run began before the final hardening pass. The burst run used 300 batches and 80 new records each. Search p95 was 9.541 ms and the reopened backup matched exactly.
+
+The second paced run processed 1,801 batches of 12 new records in 1,800.667 seconds. It reopened the encrypted database 62 times. The restored backup matched all 21,612 expected IDs. Search p95 was 18.020 ms. This run started before the final change to the counters shown to an agent with limited access. That change is covered separately by the permission tests.
 
 **Interpretation.** Batch times measure local parsing, deduplication and commit after the synthetic payload is prepared. Reopen, network travel, login and real waiting for rate limits are outside that latency measure. The pace uses elapsed wall time, while the retry clock is advanced in the harness. No real upstream completeness, message delivery or availability percentage follows from these figures. Runs differ in load, interpreter and batch size. Do not sum them as distinct users or compare them as a speedup.
 
@@ -46,6 +49,7 @@ Reproduce with the locked private environment.
 
 ```sh
 python -m tools.exercise --cycles 1801 --size 10 --interval 1 --encrypted
+python -m tools.exercise --cycles 1801 --size 12 --interval 1 --encrypted
 python -m tools.exercise --cycles 300 --size 80 --encrypted
 ```
 

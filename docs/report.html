@@ -533,6 +533,14 @@ input{font-size:1.02rem;width:min(185px,100%)}
 <td>7.931 / 29.908 / 1,563.660 ms</td>
 </tr>
 <tr>
+<td><a href="evidence/paced-final.json">Second 30-minute run</a>, Python 3.13</td>
+<td align="right">21,612</td>
+<td align="right">0 / 0</td>
+<td align="right">9,002</td>
+<td align="right">44 of 44</td>
+<td>8.978 / 11.053 / 40.862 ms</td>
+</tr>
+<tr>
 <td><a href="evidence/burst.json">Burst</a>, Python 3.13</td>
 <td align="right">24,000</td>
 <td align="right">0 / 0</td>
@@ -542,9 +550,11 @@ input{font-size:1.02rem;width:min(185px,100%)}
 </tr>
 </tbody></table></div>
 <p>For the early paced run, 1,801 cycles at a target of one per second took 1,800.501 seconds, including 62 database reopens. The backup contained 18,010 records with no ID mismatches. Search p95 for a fixed query was 41.931 ms. The 1.56-second outlier is retained in the evidence. Its cause is unknown. The first run began before the final hardening pass. The burst run used 300 batches and 80 new records each. Search p95 was 9.541 ms and the reopened backup matched exactly.</p>
+<p>The second paced run processed 1,801 batches of 12 new records in 1,800.667 seconds. It reopened the encrypted database 62 times. The restored backup matched all 21,612 expected IDs. Search p95 was 18.020 ms. This run started before the final change to the counters shown to an agent with limited access. That change is covered separately by the permission tests.</p>
 <p><strong>Interpretation.</strong> Batch times measure local parsing, deduplication and commit after the synthetic payload is prepared. Reopen, network travel, login and real waiting for rate limits are outside that latency measure. The pace uses elapsed wall time, while the retry clock is advanced in the harness. No real upstream completeness, message delivery or availability percentage follows from these figures. Runs differ in load, interpreter and batch size. Do not sum them as distinct users or compare them as a speedup.</p>
 <p>Reproduce with the locked private environment.</p>
 <pre><code class="language-sh">python -m tools.exercise --cycles 1801 --size 10 --interval 1 --encrypted
+python -m tools.exercise --cycles 1801 --size 12 --interval 1 --encrypted
 python -m tools.exercise --cycles 300 --size 80 --encrypted
 </code></pre>
 <h2>Validation coverage</h2>
