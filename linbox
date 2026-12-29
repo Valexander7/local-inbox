@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+root="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)"
+if [ -x "$root/.venv/bin/python" ]; then
+    exec "$root/.venv/bin/python" -E -s "$root/cli.py" "$@"
+fi
+exec python3 -E -s "$root/cli.py" "$@"

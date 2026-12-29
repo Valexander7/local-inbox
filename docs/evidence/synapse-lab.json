@@ -1,0 +1,373 @@
+[
+  {
+    "basis": "distribution metadata",
+    "license": "MIT",
+    "name": "annotated-types",
+    "source": "https://pypi.org/project/annotated-types/0.9.0/",
+    "version": "0.9.0"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "MIT",
+    "name": "attrs",
+    "source": "https://pypi.org/project/attrs/26.1.0/",
+    "version": "26.1.0"
+  },
+  {
+    "basis": "notice review",
+    "license": "MIT",
+    "name": "automat",
+    "source": "https://pypi.org/project/automat/25.4.16/",
+    "version": "25.4.16"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "Apache-2.0",
+    "name": "bcrypt",
+    "source": "https://pypi.org/project/bcrypt/5.1.0/",
+    "version": "5.1.0"
+  },
+  {
+    "basis": "notice review",
+    "license": "Apache-2.0 AND MIT",
+    "name": "bleach",
+    "source": "https://pypi.org/project/bleach/6.4.0/",
+    "version": "6.4.0"
+  },
+  {
+    "basis": "notice review",
+    "license": "Apache-2.0",
+    "name": "canonicaljson",
+    "source": "https://pypi.org/project/canonicaljson/2.0.0/",
+    "version": "2.0.0"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "MIT-0",
+    "name": "cffi",
+    "source": "https://pypi.org/project/cffi/2.1.1/",
+    "version": "2.1.1"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "MIT",
+    "name": "constantly",
+    "source": "https://pypi.org/project/constantly/23.10.4/",
+    "version": "23.10.4"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "Apache-2.0 OR BSD-3-Clause",
+    "name": "cryptography",
+    "source": "https://pypi.org/project/cryptography/51.0.1/",
+    "version": "51.0.1"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "MIT",
+    "name": "hyperlink",
+    "source": "https://pypi.org/project/hyperlink/21.0.0/",
+    "version": "21.0.0"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "BSD-3-Clause",
+    "name": "idna",
+    "source": "https://pypi.org/project/idna/3.22/",
+    "version": "3.22"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "BSD-3-Clause AND ISC",
+    "name": "ijson",
+    "source": "https://pypi.org/project/ijson/3.6.0/",
+    "version": "3.6.0"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "MIT",
+    "name": "immutabledict",
+    "source": "https://pypi.org/project/immutabledict/4.3.1/",
+    "version": "4.3.1"
+  },
+  {
+    "basis": "notice review",
+    "license": "MIT",
+    "name": "incremental",
+    "source": "https://pypi.org/project/incremental/24.11.0/",
+    "version": "24.11.0"
+  },
+  {
+    "basis": "notice review",
+    "license": "BSD-3-Clause",
+    "name": "jinja2",
+    "source": "https://pypi.org/project/jinja2/3.1.6/",
+    "version": "3.1.6"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "MIT",
+    "name": "jsonschema",
+    "source": "https://pypi.org/project/jsonschema/4.26.0/",
+    "version": "4.26.0"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "MIT",
+    "name": "jsonschema-specifications",
+    "source": "https://pypi.org/project/jsonschema-specifications/2025.9.1/",
+    "version": "2025.9.1"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "BSD-3-Clause",
+    "name": "markupsafe",
+    "source": "https://pypi.org/project/markupsafe/3.0.4/",
+    "version": "3.0.4"
+  },
+  {
+    "basis": "notice review",
+    "license": "Apache-2.0",
+    "name": "matrix-common",
+    "source": "https://pypi.org/project/matrix-common/1.3.0/",
+    "version": "1.3.0"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "AGPL-3.0-or-later OR LicenseRef-Element-Commercial",
+    "name": "matrix-synapse",
+    "source": "https://pypi.org/project/matrix-synapse/1.143.0/",
+    "version": "1.143.0"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "Apache-2.0",
+    "name": "msgpack",
+    "source": "https://pypi.org/project/msgpack/1.2.4/",
+    "version": "1.2.4"
+  },
+  {
+    "basis": "notice review",
+    "license": "MIT",
+    "name": "multipart",
+    "source": "https://pypi.org/project/multipart/2.0.2/",
+    "version": "2.0.2"
+  },
+  {
+    "basis": "notice review",
+    "license": "BSD-3-Clause",
+    "name": "netaddr",
+    "source": "https://pypi.org/project/netaddr/1.3.0/",
+    "version": "1.3.0"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "Apache-2.0 OR BSD-2-Clause",
+    "name": "packaging",
+    "source": "https://pypi.org/project/packaging/26.4/",
+    "version": "26.4"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "Apache-2.0",
+    "name": "phonenumbers",
+    "source": "https://pypi.org/project/phonenumbers/9.0.46/",
+    "version": "9.0.46"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "MIT-CMU",
+    "name": "pillow",
+    "source": "https://pypi.org/project/pillow/13.0.0/",
+    "version": "13.0.0"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "Apache-2.0 AND BSD-2-Clause",
+    "name": "prometheus-client",
+    "source": "https://pypi.org/project/prometheus-client/0.23.1/",
+    "version": "0.23.1"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "BSD-2-Clause",
+    "name": "pyasn1",
+    "source": "https://pypi.org/project/pyasn1/0.6.5/",
+    "version": "0.6.5"
+  },
+  {
+    "basis": "notice review",
+    "license": "BSD-2-Clause",
+    "name": "pyasn1-modules",
+    "source": "https://pypi.org/project/pyasn1-modules/0.4.2/",
+    "version": "0.4.2"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "BSD-3-Clause",
+    "name": "pycparser",
+    "source": "https://pypi.org/project/pycparser/3.12/",
+    "version": "3.12"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "MIT",
+    "name": "pydantic",
+    "source": "https://pypi.org/project/pydantic/2.14.4/",
+    "version": "2.14.4"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "MIT",
+    "name": "pydantic-core",
+    "source": "https://pypi.org/project/pydantic-core/2.50.5/",
+    "version": "2.50.5"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "MIT",
+    "name": "pymacaroons",
+    "source": "https://pypi.org/project/pymacaroons/0.13.0/",
+    "version": "0.13.0"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "Apache-2.0",
+    "name": "pynacl",
+    "source": "https://pypi.org/project/pynacl/1.6.2/",
+    "version": "1.6.2"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "Apache-2.0",
+    "name": "pyopenssl",
+    "source": "https://pypi.org/project/pyopenssl/26.5.1/",
+    "version": "26.5.1"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "Apache-2.0",
+    "name": "python-multipart",
+    "source": "https://pypi.org/project/python-multipart/0.0.37/",
+    "version": "0.0.37"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "MIT",
+    "name": "pyyaml",
+    "source": "https://pypi.org/project/pyyaml/6.0.5/",
+    "version": "6.0.5"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "MIT",
+    "name": "referencing",
+    "source": "https://pypi.org/project/referencing/0.37.0/",
+    "version": "0.37.0"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "MIT",
+    "name": "rpds-py",
+    "source": "https://pypi.org/project/rpds-py/2026.12.2/",
+    "version": "2026.12.2"
+  },
+  {
+    "basis": "notice review",
+    "license": "BSD-2-Clause",
+    "name": "semantic-version",
+    "source": "https://pypi.org/project/semantic-version/2.10.0/",
+    "version": "2.10.0"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "MIT",
+    "name": "service-identity",
+    "source": "https://pypi.org/project/service-identity/26.1.0/",
+    "version": "26.1.0"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "MIT",
+    "name": "setuptools",
+    "source": "https://pypi.org/project/setuptools/84.2.1/",
+    "version": "84.2.1"
+  },
+  {
+    "basis": "notice review",
+    "license": "MIT",
+    "name": "setuptools-rust",
+    "source": "https://pypi.org/project/setuptools-rust/1.14.0/",
+    "version": "1.14.0"
+  },
+  {
+    "basis": "notice review",
+    "license": "Apache-2.0",
+    "name": "signedjson",
+    "source": "https://pypi.org/project/signedjson/1.1.4/",
+    "version": "1.1.4"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "MIT",
+    "name": "six",
+    "source": "https://pypi.org/project/six/1.17.0/",
+    "version": "1.17.0"
+  },
+  {
+    "basis": "notice review",
+    "license": "Apache-2.0",
+    "name": "sortedcontainers",
+    "source": "https://pypi.org/project/sortedcontainers/2.4.0/",
+    "version": "2.4.0"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "MIT",
+    "name": "treq",
+    "source": "https://pypi.org/project/treq/26.7.0/",
+    "version": "26.7.0"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "MIT",
+    "name": "twisted",
+    "source": "https://pypi.org/project/twisted/26.10.0/",
+    "version": "26.10.0"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "PSF-2.0",
+    "name": "typing-extensions",
+    "source": "https://pypi.org/project/typing-extensions/4.16.0/",
+    "version": "4.16.0"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "MIT",
+    "name": "typing-inspection",
+    "source": "https://pypi.org/project/typing-inspection/0.4.5/",
+    "version": "0.4.5"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "Apache-2.0",
+    "name": "unpaddedbase64",
+    "source": "https://pypi.org/project/unpaddedbase64/2.1.0/",
+    "version": "2.1.0"
+  },
+  {
+    "basis": "notice review",
+    "license": "BSD-3-Clause",
+    "name": "webencodings",
+    "source": "https://pypi.org/project/webencodings/0.6.1/",
+    "version": "0.6.1"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "ZPL-2.1",
+    "name": "zope-interface",
+    "source": "https://pypi.org/project/zope-interface/8.7/",
+    "version": "8.7"
+  }
+]

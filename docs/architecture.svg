@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="802" viewBox="0 0 1260 802" role="img" aria-labelledby="title desc">
+<title id="title">Local Inbox message flow and trust boundaries</title>
+<desc id="desc">Authorized SMS, Matrix and signed business inputs enter a read-only adapter. Credentials stay separate from the message database. A scoped local API serves the agent and demo desktop. Delivery is disabled.</desc>
+<defs>
+ <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#2b716a"/></marker>
+ <style>
+  text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fill:#133544}
+  .main{font-size:35px;font-weight:720;letter-spacing:-1px}.intro{font-size:19px;fill:#46616e}
+  .tag{font-size:18px;font-weight:680;fill:#00675c}.h{font-size:22px;font-weight:680;letter-spacing:-.3px}
+  .p{font-size:17px;fill:#3e5a65}.tiny{font-size:16px;fill:#46616e}.box{fill:#fff;stroke:#c4d6db;stroke-width:1.5}
+  .arrow{stroke:#2b716a;stroke-width:2.6;fill:none;marker-end:url(#a);stroke-linejoin:round}
+  .stop{fill:#854014}.line{fill:none;stroke:#a9c4c8;stroke-width:1.5}
+ </style>
+</defs>
+<rect width="1260" height="802" rx="22" fill="#fff"/>
+<text class="main" x="44" y="58">Local Inbox</text>
+<text class="intro" x="44" y="94">The owner chooses each source. Agents can search and draft without receiving its credentials.</text>
+<rect x="356" y="133" width="866" height="608" rx="22" fill="#f0f6f6" stroke="#85aaa9" stroke-dasharray="7 6" stroke-width="1.8"/>
+<text x="44" y="175" class="tag">Permitted inputs</text>
+<text x="392" y="175" class="tag">On the owner’s Mac</text>
+<rect class="box" x="43" y="206" width="260" height="108" rx="12"/>
+<text class="h" x="64" y="242">SMS readers</text><text class="p" x="64" y="270">Android previews or</text><text class="p" x="64" y="293">one business number</text>
+<rect class="box" x="43" y="341" width="260" height="108" rx="12"/>
+<text class="h" x="64" y="377">Matrix rooms</text><text class="p" x="64" y="405">Selected rooms only</text><text class="p" x="64" y="428">No encrypted bodies</text>
+<rect class="box" x="43" y="476" width="260" height="122" rx="12"/>
+<text class="h" x="64" y="512">Signed events</text><text class="p" x="64" y="540">Messenger Page or</text><text class="p" x="64" y="563">WhatsApp Business</text><text class="tiny" x="64" y="585">Owner supplies the file</text>
+<path class="arrow" d="M303 260H390"/><path class="arrow" d="M303 395H326V282H390"/><path class="arrow" d="M303 537H342V304H390"/>
+<rect class="box" x="394" y="206" width="368" height="137" rx="12"/>
+<text class="h" x="417" y="242">Read and validate</text>
+<text class="p" x="417" y="272">Check account, room and scope.</text><text class="p" x="417" y="296">Stop on unknown identity or gaps.</text><text class="p" x="417" y="320">Retry interrupted reads only.</text>
+<rect class="box" x="842" y="206" width="344" height="137" rx="12"/>
+<text class="h" x="865" y="242">Credential slot</text>
+<text class="p" x="865" y="272">A separate unlock secret</text><text class="p" x="865" y="296">binds each saved credential</text><text class="p" x="865" y="320">to one source configuration.</text>
+<path class="arrow" d="M842 273H768"/>
+<path class="arrow" d="M577 343V395"/>
+<rect x="394" y="400" width="368" height="144" rx="12" fill="#d9f0e8" stroke="#89bfb1" stroke-width="1.5"/>
+<text class="h" x="417" y="436">Local message store</text>
+<text class="p" x="417" y="465">Save messages and cursor together.</text><text class="p" x="417" y="489">Keep drafts, changes and audit.</text><text class="p" x="417" y="513">SQLCipher for private data.</text>
+<path class="arrow" d="M762 471H837" marker-start="url(#a)"/>
+<rect class="box" x="842" y="400" width="344" height="144" rx="12"/>
+<text class="h" x="865" y="436">Local API</text><text class="p" x="865" y="465">Fixed permissions per process.</text>
+<text class="p" x="865" y="489">Search, read and save drafts.</text><text class="p" x="865" y="513">No account controls or tokens.</text>
+<path class="arrow" d="M577 544V597"/>
+<path class="arrow" d="M1014 548V597" marker-start="url(#a)"/>
+<rect class="box" x="394" y="602" width="368" height="104" rx="12"/>
+<text class="h" x="417" y="638">Encrypted backup</text><text class="p" x="417" y="666">Reopen and verify a new copy.</text><text class="p" x="417" y="689">Recheck sources after restore.</text>
+<rect class="box" x="842" y="602" width="344" height="104" rx="12"/>
+<text class="h" x="865" y="638">Readers and editors</text><text class="p" x="865" y="666">JohnOS CLI or optional MCP</text><text class="p" x="865" y="689">Mac demo uses sample data.</text>
+<rect x="43" y="630" width="260" height="111" rx="12" fill="#fff2de"/>
+<text class="h stop" x="64" y="666">Delivery is off</text>
+<text class="p stop" x="64" y="696">The approval model has</text><text class="p stop" x="64" y="719">no network transport.</text>
+<text class="tiny" x="44" y="779">The demo runs offline. Giving data to a remote AI client creates an additional disclosure outside this device.</text>
+</svg>

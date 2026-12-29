@@ -1,0 +1,51 @@
+{
+  "synthetic": true,
+  "sources": [
+    {
+      "source": "business-sms",
+      "limits": [
+        "bounded_history",
+        "delivery_unverified",
+        "sms_business"
+      ]
+    },
+    {
+      "source": "orders",
+      "limits": [
+        "history_unverified",
+        "single_signed_delivery"
+      ]
+    },
+    {
+      "source": "phone",
+      "limits": [
+        "history_unverified",
+        "incoming_only",
+        "preview_only"
+      ]
+    },
+    {
+      "source": "rooms",
+      "limits": [
+        "bounded_history",
+        "media_metadata_only",
+        "membership_unverified",
+        "text_subset"
+      ]
+    },
+    {
+      "source": "workshop",
+      "limits": [
+        "history_unverified",
+        "single_signed_delivery"
+      ]
+    }
+  ],
+  "visible_chats": 9,
+  "topic_matches": 1,
+  "messages_read": 5,
+  "recipient": "Studio planning",
+  "saved_drafts": 1,
+  "repeat_created_another_draft": false,
+  "network_submissions": 0
+}

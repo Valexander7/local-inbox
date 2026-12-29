@@ -1,0 +1,15 @@
+{
+  "name": "local-inbox-verification",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Local tools for validating the desktop demo and rendering the technical report",
+  "scripts": {
+    "test": "node tools/ui-test.cjs",
+    "report": "node tools/report.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.2",
+    "marked": "17.0.5"
+  }
+}

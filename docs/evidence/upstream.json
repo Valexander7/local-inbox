@@ -1,0 +1,237 @@
+{
+  "observed_utc": "2026-12-29T14:10:11.676144+00:00",
+  "repositories": [
+    {
+      "name": "beeper/self-host",
+      "url": "https://github.com/beeper/self-host",
+      "github_license_label": "Apache-2.0",
+      "default_branch": "main",
+      "archived": true,
+      "last_push_utc": "2024-02-05T06:15:55Z"
+    },
+    {
+      "name": "beeper/bridge-manager",
+      "url": "https://github.com/beeper/bridge-manager",
+      "github_license_label": "Apache-2.0",
+      "default_branch": "main",
+      "archived": false,
+      "last_push_utc": "2026-12-03T18:59:08Z"
+    },
+    {
+      "name": "beeper/cli",
+      "url": "https://github.com/beeper/cli",
+      "github_license_label": null,
+      "default_branch": "main",
+      "archived": false,
+      "last_push_utc": "2026-12-24T14:11:24Z"
+    },
+    {
+      "name": "beeper/desktop-api-python",
+      "url": "https://github.com/beeper/desktop-api-python",
+      "github_license_label": "MIT",
+      "default_branch": "main",
+      "archived": false,
+      "last_push_utc": "2026-09-25T20:21:53Z"
+    },
+    {
+      "name": "beeper/desktop-api-js",
+      "url": "https://github.com/beeper/desktop-api-js",
+      "github_license_label": "MIT",
+      "default_branch": "main",
+      "archived": false,
+      "last_push_utc": "2026-12-22T23:49:12Z"
+    },
+    {
+      "name": "beeper/platform-imessage",
+      "url": "https://github.com/beeper/platform-imessage",
+      "github_license_label": "MIT",
+      "default_branch": "main",
+      "archived": false,
+      "last_push_utc": "2026-12-28T14:35:09Z"
+    },
+    {
+      "name": "beeper/imessage",
+      "url": "https://github.com/beeper/imessage",
+      "github_license_label": "AGPL-3.0",
+      "default_branch": "main",
+      "archived": true,
+      "last_push_utc": "2024-04-05T20:25:16Z"
+    },
+    {
+      "name": "beeper/dummybridge",
+      "url": "https://github.com/beeper/dummybridge",
+      "github_license_label": null,
+      "default_branch": "main",
+      "archived": false,
+      "last_push_utc": "2026-12-21T16:05:51Z"
+    },
+    {
+      "name": "mautrix/go",
+      "url": "https://github.com/mautrix/go",
+      "github_license_label": "MPL-2.0",
+      "default_branch": "main",
+      "archived": false,
+      "last_push_utc": "2026-12-29T14:07:48Z"
+    },
+    {
+      "name": "mautrix/meta",
+      "url": "https://github.com/mautrix/meta",
+      "github_license_label": "AGPL-3.0",
+      "default_branch": "main",
+      "archived": false,
+      "last_push_utc": "2026-12-29T13:54:14Z"
+    },
+    {
+      "name": "mautrix/whatsapp",
+      "url": "https://github.com/mautrix/whatsapp",
+      "github_license_label": "AGPL-3.0",
+      "default_branch": "main",
+      "archived": false,
+      "last_push_utc": "2026-12-29T13:10:42Z"
+    },
+    {
+      "name": "mautrix/telegram",
+      "url": "https://github.com/mautrix/telegram",
+      "github_license_label": "AGPL-3.0",
+      "default_branch": "main",
+      "archived": false,
+      "last_push_utc": "2026-12-29T12:53:08Z"
+    },
+    {
+      "name": "mautrix/gmessages",
+      "url": "https://github.com/mautrix/gmessages",
+      "github_license_label": "AGPL-3.0",
+      "default_branch": "main",
+      "archived": false,
+      "last_push_utc": "2026-12-29T12:18:52Z"
+    },
+    {
+      "name": "mautrix/imessage",
+      "url": "https://github.com/mautrix/imessage",
+      "github_license_label": "AGPL-3.0",
+      "default_branch": "master",
+      "archived": false,
+      "last_push_utc": "2026-05-14T10:57:54Z"
+    },
+    {
+      "name": "mautrix/twilio",
+      "url": "https://github.com/mautrix/twilio",
+      "github_license_label": "MIT",
+      "default_branch": "main",
+      "archived": false,
+      "last_push_utc": "2025-11-16T13:15:59Z"
+    },
+    {
+      "name": "mautrix/manager",
+      "url": "https://github.com/mautrix/manager",
+      "github_license_label": "AGPL-3.0",
+      "default_branch": "main",
+      "archived": false,
+      "last_push_utc": "2026-12-13T00:09:11Z"
+    },
+    {
+      "name": "tulir/whatsmeow",
+      "url": "https://github.com/tulir/whatsmeow",
+      "github_license_label": "MPL-2.0",
+      "default_branch": "main",
+      "archived": false,
+      "last_push_utc": "2026-12-22T19:08:59Z"
+    },
+    {
+      "name": "tdlib/td",
+      "url": "https://github.com/tdlib/td",
+      "github_license_label": "BSL-1.0",
+      "default_branch": "master",
+      "archived": false,
+      "last_push_utc": "2026-12-25T11:57:48Z"
+    },
+    {
+      "name": "Viber/viber-bot-python",
+      "url": "https://github.com/Viber/viber-bot-python",
+      "github_license_label": "NOASSERTION",
+      "default_branch": "master",
+      "archived": false,
+      "last_push_utc": "2024-03-10T15:44:05Z"
+    },
+    {
+      "name": "RegionallyFamous/mautrix-viber",
+      "url": "https://github.com/RegionallyFamous/mautrix-viber",
+      "github_license_label": "NOASSERTION",
+      "default_branch": "main",
+      "archived": false,
+      "last_push_utc": "2025-11-11T20:44:41Z"
+    },
+    {
+      "name": "rusty4444/viber-matrix-bridge",
+      "url": "https://github.com/rusty4444/viber-matrix-bridge",
+      "github_license_label": "MIT",
+      "default_branch": "main",
+      "archived": false,
+      "last_push_utc": "2026-12-21T07:29:54Z"
+    },
+    {
+      "name": "BlueBubblesApp/bluebubbles-server",
+      "url": "https://github.com/BlueBubblesApp/bluebubbles-server",
+      "github_license_label": "Apache-2.0",
+      "default_branch": "master",
+      "archived": false,
+      "last_push_utc": "2026-12-27T12:48:32Z"
+    },
+    {
+      "name": "capcom6/android-sms-gateway",
+      "url": "https://github.com/capcom6/android-sms-gateway",
+      "github_license_label": "Apache-2.0",
+      "default_branch": "master",
+      "archived": false,
+      "last_push_utc": "2026-12-29T03:41:02Z"
+    },
+    {
+      "name": "element-hq/synapse",
+      "url": "https://github.com/element-hq/synapse",
+      "github_license_label": "AGPL-3.0",
+      "default_branch": "develop",
+      "archived": false,
+      "last_push_utc": "2026-12-29T09:39:49Z"
+    },
+    {
+      "name": "element-hq/element-web",
+      "url": "https://github.com/element-hq/element-web",
+      "github_license_label": "AGPL-3.0",
+      "default_branch": "develop",
+      "archived": false,
+      "last_push_utc": "2026-12-29T01:12:01Z"
+    },
+    {
+      "name": "matrix-org/matrix-rust-sdk",
+      "url": "https://github.com/matrix-org/matrix-rust-sdk",
+      "github_license_label": "Apache-2.0",
+      "default_branch": "main",
+      "archived": false,
+      "last_push_utc": "2026-12-28T14:33:04Z"
+    },
+    {
+      "name": "modelcontextprotocol/python-sdk",
+      "url": "https://github.com/modelcontextprotocol/python-sdk",
+      "github_license_label": "MIT",
+      "default_branch": "main",
+      "archived": false,
+      "last_push_utc": "2026-12-23T10:42:02Z"
+    },
+    {
+      "name": "coleifer/sqlcipher3",
+      "url": "https://github.com/coleifer/sqlcipher3",
+      "github_license_label": "Zlib",
+      "default_branch": "master",
+      "archived": false,
+      "last_push_utc": "2026-12-20T03:19:29Z"
+    },
+    {
+      "name": "sqlcipher/sqlcipher",
+      "url": "https://github.com/sqlcipher/sqlcipher",
+      "github_license_label": "BSD-3-Clause",
+      "default_branch": "master",
+      "archived": false,
+      "last_push_utc": "2026-12-15T14:07:51Z"
+    }
+  ]
+}

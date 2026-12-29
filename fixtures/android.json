@@ -1,0 +1,11 @@
+[
+  {
+    "id": "sample01",
+    "type": "SMS",
+    "sender": "+12025550111",
+    "recipient": "+12025550199",
+    "simNumber": 1,
+    "contentPreview": "Are you still picking up the samples?",
+    "createdAt": "2026-12-29T09:01:00Z"
+  }
+]

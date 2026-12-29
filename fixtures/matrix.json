@@ -1,0 +1,186 @@
+{
+  "next_batch": "demo-cursor-1",
+  "rooms": {
+    "join": {
+      "!room0:fixture.invalid": {
+        "state": {
+          "events": [
+            {
+              "type": "m.room.name",
+              "content": {
+                "name": "Studio planning"
+              }
+            }
+          ]
+        },
+        "timeline": {
+          "limited": false,
+          "events": [
+            {
+              "event_id": "$sample.0.0",
+              "sender": "@min:fixture.invalid",
+              "origin_server_ts": 1798537500000,
+              "type": "m.room.message",
+              "content": {
+                "msgtype": "m.text",
+                "body": "The community room is reserved for Saturday."
+              }
+            },
+            {
+              "event_id": "$sample.0.1",
+              "sender": "@self:fixture.invalid",
+              "origin_server_ts": 1798537650000,
+              "type": "m.room.message",
+              "content": {
+                "msgtype": "m.text",
+                "body": "I’ll bring the printed maps."
+              }
+            },
+            {
+              "event_id": "$sample.0.2",
+              "sender": "@noa:fixture.invalid",
+              "origin_server_ts": 1798537800000,
+              "type": "m.room.message",
+              "content": {
+                "msgtype": "m.text",
+                "body": "I made a shorter route so we're back by lunch."
+              }
+            },
+            {
+              "event_id": "$sample.0.3",
+              "sender": "@min:fixture.invalid",
+              "origin_server_ts": 1798537950000,
+              "type": "m.room.message",
+              "content": {
+                "msgtype": "m.text",
+                "body": "Can we meet at the side entrance at 9 instead of 10?"
+              }
+            },
+            {
+              "event_id": "$sample.0.4",
+              "sender": "@noa:fixture.invalid",
+              "origin_server_ts": 1798538100000,
+              "type": "m.room.message",
+              "content": {
+                "msgtype": "m.text",
+                "body": "That works for me. I can bring the sign."
+              }
+            }
+          ]
+        }
+      },
+      "!room1:fixture.invalid": {
+        "state": {
+          "events": [
+            {
+              "type": "m.room.name",
+              "content": {
+                "name": "Saturday crew"
+              }
+            }
+          ]
+        },
+        "timeline": {
+          "limited": false,
+          "events": [
+            {
+              "event_id": "$sample.1.0",
+              "sender": "@avery:fixture.invalid",
+              "origin_server_ts": 1798535000000,
+              "type": "m.room.message",
+              "content": {
+                "msgtype": "m.text",
+                "body": "Do we have enough chairs for the workshop?"
+              }
+            },
+            {
+              "event_id": "$sample.1.1",
+              "sender": "@self:fixture.invalid",
+              "origin_server_ts": 1798535150000,
+              "type": "m.room.message",
+              "content": {
+                "msgtype": "m.text",
+                "body": "There are twelve in the hall."
+              }
+            },
+            {
+              "event_id": "$sample.1.2",
+              "sender": "@avery:fixture.invalid",
+              "origin_server_ts": 1798535300000,
+              "type": "m.room.message",
+              "content": {
+                "msgtype": "m.text",
+                "body": "Perfect, eight people confirmed."
+              }
+            }
+          ]
+        }
+      },
+      "!room2:fixture.invalid": {
+        "state": {
+          "events": [
+            {
+              "type": "m.room.name",
+              "content": {
+                "name": "Print samples"
+              }
+            }
+          ]
+        },
+        "timeline": {
+          "limited": false,
+          "events": [
+            {
+              "event_id": "$sample.2.0",
+              "sender": "@sol:fixture.invalid",
+              "origin_server_ts": 1798532350000,
+              "type": "m.room.message",
+              "content": {
+                "msgtype": "m.text",
+                "body": "The proof is ready for review."
+              }
+            },
+            {
+              "event_id": "$sample.2.1",
+              "sender": "@sol:fixture.invalid",
+              "origin_server_ts": 1798532500000,
+              "type": "m.room.message",
+              "content": {
+                "msgtype": "m.file",
+                "body": "Cover proof.pdf",
+                "url": "mxc://fixture.invalid/document"
+              }
+            }
+          ]
+        }
+      },
+      "!room3:fixture.invalid": {
+        "state": {
+          "events": [
+            {
+              "type": "m.room.name",
+              "content": {
+                "name": "Book exchange"
+              }
+            }
+          ]
+        },
+        "timeline": {
+          "limited": false,
+          "events": [
+            {
+              "event_id": "$sample.3.0",
+              "sender": "@mika:fixture.invalid",
+              "origin_server_ts": 1798529700000,
+              "type": "m.room.message",
+              "content": {
+                "msgtype": "m.text",
+                "body": "Thanks for dropping off the books!"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,198 @@
+[
+  {
+    "basis": "distribution metadata",
+    "license": "MIT",
+    "name": "annotated-types",
+    "source": "https://pypi.org/project/annotated-types/0.9.0/",
+    "version": "0.9.0"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "MIT",
+    "name": "anyio",
+    "source": "https://pypi.org/project/anyio/4.16.0/",
+    "version": "4.16.0"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "MIT",
+    "name": "attrs",
+    "source": "https://pypi.org/project/attrs/26.1.0/",
+    "version": "26.1.0"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "MIT-0",
+    "name": "cffi",
+    "source": "https://pypi.org/project/cffi/2.1.1/",
+    "version": "2.1.1"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "BSD-3-Clause",
+    "name": "click",
+    "source": "https://pypi.org/project/click/8.5.1/",
+    "version": "8.5.1"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "Apache-2.0 OR BSD-3-Clause",
+    "name": "cryptography",
+    "source": "https://pypi.org/project/cryptography/51.0.1/",
+    "version": "51.0.1"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "MIT",
+    "name": "h11",
+    "source": "https://pypi.org/project/h11/0.16.0/",
+    "version": "0.16.0"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "BSD-3-Clause",
+    "name": "httpcore2",
+    "source": "https://pypi.org/project/httpcore2/2.18.4/",
+    "version": "2.18.4"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "BSD-3-Clause AND MIT",
+    "name": "httpx2",
+    "source": "https://pypi.org/project/httpx2/2.18.4/",
+    "version": "2.18.4"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "BSD-3-Clause",
+    "name": "idna",
+    "source": "https://pypi.org/project/idna/3.22/",
+    "version": "3.22"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "MIT",
+    "name": "jsonschema",
+    "source": "https://pypi.org/project/jsonschema/4.26.0/",
+    "version": "4.26.0"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "MIT",
+    "name": "jsonschema-specifications",
+    "source": "https://pypi.org/project/jsonschema-specifications/2025.9.1/",
+    "version": "2025.9.1"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "MIT",
+    "name": "mcp",
+    "source": "https://pypi.org/project/mcp/2.4.1/",
+    "version": "2.4.1"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "MIT",
+    "name": "mcp-types",
+    "source": "https://pypi.org/project/mcp-types/2.4.1/",
+    "version": "2.4.1"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "Apache-2.0",
+    "name": "opentelemetry-api",
+    "source": "https://pypi.org/project/opentelemetry-api/1.46.2/",
+    "version": "1.46.2"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "BSD-3-Clause",
+    "name": "pycparser",
+    "source": "https://pypi.org/project/pycparser/3.12/",
+    "version": "3.12"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "MIT",
+    "name": "pydantic",
+    "source": "https://pypi.org/project/pydantic/2.14.4/",
+    "version": "2.14.4"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "MIT",
+    "name": "pydantic-core",
+    "source": "https://pypi.org/project/pydantic-core/2.50.5/",
+    "version": "2.50.5"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "MIT",
+    "name": "pyjwt",
+    "source": "https://pypi.org/project/pyjwt/2.15.1/",
+    "version": "2.15.1"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "Apache-2.0",
+    "name": "python-multipart",
+    "source": "https://pypi.org/project/python-multipart/0.0.37/",
+    "version": "0.0.37"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "MIT",
+    "name": "referencing",
+    "source": "https://pypi.org/project/referencing/0.37.0/",
+    "version": "0.37.0"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "MIT",
+    "name": "rpds-py",
+    "source": "https://pypi.org/project/rpds-py/2026.12.2/",
+    "version": "2026.12.2"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "BSD-3-Clause",
+    "name": "sse-starlette",
+    "source": "https://pypi.org/project/sse-starlette/5.0.0/",
+    "version": "5.0.0"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "BSD-3-Clause",
+    "name": "starlette",
+    "source": "https://pypi.org/project/starlette/1.11.2/",
+    "version": "1.11.2"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "MIT",
+    "name": "truststore",
+    "source": "https://pypi.org/project/truststore/0.10.5/",
+    "version": "0.10.5"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "PSF-2.0",
+    "name": "typing-extensions",
+    "source": "https://pypi.org/project/typing-extensions/4.16.0/",
+    "version": "4.16.0"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "MIT",
+    "name": "typing-inspection",
+    "source": "https://pypi.org/project/typing-inspection/0.4.5/",
+    "version": "0.4.5"
+  },
+  {
+    "basis": "distribution metadata",
+    "license": "BSD-3-Clause",
+    "name": "uvicorn",
+    "source": "https://pypi.org/project/uvicorn/0.58.0/",
+    "version": "0.58.0"
+  }
+]

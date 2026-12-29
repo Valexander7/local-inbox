@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HPh16G4wzGfBJJ68kK1lCky22MynKZ+Kk9DhNp1rpEc='; style-src 'sha256-c1iONbNIZN4g+GGLHdRF01TxnquofrqdxnRi5JycKp0='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Local Inbox • Sample conversations</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#123343;--sub:#4e6571;--line:#dbe4e6;--wash:#f3f7f8;--paper:#fff;--tint:#dcf1e9;--pine:#00675c;--heavy:#05473e;--warn:#895118;--warm:#fff3db;--blue:#0061ab;--focus:#1457bd;
+ font:17px/1.46 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+body,h1,h2,h3,p{margin:0}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;border:none;background:none;padding:0;min-height:42px}button:disabled{cursor:default}
+svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+[hidden]{display:none!important}.symbols,.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}h2:focus{outline:none}
+main{height:100vh;height:100dvh;display:grid;grid-template-columns:clamp(324px,29vw,400px) minmax(0,1fr);overflow:hidden}
+aside{min-height:0;display:flex;flex-direction:column;background:var(--wash);border-right:1px solid var(--line)}
+header{display:flex;align-items:center;gap:12px}.brand{padding:23px 24px 18px}.brand svg{width:30px;height:30px;stroke:var(--pine);stroke-width:2}
+h1{font-size:1.36rem;letter-spacing:-.045em;font-weight:720}.flag{margin-left:auto;font-size:.79rem;font-weight:650;color:var(--warn);background:var(--warm);border-radius:6px;padding:3px 9px}
+.find{display:flex;align-items:center;margin:0 20px;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:0 12px;gap:10px;color:var(--sub)}
+.find:focus-within{box-shadow:0 0 0 2px var(--focus)}.find svg{width:18px}input{background:none;outline:none;border:0;padding:11px 0;font-size:.9rem;min-width:0;width:100%;color:var(--ink)}input:focus-visible{outline:none}::placeholder{color:var(--sub);opacity:1}
+nav{display:flex;margin:11px 20px 7px;gap:18px;border-bottom:1px solid var(--line)}
+nav button{padding:0 3px 2px;color:var(--sub);font-size:.91rem;font-weight:620;border-bottom:3px solid transparent}
+nav button[aria-pressed=true]{border-color:var(--pine);color:var(--pine)}nav span{font-weight:460;font-variant-numeric:tabular-nums}
+#list,#thread,#more{min-height:0;overflow:auto;overscroll-behavior:contain;scroll-padding:12px}
+#list{padding:2px 10px 12px;flex:1}.chat{display:grid;grid-template-columns:43px minmax(0,1fr);gap:12px;padding:14px 12px;align-items:center;text-align:left;width:100%;border-radius:10px}
+.chat:hover,.icon:hover,.sources:hover{background:var(--line)}.chat[aria-current=true]{background:var(--tint);color:var(--heavy)}
+.initial{font-size:.86rem;font-weight:670;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#d4e6fa;color:#154e7a;letter-spacing:-.02em;align-self:start}
+.tone1{background:#fbdfd5;color:#7f3624}.tone2{background:#e2ddf7;color:#513289}.tone3{background:#f5e6bd;color:#624200}.tone4{background:#cce9df;color:#174b40}
+.summary{display:block;min-width:0}.top{display:flex;gap:8px;justify-content:space-between;align-items:center}.top strong{font-size:.98rem;letter-spacing:-.02em;font-weight:655}
+.top strong,.excerpt,.source,.heading>*{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+time,.source,.route,#route,.locked,.sources,#notice{color:var(--sub);font-size:.79rem}
+time{flex:none;font-variant-numeric:tabular-nums}.excerpt{margin-top:3px;font-size:.85rem;color:var(--sub)}.source{margin-top:1px;font-weight:550;color:var(--pine)}.sources{justify-content:flex-start;min-height:52px;width:100%;padding:12px 22px;gap:10px;border-top:1px solid var(--line);font-weight:550}
+.sources svg,.locked svg,.primary svg{width:17px;height:17px}.empty{margin:26px 14px;color:var(--sub);font-size:.95rem}
+#detail{min-height:0;display:flex;flex-direction:column;background:var(--paper)}
+#context{padding:18px clamp(18px,3vw,44px);border-bottom:1px solid var(--line);justify-content:space-between}.heading{min-width:0;flex:1}
+h2{font-size:1.2rem;line-height:1.35;letter-spacing:-.03em;font-weight:690}#route{margin-top:4px;font-size:.86rem}.icon{border-radius:50%;width:44px;height:44px;flex:none;color:var(--sub)}
+#return{display:none}#thread{flex:1;padding:24px max(5.4%,(100% - 770px)/2) 28px}
+.day{text-align:center;font-size:.83rem;font-weight:590;color:var(--sub);margin:2px 0 26px}
+article{margin-top:19px;display:flex;gap:12px;align-items:flex-start}.msg{min-width:0;max-width:min(84%,62ch)}.msg p,.explain,.identity,#savedNote{white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext}.msg p{display:inline-block;margin-top:5px;padding:10px 15px 11px;border-radius:3px 15px 15px;background:var(--wash);letter-spacing:-.008em}
+article .initial{width:34px;height:34px;font-size:.78rem}.by{display:flex;gap:10px;font-size:.88rem;align-items:baseline}.by strong{font-weight:630;overflow-wrap:anywhere}
+.out{justify-content:flex-end}.out .by{justify-content:flex-end}.out .msg p{border-radius:15px 3px 15px 15px;background:var(--tint);color:var(--heavy)}.marker{color:var(--warn);font-size:.85rem;margin-top:4px}
+#composer{flex:none;margin:7px max(4.8%,(100% - 790px)/2) 24px;padding:13px 14px 12px;border:1px solid #afc2c8;border-radius:14px;background:var(--paper)}
+#composer:focus-within{border-color:var(--pine)}
+textarea{display:block;width:100%;resize:vertical;min-height:60px;max-height:26vh;border:0;padding:4px 6px;color:var(--ink);background:transparent;line-height:1.4}
+textarea:focus-visible{border-radius:6px;outline-offset:1px}
+footer,.locked{display:flex;align-items:center;gap:7px}footer{justify-content:space-between;margin-top:10px}.locked{padding:0 4px;line-height:1.32}
+.primary{background:var(--pine);color:var(--paper);padding:9px 15px;border-radius:9px;font-size:.91rem;font-weight:600;flex:none}
+.primary:not(:disabled):hover{background:var(--heavy)}.primary:disabled{background:var(--wash);color:var(--sub)}
+#notice:not(:empty){margin:9px 5px 2px}#savedNote{font-size:.82rem;color:var(--pine);padding:1px 5px 8px;font-weight:550}
+dialog{padding:0;margin:auto;color:var(--ink);background:var(--paper);border:none;border-radius:16px;max-height:84dvh;width:min(510px,92vw);box-shadow:0 16px 60px #02182433}
+dialog::backdrop{background:#06263470}dialog header{justify-content:space-between;gap:14px;padding:14px 16px 14px 24px;border-bottom:1px solid var(--line)}
+#more{padding:10px 25px 24px;max-height:calc(84dvh - 80px)}h3{font-size:1rem;font-weight:640;margin:20px 0 5px}
+.explain,.identity{font-size:.93rem;color:var(--sub)}.identity{padding:10px 0;color:var(--ink);font-weight:500}
+@media(max-width:920px){main{grid-template-columns:312px minmax(0,1fr)}.brand{padding:18px 17px 14px}.chat{padding:11px 9px;gap:9px}#thread{padding:14px 20px 24px}#composer{margin:4px 16px 16px}.msg{max-width:88%}}
+@media(max-width:700px){main{display:block}aside,#detail{height:100%;border:0}main:not(.inside) #detail,main.inside aside{display:none}#return{display:flex}#context{padding:9px 10px;gap:4px}.brand{padding:19px 20px 15px}.chat{padding:14px 10px}.locked{max-width:54%}.msg{max-width:85%}.msg p{padding:9px 12px}article{gap:8px;margin-top:15px}article .initial{width:30px;height:30px}#thread{padding:13px 15px 24px}.day{margin-bottom:16px}#composer{margin:6px 10px 12px;padding:10px}.primary{padding:9px 12px}textarea{min-height:50px}#route{font-size:.8rem}input{font-size:1rem}}
+@media(max-height:500px){#context{padding:4px 8px}#composer{margin:3px 8px 6px;padding:5px 7px}textarea{height:42px;min-height:42px}footer{margin-top:2px}#savedNote{padding-bottom:1px}.brand{padding:7px 17px}nav{margin-top:3px}.sources{min-height:42px;padding-block:6px}}
+@media(prefers-color-scheme:dark){:root{--ink:#ecf1f4;--sub:#b0c5cc;--paper:#12262e;--line:#354e59;--wash:#1d3540;--tint:#164b42;--pine:#8be2d0;--heavy:#dbfff3;--warn:#ffd496;--warm:#523821;--focus:#b6d8ff}#composer{border-color:var(--line)}}
+</style>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="inbox" viewBox="0 0 24 24"><path d="M4 3h16v14H9l-5 4zm4 5h8m-8 4h5"/></symbol>
+ <symbol id="lens" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+ <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></symbol>
+ <symbol id="back" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+ <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+ <symbol id="edit" viewBox="0 0 24 24"><path d="M18 3l3 3L8 19l-5 2 2-5zm-3 3 3 3"/></symbol>
+</svg>
+<main id="app" aria-label="Local inbox demo">
+ <aside aria-label="Conversations">
+  <header class="brand"><svg aria-hidden="true"><use href="#inbox"/></svg><h1>Local Inbox</h1><span class="flag">Demo</span></header>
+  <div class="find"><svg aria-hidden="true"><use href="#lens"/></svg><input id="search" type="search" placeholder="Search chats and messages" aria-label="Search chats and messages" autocomplete="off" spellcheck="false"></div>
+  <nav aria-label="Show"><button id="all" aria-pressed="true">Chats <span id="total"></span></button><button id="saved" aria-pressed="false">Drafts <span id="count"></span></button></nav>
+  <div id="list" aria-label="Chat list" role="region"></div>
+  <button id="coverage" class="sources"><svg aria-hidden="true"><use href="#info"/></svg><span id="coverageText">Check sources</span></button>
+ </aside>
+ <section id="detail" aria-label="Selected chat">
+  <header id="context">
+   <button id="return" class="icon" aria-label="Back to chats"><svg aria-hidden="true"><use href="#back"/></svg></button>
+   <div class="heading"><h2 id="title" tabindex="-1">Loading sample chats</h2><p id="route"></p></div>
+   <button id="details" class="icon" aria-label="Conversation details"><svg aria-hidden="true"><use href="#info"/></svg></button>
+  </header>
+  <div id="thread" role="region" aria-label="Messages" tabindex="0"></div>
+  <div id="composer">
+    <div id="savedNote" hidden></div>
+    <label for="body" class="sr">Local draft</label>
+    <textarea id="body" rows="2" maxlength="4096" placeholder="Write a local draft…" autocomplete="off" spellcheck="false"></textarea>
+    <footer><div class="locked"><svg aria-hidden="true"><use href="#lock"/></svg><span id="mode">Sending is off</span></div>
+     <button class="primary" id="save" disabled><svg aria-hidden="true"><use href="#edit"/></svg>Save draft</button>
+    </footer>
+    <p id="notice" role="status"></p>
+  </div>
+ </section>
+</main>
+<dialog id="panel" aria-labelledby="panelTitle"><header><h2 id="panelTitle">Source details</h2><button id="dismiss" aria-label="Close" class="icon"><svg aria-hidden="true"><use href="#close"/></svg></button></header><div id="more"></div></dialog>
+<noscript>This offline demo needs JavaScript to display the sample conversations.</noscript>
+<script>"use strict";
+// Only this generated, fixed synthetic snapshot can be loaded without the Mac host.
+const seed = [{"chat":"c_64a0072d651c7e67786f1bc310284b2a","handling":"regular","kind":"matrix","latest":1798538100000,"messages":5,"revision":8,"room":"!room0:fixture.invalid","rows":[{"body":"That works for me. I can bring the sign.","chat":"c_64a0072d651c7e67786f1bc310284b2a","direction":"in","form":"text","id":8,"media":0,"remote":"$sample.0.4","reply_to":"","revision":8,"sender":"@noa:fixture.invalid","source":"rooms","timestamp":"2026-12-29T09:55:00.000Z","title":"Studio planning"},{"body":"Can we meet at the side entrance at 9 instead of 10?","chat":"c_64a0072d651c7e67786f1bc310284b2a","direction":"in","form":"text","id":7,"media":0,"remote":"$sample.0.3","reply_to":"","revision":8,"sender":"@min:fixture.invalid","source":"rooms","timestamp":"2026-12-29T09:52:30.000Z","title":"Studio planning"},{"body":"I made a shorter route so we're back by lunch.","chat":"c_64a0072d651c7e67786f1bc310284b2a","direction":"in","form":"text","id":6,"media":0,"remote":"$sample.0.2","reply_to":"","revision":8,"sender":"@noa:fixture.invalid","source":"rooms","timestamp":"2026-12-29T09:50:00.000Z","title":"Studio planning"},{"body":"I\u2019ll bring the printed maps.","chat":"c_64a0072d651c7e67786f1bc310284b2a","direction":"out","form":"text","id":5,"media":0,"remote":"$sample.0.1","reply_to":"","revision":8,"sender":"@self:fixture.invalid","source":"rooms","timestamp":"2026-12-29T09:47:30.000Z","title":"Studio planning"},{"body":"The community room is reserved for Saturday.","chat":"c_64a0072d651c7e67786f1bc310284b2a","direction":"in","form":"text","id":4,"media":0,"remote":"$sample.0.0","reply_to":"","revision":8,"sender":"@min:fixture.invalid","source":"rooms","timestamp":"2026-12-29T09:45:00.000Z","title":"Studio planning"}],"source":"rooms","title":"Studio planning"},{"chat":"c_d059378be3ed0ec00c6817e757f1277d","handling":"regular","kind":"whatsapp-business","latest":1798537730000,"messages":2,"revision":16,"room":"bsuid:ZZ.100010001","rows":[{"body":"I can be there before lunch.","chat":"c_d059378be3ed0ec00c6817e757f1277d","direction":"in","form":"text","id":16,"media":0,"remote":"wamid.local.B","reply_to":"","revision":16,"sender":"bsuid:ZZ.100010001","source":"orders","timestamp":"2026-12-29T09:48:50.000Z","title":"bsuid:ZZ.100010001"},{"body":"Could I collect the blue notebooks on Friday?","chat":"c_d059378be3ed0ec00c6817e757f1277d","direction":"in","form":"text","id":15,"media":0,"remote":"wamid.local.A","reply_to":"","revision":16,"sender":"bsuid:ZZ.100010001","source":"orders","timestamp":"2026-12-29T09:45:00.000Z","title":"bsuid:ZZ.100010001"}],"source":"orders","title":"bsuid:ZZ.100010001"},{"chat":"c_0a05e7797f5bb8505faf21b58d65ebda","handling":"regular","kind":"messenger-page","latest":1798536140000,"messages":3,"revision":19,"room":"200020002","rows":[{"body":"Great. Is there room for two?","chat":"c_0a05e7797f5bb8505faf21b58d65ebda","direction":"in","form":"text","id":19,"media":0,"remote":"m_demo_c","reply_to":"","revision":19,"sender":"200020002","source":"workshop","timestamp":"2026-12-29T09:22:20.000Z","title":"200020002"},{"body":"Yes, the first hour is for beginners.","chat":"c_0a05e7797f5bb8505faf21b58d65ebda","direction":"out","form":"text","id":18,"media":0,"remote":"m_demo_b","reply_to":"","revision":19,"sender":"100010001","source":"workshop","timestamp":"2026-12-29T09:21:00.000Z","title":"200020002"},{"body":"Is the weekend workshop open to beginners?","chat":"c_0a05e7797f5bb8505faf21b58d65ebda","direction":"in","form":"text","id":17,"media":0,"remote":"m_demo_a","reply_to":"","revision":19,"sender":"200020002","source":"workshop","timestamp":"2026-12-29T09:20:05.000Z","title":"200020002"}],"source":"workshop","title":"200020002"},{"chat":"c_a970b40b50e8c2937154d440dc11f4e1","handling":"regular","kind":"matrix","latest":1798535300000,"messages":3,"revision":11,"room":"!room1:fixture.invalid","rows":[{"body":"Perfect, eight people confirmed.","chat":"c_a970b40b50e8c2937154d440dc11f4e1","direction":"in","form":"text","id":11,"media":0,"remote":"$sample.1.2","reply_to":"","revision":11,"sender":"@avery:fixture.invalid","source":"rooms","timestamp":"2026-12-29T09:08:20.000Z","title":"Saturday crew"},{"body":"There are twelve in the hall.","chat":"c_a970b40b50e8c2937154d440dc11f4e1","direction":"out","form":"text","id":10,"media":0,"remote":"$sample.1.1","reply_to":"","revision":11,"sender":"@self:fixture.invalid","source":"rooms","timestamp":"2026-12-29T09:05:50.000Z","title":"Saturday crew"},{"body":"Do we have enough chairs for the workshop?","chat":"c_a970b40b50e8c2937154d440dc11f4e1","direction":"in","form":"text","id":9,"media":0,"remote":"$sample.1.0","reply_to":"","revision":11,"sender":"@avery:fixture.invalid","source":"rooms","timestamp":"2026-12-29T09:03:20.000Z","title":"Saturday crew"}],"source":"rooms","title":"Saturday crew"},{"chat":"c_99fa85e88c1fe10c4cc6619c384ba85f","handling":"regular","kind":"smsgate","latest":1798534860000,"messages":1,"revision":3,"room":"+12025550111","rows":[{"body":"Are you still picking up the samples?","chat":"c_99fa85e88c1fe10c4cc6619c384ba85f","direction":"in","form":"preview","id":3,"media":0,"remote":"0eeb9e383438831cd7b91f8667cd83aa72136d3c4110ad4fc055c92c7a3d188e","reply_to":"","revision":3,"sender":"+12025550111","source":"phone","timestamp":"2026-12-29T09:01:00.000Z","title":"+12025550111"}],"source":"phone","title":"+12025550111"},{"chat":"c_0ca1c65a933b0b461207f29a6904463f","handling":"regular","kind":"twilio","latest":1798533720000,"messages":1,"revision":2,"room":"+12025550112","rows":[{"body":null,"chat":"c_0ca1c65a933b0b461207f29a6904463f","direction":"in","form":"withheld","id":2,"media":0,"remote":"SM22222222222222222222222222222222","reply_to":"","revision":2,"sender":"+12025550112","source":"business-sms","timestamp":"2026-12-29T08:42:00.000Z","title":"+12025550112"}],"source":"business-sms","title":"+12025550112"},{"chat":"c_8d39b42668a8744f9a07b9318c1171a3","handling":"regular","kind":"twilio","latest":1798533300000,"messages":1,"revision":1,"room":"+12025550111","rows":[{"body":"The sample order is at the east desk.","chat":"c_8d39b42668a8744f9a07b9318c1171a3","direction":"in","form":"text","id":1,"media":0,"remote":"SM11111111111111111111111111111111","reply_to":"","revision":1,"sender":"+12025550111","source":"business-sms","timestamp":"2026-12-29T08:35:00.000Z","title":"+12025550111"}],"source":"business-sms","title":"+12025550111"},{"chat":"c_bc43870b01e09f1c26dc12698c599801","handling":"regular","kind":"matrix","latest":1798532500000,"messages":2,"revision":13,"room":"!room2:fixture.invalid","rows":[{"body":"Cover proof.pdf","chat":"c_bc43870b01e09f1c26dc12698c599801","direction":"in","form":"media","id":13,"media":1,"remote":"$sample.2.1","reply_to":"","revision":13,"sender":"@sol:fixture.invalid","source":"rooms","timestamp":"2026-12-29T08:21:40.000Z","title":"Print samples"},{"body":"The proof is ready for review.","chat":"c_bc43870b01e09f1c26dc12698c599801","direction":"in","form":"text","id":12,"media":0,"remote":"$sample.2.0","reply_to":"","revision":13,"sender":"@sol:fixture.invalid","source":"rooms","timestamp":"2026-12-29T08:19:10.000Z","title":"Print samples"}],"source":"rooms","title":"Print samples"},{"chat":"c_f9e300fd5844e47808a1446bc3b09eaf","handling":"regular","kind":"matrix","latest":1798529700000,"messages":1,"revision":14,"room":"!room3:fixture.invalid","rows":[{"body":"Thanks for dropping off the books!","chat":"c_f9e300fd5844e47808a1446bc3b09eaf","direction":"in","form":"text","id":14,"media":0,"remote":"$sample.3.0","reply_to":"","revision":14,"sender":"@mika:fixture.invalid","source":"rooms","timestamp":"2026-12-29T07:35:00.000Z","title":"Book exchange"}],"source":"rooms","title":"Book exchange"}];
+const bridge = window.webkit?.messageHandlers?.localInbox;
+const $ = (id) => document.getElementById(id);
+const narrow = matchMedia("(max-width:700px)");
+const profile = {
+  "business-sms": ["Business SMS", "Test number ending 0100", "The test reader checks a date window on a business number. Delivery status and older history are unverified."],
+  phone: ["Android SMS","Test SIM 1", "Incoming previews only. Text can be cut short. Outgoing messages and full history are unavailable."],
+  rooms: ["Matrix","Studio account","Only selected rooms and a recent window are included. Encrypted messages and media files are unavailable."],
+  orders: ["WhatsApp Business","Shop account","One signed sample notification. This view cannot confirm earlier messages or personal chats."],
+  workshop: ["Messenger Page","Workshop page","One signed sample notification for a Page. Personal Messenger chats are outside this source."]
+};
+const aliases = { "bsuid:ZZ.100010001":"Rae Molina","200020002":"Robin Tan",
+  "+12025550111":"East desk", "+12025550112":"Sign-in codes" };
+const names = {"@min:fixture.invalid":"Min Park","@noa:fixture.invalid":"Noa Cruz",
+  "@avery:fixture.invalid":"Avery Lim","@sol:fixture.invalid":"Sol Yu","@mika:fixture.invalid":"Mika Flores"};
+const labels = {withheld:"Sensitive message hidden",encrypted:"Encrypted message unavailable",
+  unsupported:"Message type unavailable",media:"File details only",preview:"Partial preview", deleted:"Message removed"};
+const byId = new Map(), pending = new Map(), persisted = new Map();
+let current = null, draftsOnly = false, saving = false;
+const fmt = new Intl.DateTimeFormat("en-US",{hour:"numeric",minute:"2-digit",timeZone:"Asia/Manila"});
+const day = new Intl.DateTimeFormat("en-US",{weekday:"long",month:"short",day:"numeric",year:"numeric",timeZone:"Asia/Manila"});
+function make(tag,cls,txt) {
+  const node=document.createElement(tag);
+  if (cls) node.className=cls;
+  if (txt!==undefined) node.textContent=txt;
+  return node;
+}
+function initials(name) {
+  const words=name.split(/\s+/).slice(0,2).map(w=>w[0]).join("");
+  const color=Array.from(name).reduce((n,x)=>n+x.codePointAt(0),0)%5;
+  const el=make("span","initial tone"+color,words.toUpperCase());
+  el.setAttribute("aria-hidden","true");
+  return el;
+}
+const title = c=>aliases[c.title] || c.title;
+const timeEl = date=>{const el=make("time","",fmt.format(new Date(date)));el.dateTime=new Date(date).toISOString();return el;};
+function summary(m) {return m.body || labels[m.form] || "No text";}
+function renderList() {
+  const q=$("search").value.trim().toLocaleLowerCase();
+  const list=$("list");
+  list.replaceChildren();
+  $("total").textContent=byId.size;
+  $("count").textContent=persisted.size;
+  $("all").setAttribute("aria-pressed",String(!draftsOnly));
+  $("saved").setAttribute("aria-pressed",String(draftsOnly));
+  for (const c of byId.values()) {
+    const draft=persisted.get(c.chat);
+    if (draftsOnly && !draft) continue;
+    const match=c.rows.find(m=>summary(m).toLocaleLowerCase().includes(q));
+    const desc=[title(c),profile[c.source][0],draft?.body||""].join(" ").toLocaleLowerCase();
+    if(q && !match && !desc.includes(q)) continue;
+    const el=make("button","chat");
+    el.dataset.id=c.chat;
+    el.setAttribute("aria-current",String(c.chat===current));
+    const text=make("span","summary"),top=make("span","top");
+    top.append(make("strong","",title(c)),timeEl(c.latest));
+    const preview=draft && (!q || draft.body.toLocaleLowerCase().includes(q)) ?
+      "Draft · "+draft.body:summary(match||c.rows[0]);
+    text.append(top,make("span","source",profile[c.source][0]),make("span","excerpt",preview));
+    el.append(initials(title(c)),text);
+    el.addEventListener("click",()=>select(c.chat,true));
+    list.append(el);
+  }
+  if (!list.children.length) list.append(make("p","empty",q?"No matches. Try a shorter phrase.":"Saved drafts will appear here."));
+}
+function state() {
+  const c=byId.get(current);
+  const previous=persisted.get(current);
+  const latest=c.rows[0];
+  const blocked=latest.form!=="text";
+  $("body").disabled=blocked;
+  $("body").placeholder=blocked?"Full text is needed to draft a reply.":"Write a local draft…";
+  $("save").disabled=saving||blocked||!$("body").value.trim()||previous?.body===$("body").value;
+  $("mode").textContent=bridge?"On this Mac. Sending is off.":"In this tab only. Sending is off.";
+  $("savedNote").hidden=!previous;
+  $("savedNote").textContent=previous ?
+    (previous.body===$("body").value ? "Draft saved" : "Editing a saved draft"):"";
+}
+function select(id,move) {
+  current=id;
+  const c=byId.get(id);
+  if(move) $("app").classList.add("inside");
+  const [network,account]=profile[c.source];
+  $("title").textContent=title(c);
+  $("route").textContent=network+" / "+account;
+  $("notice").textContent="";
+  const thread=$("thread");
+  thread.replaceChildren();
+  let last="";
+  for(const m of [...c.rows].reverse()){
+    const d=day.format(new Date(m.timestamp));
+    if(last!==d){thread.append(make("p","day",d));last=d;}
+    const outgoing=m.direction==="out";
+    const sender=outgoing?"You":(names[m.sender]||title(c));
+    const article=make("article",outgoing?"out":"in");
+    if(!outgoing) article.append(initials(sender));
+    const msg=make("div","msg"),by=make("div","by");
+    by.append(make("strong","",sender),timeEl(m.timestamp));
+    msg.append(by,make("p","",summary(m)));
+    if (m.form!=="text" && m.body) msg.append(make("div","marker",labels[m.form]));
+    article.append(msg);
+    thread.append(article);
+  }
+  $("body").value=pending.get(id)??persisted.get(id)?.body??"";
+  state();
+  renderList();
+  if(move) $("title").focus({preventScroll:true});
+  thread.scrollTop=thread.scrollHeight;
+}
+function detail(all) {
+  const c=byId.get(current);
+  $("panelTitle").textContent=all?"What’s included":title(c);
+  const more=$("more");
+  more.replaceChildren(make("p","explain","These are synthetic examples. No real accounts are linked."));
+  if(!all) more.append(make("p","identity","Conversation ID\n"+c.room));
+  const relevant=all?Object.keys(profile):[c.source];
+  for(const id of relevant){
+    const [network,account,note]=profile[id];
+    more.append(make("h3","",network+" / "+account),make("p","explain",note));
+  }
+  $("panel").showModal();
+  more.scrollTop=0;
+}
+async function call(obj) {
+  const response=await bridge.postMessage({v:1,...obj});
+  if(!response.ok || !response.synthetic) throw new Error(response.error||"no_demo");
+  return response.result;
+}
+async function save() {
+  if(saving||$("save").disabled) return;
+  const id=current,c=byId.get(id),body=$("body").value;
+  saving=true;
+  state();
+  try {
+    if(/[\x00-\x08\x0b-\x1f\u202a-\u202e\u2066-\u2069]/.test(body)) throw new Error("unsafe_draft_text");
+    const draft=bridge?await call({op:"draft",chat:id,revision:c.revision,body,request:Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,"0")).join("")}):{chat:id,body};
+    persisted.set(id,draft);
+    if(current===id) $("notice").textContent=bridge?"Saved locally. Nothing was sent.":"Saved until you close or reload this tab.";
+    renderList();
+  } catch(e) {
+    if(current===id) $("notice").textContent=({
+      stale_context:"The chat changed. Reopen the demo to review it.",
+      refresh_required:"Reopen the demo to refresh the sample messages.",
+      sensitive_draft:"The sample agent withholds sensitive text. Use fictional, non-sensitive wording.",
+      duplicate_draft:"This wording is already saved for this conversation.",
+      unsafe_draft_text:"Remove hidden control characters before saving."
+    })[e.message]||"The draft could not be saved. Your text is still here.";
+  } finally { saving=false;state(); }
+}
+function back() {
+  $("app").classList.remove("inside");
+  ($("list").querySelector('[aria-current="true"]')||$("search")).focus();
+}
+async function init() {
+  const chats=bridge?(await call({op:"chats"})).items:seed;
+  for(const chat of chats){
+    if(bridge) chat.rows=(await call({op:"read",chat:chat.chat})).items;
+    byId.set(chat.chat,chat);
+  }
+  if(bridge) for(const draft of (await call({op:"drafts"})).items) {
+    if(!persisted.has(draft.chat)&&draft.body) persisted.set(draft.chat,draft);
+  }
+  $("coverageText").textContent="Coverage limits for 5 sources";
+  select(chats[0].chat,false);
+  $("search").addEventListener("input",renderList);
+  $("body").addEventListener("input",()=>{pending.set(current,$("body").value);$("notice").textContent="";state();});
+  $("save").addEventListener("click",save);
+  $("all").addEventListener("click",()=>{draftsOnly=false;renderList();});
+  $("saved").addEventListener("click",()=>{draftsOnly=true;renderList();});
+  $("return").addEventListener("click",back);
+  $("details").addEventListener("click",()=>detail(false));
+  $("coverage").addEventListener("click",()=>detail(true));
+  $("dismiss").addEventListener("click",()=>$("panel").close());
+  document.addEventListener("keydown",e=>{
+    if($("panel").open) return;
+    if((e.metaKey||e.ctrlKey)&&e.key==="k"){
+      e.preventDefault(); if(narrow.matches) back(); $("search").focus();
+    }
+    if(e.key==="Escape"&&narrow.matches&&$("app").classList.contains("inside")) back();
+  });
+  document.documentElement.dataset.ready="yes";
+}
+init().catch(()=>{$("title").textContent="Sample inbox unavailable";$("notice").textContent="Close the preview and reopen it to reconnect.";});
+</script>
+</body>
+</html>

@@ -1,0 +1,1126 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-1PjBhA3lK1LtS3dAW/EQvnwE66f0Tamaum7qKiBLJbE='; script-src 'sha256-Tt0yZ2+2VePNiET+VD5Tz+ZtEl1naKPxMY6PyQ3jFN4='; base-uri 'none'; form-action 'none'; connect-src 'none'"><title>Local Inbox • Research and build notes</title><style>*{box-sizing:border-box}
+:root{--ink:#153644;--body:#294753;--sub:#4d6672;--pine:#006859;--tint:#e1f2ed;--line:#d4e1e5;--wash:#f3f7f8;
+font:17px/1.63 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:var(--body);background:white}
+body,h1,h2,h3,p{margin:0}body{display:grid;grid-template-columns:280px minmax(0,1fr)}
+aside{background:var(--wash);height:100vh;position:sticky;top:0;padding:34px 23px;overflow:auto;display:flex;flex-direction:column;border-right:1px solid var(--line)}
+aside header{display:flex;align-items:center;gap:10px;color:var(--pine);padding:0 8px}
+aside strong{font-size:1.37rem;color:var(--ink);letter-spacing:-.045em}
+aside p{color:var(--sub);padding:10px 8px 24px;font-size:.89rem;line-height:1.5}
+nav{display:grid;gap:3px;padding-top:14px;border-top:1px solid var(--line);margin-bottom:28px}
+a{color:var(--pine);text-decoration-thickness:1px;text-decoration-color:#72afa6;text-underline-offset:3px}
+a:hover{text-decoration-color:currentColor}nav a,.demo{padding:10px 12px;font-size:.93rem;line-height:1.35;font-weight:520;border-radius:8px;text-decoration:none;color:var(--ink)}nav a:hover{background:#e7edef}nav a[aria-current=page]{background:#d4ede4;color:#004d43;font-weight:660}
+.demo{background:var(--pine);color:white;align-self:stretch;text-align:center;margin-top:auto;padding:13px 15px;font-weight:650}
+.demo:hover{background:#054339}select{display:none}
+main{padding:34px clamp(32px,6vw,110px) 70px;width:100%;min-width:0;max-width:1320px;margin:0 auto}
+.edition{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--sub);font-size:.87rem;font-weight:540;border-bottom:1px solid var(--line);padding:3px 0 16px;margin-bottom:28px}
+.edition span:first-child{color:var(--pine);font-weight:640}
+h1,h2,h3,strong{color:var(--ink)}
+h1{font-size:clamp(2.1rem,4.2vw,3.55rem);line-height:1.06;letter-spacing:-.052em;max-width:24ch;margin:10px 0 26px;font-weight:720}
+h2{font-size:1.68rem;letter-spacing:-.038em;line-height:1.18;margin:48px 0 18px}
+h3{font-size:1.18rem;margin:31px 0 14px;line-height:1.35;letter-spacing:-.019em}
+article p,li{max-width:77ch;overflow-wrap:anywhere}article p{margin:15px 0}
+article>p:first-of-type{font-size:1.13rem;line-height:1.55;margin-bottom:26px}
+ul,ol{padding-left:1.4em}li{padding-left:.28em;margin:10px 0}li::marker{color:var(--pine);font-weight:650}
+.scroll{overflow:auto;margin:20px 0 25px;max-width:100%;border-top:1px solid var(--line)}
+table{border-collapse:collapse;text-align:left;font-size:.91rem;line-height:1.47;width:100%;min-width:610px}th,td{padding:14px 13px;border-bottom:1px solid var(--line);vertical-align:top;min-width:125px;overflow-wrap:anywhere}td:first-child{color:var(--ink);font-weight:600;min-width:145px}
+th{color:var(--ink);font-weight:650;background:var(--wash)}tbody tr:hover{background:#f5fbf9}p code,li code,td code{font-size:.88em;padding:2px 4px;background:var(--wash);border-radius:4px}
+pre{background:var(--wash);padding:18px 20px;border-left:4px solid #79acaa;overflow:auto;font-size:.84rem;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+code{font-family:ui-monospace,Menlo,"Liberation Mono",monospace}
+img{max-width:100%;display:block}.diagram{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+footer{display:flex;justify-content:space-between;gap:18px;border-top:1px solid var(--line);margin-top:48px;padding-top:18px;font-size:.95rem}
+.calculator{margin-top:36px;padding:24px;background:var(--tint);border-radius:14px}
+.calculator h2{font-size:1.4rem;margin:0}.calculator p{font-size:.93rem}
+.inputs{display:flex;gap:18px;margin-bottom:20px;flex-wrap:wrap}
+label{display:grid;gap:5px;font-size:.9rem;font-weight:580;color:var(--ink)}
+input,select{font:inherit;color:var(--ink);background:white;border:1px solid #92afab;border-radius:7px;padding:10px 11px;min-width:0}
+input{font-size:1.02rem;width:min(185px,100%)}
+#out div{padding:9px 0;border-top:1px solid #b1d0c6;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.93rem}
+#out span{font-variant-numeric:tabular-nums}#out div:last-child strong{color:var(--pine)}
+:focus-visible{outline:3px solid #1258b2;outline-offset:-2px}h1:focus{outline:none}
+@media(max-width:960px){body{grid-template-columns:225px minmax(0,1fr)}aside{padding:25px 13px}main{padding:27px 30px 45px}nav a{font-size:.88rem}aside strong{font-size:1.19rem}h2{margin-top:35px}}
+@media(max-width:800px){body{display:block}aside{height:auto;position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px 18px;border-bottom:1px solid var(--line)}aside header{padding:0;gap:7px}aside header svg{width:23px}aside p,nav{display:none}select{display:block;grid-area:2/1/3/3;font-size:1rem;width:100%;font-weight:570}.demo{grid-area:1/2;padding:10px 11px;font-size:.8rem;margin:0}main{padding:17px 20px 40px}.edition{padding-bottom:11px;margin-bottom:22px}h1{font-size:2.13rem;max-width:100%}article>p:first-of-type{font-size:1.04rem}.calculator{padding:18px}#out div{gap:2px}table{min-width:0;display:block}tbody,tr,td{display:block;min-width:0}tbody tr{padding:8px 0 14px;border-bottom:1px solid var(--line)}thead{display:none}td,td:first-child{padding:6px 0;border:0;min-width:0}td:first-child{font-size:1rem}td::before{display:block;content:attr(data-label);font-size:.8rem;color:var(--pine);font-weight:630}td:first-child::before{display:none}footer{flex-direction:column}}
+@media(max-width:355px){aside{padding:12px;gap:9px}aside header svg{display:none}aside strong{font-size:1.08rem}.demo{font-size:.75rem}main{padding:16px}}
+@media print{body{display:block;font-size:10pt;color:#111}aside,footer{display:none}main{padding:0;max-width:none}article[hidden]{display:block!important}article{break-before:page}article:first-of-type{break-before:auto}h1{font-size:24pt}h2{font-size:16pt;break-after:avoid}h3{font-size:12pt;break-after:avoid}tr,img{break-inside:avoid}table{min-width:0;font-size:9pt}th,td,td:first-child{padding:7px;min-width:0}.scroll{overflow:visible}a{text-decoration:none}pre{font-size:8.5pt}.calculator{display:none}}
+</style></head><body><aside><header><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v14H9l-5 4zm4 5h8m-8 4h5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>Local Inbox</strong></header><p>Research and build notes<br>29 December 2026</p><nav aria-label="Chapters"><a href="#research">Decision and research</a>
+<a href="#networks">Network feasibility</a>
+<a href="#architecture">System design</a>
+<a href="#results">Measured results</a>
+<a href="#budget">Cost comparison</a>
+<a href="#api">JohnOS and agents</a>
+<a href="#operations">Setup and recovery</a>
+<a href="#dependencies">License inventory</a>
+<a href="#roadmap">Maintenance roadmap</a></nav><select id="menu" aria-label="Chapter"><option value="research">Decision and research</option><option value="networks">Network feasibility</option><option value="architecture">System design</option><option value="results">Measured results</option><option value="budget">Cost comparison</option><option value="api">JohnOS and agents</option><option value="operations">Setup and recovery</option><option value="dependencies">License inventory</option><option value="roadmap">Maintenance roadmap</option></select><a class="demo" href="try.html">Open sample inbox</a></aside><main><div class="edition"><span>Private prototype</span><span>Version 0.1.0</span></div><article id="research" aria-label="Decision and research"><h1>Can one Mac replace Beeper?</h1>
+<p><strong>Keep Beeper for the personal accounts today. Local Inbox already works independently for local search and drafts, but the biggest obstacle is access to the original conversations.</strong> Owning the database, tools and interface is achievable. No supported path reviewed covers all six networks for personal inboxes in the Philippines.</p>
+<p>Reviewed 29 December 2026. Network support, policies, imports and pricing can change. This is an engineering assessment of public interfaces and terms. Ask each provider to confirm eligibility before a real rollout.</p>
+<h2>Decision</h2>
+<p>Use a local message store with small, separately authorized readers. Start with an owner-controlled test Matrix room or a spare Android SMS test line, depending on which the owner actually has. Do not buy a business number to reach an existing SIM. Keep a private Matrix server optional until a permitted bridge or a second device needs it.</p>
+<p>The <a href="try.html">working demo</a> and <a href="#results">measured results</a> use fabricated data. No current Beeper account, app process, cache, token, linked phone, private conversation or recipient was accessed for testing. The only Matrix account was temporary and existed solely inside a private local test server.</p>
+<h3>Reading the evidence</h3>
+<ul>
+<li><strong>Documented</strong> means a provider or upstream project describes the behavior. The owner&#39;s own account remains untested.</li>
+<li><strong>Observed</strong> means the prototype produced the result in the specified local experiment. A fixture proves a parser or state transition within that experiment.</li>
+<li><strong>Estimated</strong> means a planning range or a design judgment. Cost, reliability and effort assumptions appear in <a href="#budget">the comparison</a>.</li>
+<li><strong>Unconfirmed</strong> flags a missing grant, conflicting source or behavior we could not measure. No unread count, delivery outcome or live availability was inferred.</li>
+</ul>
+<h2>What changed at Beeper</h2>
+<div class="scroll" role="region" tabindex="0" aria-label="Scrollable comparison"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Documented change</th>
+<th>Why this matters</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2020 to 2021</td>
+<td>The first Cloud invitations went out in 2020. Beeper later dates its public announcement to 2021. <a href="https://blog.beeper.com/2023/12/05/beeper-cloud-and-product-roadmap-update/" target="_blank" rel="noopener noreferrer">Early history</a> and <a href="https://blog.beeper.com/2024/04/09/beeper-is-now-available/" target="_blank" rel="noopener noreferrer">launch account</a></td>
+<td>The original service centered on cloud sessions and Matrix.</td>
+</tr>
+<tr>
+<td>December 2023</td>
+<td>Beeper Mini introduced a direct Android iMessage route after the early Mac relay approach. The team described repeated disruptions and ended the continuing workaround effort. <a href="https://blog.beeper.com/2023/12/05/beeper-cloud-and-product-roadmap-update/" target="_blank" rel="noopener noreferrer">Roadmap</a> and <a href="https://blog.beeper.com/2023/12/21/beeper-moving-forward/" target="_blank" rel="noopener noreferrer">December 21 update</a></td>
+<td>Past interoperability can disappear. The prototype does not depend on that route.</td>
+</tr>
+<tr>
+<td>April 9, 2024</td>
+<td>Automattic acquired Beeper and the app became generally available. <a href="https://blog.beeper.com/2024/04/09/beeper-is-now-available/" target="_blank" rel="noopener noreferrer">Announcement</a></td>
+<td>The old repository does not describe every subsequent client.</td>
+</tr>
+<tr>
+<td>February to July 2025</td>
+<td>The replacement desktop used Texts foundations. The team rebuilt iOS and rolled out direct device connections. <a href="https://blog.beeper.com/2025/02/24/try-out-the-new-beeper-desktop-and-ios-beta/" target="_blank" rel="noopener noreferrer">Beta architecture</a> and <a href="https://blog.beeper.com/2025/07/16/the-new-beeper/" target="_blank" rel="noopener noreferrer">release</a></td>
+<td>Distinguish the current apps from older Element forks.</td>
+</tr>
+<tr>
+<td>Current documentation</td>
+<td>Direct device and Cloud connections coexist. Desktop and a headless runtime expose local developer interfaces. <a href="https://help.beeper.com/en_US/troubleshooting/beeper-on-device-vs-beeper-cloud-what-goes-to-beeper-servers" target="_blank" rel="noopener noreferrer">Connection modes</a> and <a href="https://developers.beeper.com/desktop-api/" target="_blank" rel="noopener noreferrer">developer API</a></td>
+<td>A process on your Mac may still require an external account and service.</td>
+</tr>
+</tbody></table></div>
+<h2>What is actually available</h2>
+<p>The starting points are <a href="https://developers.beeper.com/open-source/" target="_blank" rel="noopener noreferrer">Beeper&#39;s catalog</a>, the <a href="https://github.com/beeper" target="_blank" rel="noopener noreferrer">Beeper organization</a> and <a href="https://github.com/mautrix" target="_blank" rel="noopener noreferrer">mautrix</a>. The catalog calls itself a selection. It identifies the listed official bridges as used for both device and Cloud connections. A repository license applies to that repository&#39;s covered files. The right to use the service itself is a separate question.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Scrollable comparison"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Evidence and disposition</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Public protocol, server and client building blocks</td>
+<td>Matrix publishes <a href="https://spec.matrix.org/latest/" target="_blank" rel="noopener noreferrer">its protocols</a>. <a href="https://github.com/element-hq/synapse" target="_blank" rel="noopener noreferrer">Synapse</a> can run independently. <a href="https://github.com/matrix-org/matrix-rust-sdk" target="_blank" rel="noopener noreferrer">Matrix Rust SDK</a> is a candidate for encrypted multi-device support. None confers a third-party network session.</td>
+</tr>
+<tr>
+<td>Source bridges</td>
+<td><a href="https://github.com/mautrix/meta" target="_blank" rel="noopener noreferrer">Meta</a>, <a href="https://github.com/mautrix/whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>, <a href="https://github.com/mautrix/telegram" target="_blank" rel="noopener noreferrer">Telegram</a> and <a href="https://github.com/mautrix/gmessages" target="_blank" rel="noopener noreferrer">Google Messages</a> publish code. The catalog distinguishes Google Messages from its direct Android SMS project. No reusable personal Viber source grant was established in that catalog. <a href="#dependencies">License inventory</a></td>
+</tr>
+<tr>
+<td>Developer clients</td>
+<td><a href="https://github.com/beeper/cli" target="_blank" rel="noopener noreferrer">CLI</a>, <a href="https://github.com/beeper/desktop-api-js" target="_blank" rel="noopener noreferrer">JavaScript</a> and <a href="https://github.com/beeper/desktop-api-python" target="_blank" rel="noopener noreferrer">Python</a> SDKs have public code. They talk to a running Beeper runtime. They cannot supply a missing network backend.</td>
+</tr>
+<tr>
+<td>Historical components</td>
+<td><a href="https://github.com/beeper/self-host" target="_blank" rel="noopener noreferrer">Old self-host recipe</a> is archived and explicitly calls its then-current Element client forks closed source. <a href="https://github.com/beeper/imessage" target="_blank" rel="noopener noreferrer">Old iMessage bridge</a> and <a href="https://github.com/beeper/platform-imessage" target="_blank" rel="noopener noreferrer">macOS automation library</a> are separate projects.</td>
+</tr>
+<tr>
+<td>Self-hosted bridges only</td>
+<td><a href="https://github.com/beeper/bridge-manager" target="_blank" rel="noopener noreferrer">Bridge Manager</a> links to Beeper&#39;s homeserver. Its own readme rules out using it to target your private Synapse.</td>
+</tr>
+<tr>
+<td>Headless service</td>
+<td>The <a href="https://developers.beeper.com/desktop-api/" target="_blank" rel="noopener noreferrer">headless server</a> is distributed through the CLI, depends on a Beeper session and currently uses that session&#39;s read and write access. A public CLI license does not establish a license to rebuild the runtime.</td>
+</tr>
+<tr>
+<td>Complete current apps and managed infrastructure</td>
+<td>Treat the current full desktop/mobile application bundles, production account services, hosted deployment, push relay and branding as vendor-controlled. No public grant covering the whole stack or exact source-to-binary correspondence was established. Some pieces have independent licenses. Claiming every internal module is proprietary would go beyond the evidence.</td>
+</tr>
+</tbody></table></div>
+<h2>How data moves</h2>
+<p><strong>Cloud.</strong> A remote bridge is logged in to the chat network. It translates between the source and a Matrix representation. A bridge handling encrypted traffic can be a device on one side and a separate encryption endpoint on the other. The bridge can see content necessary for conversion. Encrypted storage does not remove this trust boundary. See the <a href="https://blog.beeper.com/2024/04/09/how-beeper-android-works/comment-page-1/" target="_blank" rel="noopener noreferrer">Beeper Android engineering explanation</a>, <a href="https://www.beeper.com/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a> and <a href="https://docs.mau.fi/bridges/general/end-to-bridge-encryption.html" target="_blank" rel="noopener noreferrer">mautrix encryption model</a>.</p>
+<p><strong>On-device.</strong> Each configured device connects to the original service itself. Beeper documents synchronization of selected organizational state, including pins, archives, reminders and low-priority choices. The underlying message history comes from each network. Beeper says the chat copies are not replicated by Beeper between devices in this mode. Its <a href="https://help.beeper.com/en_US/troubleshooting/beeper-on-device-vs-beeper-cloud-what-goes-to-beeper-servers" target="_blank" rel="noopener noreferrer">connection guide</a> and <a href="https://blog.beeper.com/2025/10/01/how-beeper-ios-implements-notifications/" target="_blank" rel="noopener noreferrer">iOS notification design</a> distinguish message storage from push infrastructure.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Scrollable comparison"><table>
+<thead>
+<tr>
+<th>System function</th>
+<th>Documented behavior or boundary</th>
+<th>Local Inbox decision</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Account and login</td>
+<td>Beeper identity, original service pairing, bridge session and developer authorization have different lifetimes. <a href="https://developers.beeper.com/desktop-api/auth/" target="_blank" rel="noopener noreferrer">API authentication</a></td>
+<td>Bind one source to an account, origin and allowed lines or rooms. No account discovery. Reauthorize outside the agent.</td>
+</tr>
+<tr>
+<td>Ingestion and identity</td>
+<td>A bridge links remote chats to rooms and participants to Matrix users. Some networks expose Page or business-scoped identifiers. <a href="https://matrix.org/ecosystem/bridges/" target="_blank" rel="noopener noreferrer">Matrix bridge concepts</a></td>
+<td>Names are display labels. Route using scoped IDs. Never merge two matching names.</td>
+</tr>
+<tr>
+<td>Synchronization</td>
+<td>Initial imports can be partial. Device connections start with the latest 50 messages per chat. Cloud Messenger can lack older encrypted history. Telegram groups over 10,000 members are excluded by Beeper&#39;s documented import path. <a href="https://help.beeper.com/en_US/chat-networks/history-import" target="_blank" rel="noopener noreferrer">Import limits</a></td>
+<td>Name the window, last success and missing types. Commit the checkpoint with its records. Repair a gap before claiming progress.</td>
+</tr>
+<tr>
+<td>Encryption</td>
+<td>The <a href="https://www.beeper.com/faq" target="_blank" rel="noopener noreferrer">Beeper FAQ</a> describes storage and recovery. <a href="https://spec.matrix.org/latest/client-server-api/#end-to-end-encryption" target="_blank" rel="noopener noreferrer">Matrix</a> has its own device keys and key backup. A native network may use a different scheme.</td>
+<td>The private local cache uses SQLCipher. No decryption of Matrix encrypted events. Preserve an explicit unavailable marker.</td>
+</tr>
+<tr>
+<td>Files</td>
+<td>The <a href="https://developers.beeper.com/desktop-api/" target="_blank" rel="noopener noreferrer">Desktop API</a> has asset operations. Matrix media may be remote or encrypted. A link, placeholder or outgoing API acknowledgement does not prove a usable file.</td>
+<td>Capture supported captions and counts only. No remote URL fetches or outgoing files. An incomplete latest item blocks drafting.</td>
+</tr>
+<tr>
+<td>Notifications</td>
+<td><a href="https://blog.beeper.com/2025/10/01/how-beeper-ios-implements-notifications/" target="_blank" rel="noopener noreferrer">Beeper on iOS</a> describes push routing and device-side processing. Other platforms need separate validation.</td>
+<td>Use a local change feed. No remote push, pop-ups, or body previews on a lock screen.</td>
+</tr>
+<tr>
+<td>Search</td>
+<td>Desktop indexing happens in the background. <a href="https://developers.beeper.com/desktop-api/" target="_blank" rel="noopener noreferrer">API limits</a> mean a search miss is inconclusive before import.</td>
+<td>Literal Unicode-normalized substring search over permitted cached records. No external index or embeddings.</td>
+</tr>
+<tr>
+<td>Multiple devices</td>
+<td>Cloud makes linked chats available on other logged-in devices. Direct connections require per-device setup. <a href="https://help.beeper.com/en_US/troubleshooting/beeper-on-device-vs-beeper-cloud-what-goes-to-beeper-servers" target="_blank" rel="noopener noreferrer">Guide</a></td>
+<td>One authoritative Mac for the pilot. No file-sync of a live database. A second reader would require its own scoped sync and keys.</td>
+</tr>
+<tr>
+<td>Offline recovery</td>
+<td>Initial history after reconnect depends on network retention and available keys. A new live connection cannot certify what happened while offline. <a href="https://help.beeper.com/en_US/chat-networks/history-import" target="_blank" rel="noopener noreferrer">History limits</a></td>
+<td>Preserve last known data, show the gap, resume with overlap or an anchor, keep incomplete sources visible.</td>
+</tr>
+<tr>
+<td>Delivery</td>
+<td>A <a href="https://developers.beeper.com/desktop-api-reference/resources/messages/methods/send/" target="_blank" rel="noopener noreferrer">Beeper message submission</a> returns a pending ID. Recipient delivery needs separate evidence.</td>
+<td>No outbound transport. The laboratory records uncertainty and prevents automatic repeats.</td>
+</tr>
+</tbody></table></div>
+<h2>Matrix as a component</h2>
+<p>A homeserver stores room history and state. A client uses the <a href="https://spec.matrix.org/latest/client-server-api/" target="_blank" rel="noopener noreferrer">Client-Server API</a> to read joined rooms. An application service is more privileged. It registers server-side namespaces and receives matching transactions, typically mapping a remote conversation to a room and representing participants as virtual users. Narrow the namespaces and separate each service&#39;s secrets. A compromised bridge can have a wider impact than a single limited client. See the <a href="https://spec.matrix.org/latest/application-service-api/" target="_blank" rel="noopener noreferrer">Application Service API</a> and <a href="https://docs.mau.fi/bridges/" target="_blank" rel="noopener noreferrer">mautrix bridge guides</a>.</p>
+<p>A sync response carries an opaque continuation. A limited timeline may have a missing interval. Page backwards until a known event is reached. Record new data and the continuation together. Matrix provides transaction identifiers to make certain submissions idempotent within their scope. It cannot guarantee that a downstream external service applied a bridged action exactly once. Confirm at the final destination.</p>
+<p>A production encrypted reader should delegate account login, device verification, room session storage, device changes and key recovery to a maintained <a href="https://matrix-org.github.io/matrix-rust-sdk/" target="_blank" rel="noopener noreferrer">Matrix SDK</a>. An authorized endpoint would decrypt locally only after verification. Treat any second plaintext index, AI client, or backup as another copy of private content. No new encryption protocol is needed.</p>
+<h2>Lessons from the local API</h2>
+<p>Beeper documents a loopback HTTP service on port 23373, <a href="https://developers.beeper.com/desktop-api/auth/" target="_blank" rel="noopener noreferrer">OAuth with PKCE or bearer authorization</a>, <a href="https://developers.beeper.com/desktop-api/mcp/" target="_blank" rel="noopener noreferrer">MCP permissions</a> and an <a href="https://developers.beeper.com/desktop-api/websocket-experimental/" target="_blank" rel="noopener noreferrer">experimental WebSocket</a>. The WebSocket sequence belongs to a connection. No durable replay guarantee for an interrupted connection was found. A consumer should recheck history. The current headless service requires broader privileges than this agent needs.</p>
+<p>The implemented tool boundary uses standard input and output. No web port is exposed to browsers. An agent cannot ask this interface to fetch credentials, change permissions, select a server, join a room, send, mark read or archive. See <a href="#api">the contract</a>.</p>
+<h2>Clean-room boundary and unresolved findings</h2>
+<p>The work used public documentation, public license files, installed open-source distributions, original code and invented records. No binary inspection, session copying, proprietary code, artwork, private databases or undocumented network emulation was necessary. <a href="https://www.beeper.com/terms" target="_blank" rel="noopener noreferrer">Beeper&#39;s terms</a> restrict extraction and reverse engineering. Public developer interfaces and the absence of a provider restriction are different questions. This project does not depend on interpreting a scraping exception.</p>
+<p>Unknowns include the complete internal service topology, exact deployed bridge revisions, per-network failure rates, retention on this owner&#39;s accounts, group and media coverage, access to authorized test lines and Page or business approval, and every production send path. Inspect contracts and run a small read-only pilot before changing the existing inbox. The <a href="#networks">network matrix</a> lists the separate limits.</p>
+<footer><a href="#networks">Continue to network feasibility</a><a href="try.html">Open demo</a></footer></article>
+<article id="networks" aria-label="Network feasibility"><h1>Feasibility by messaging network</h1>
+<p><strong>A business account, a bot and a personal account have different rights and different histories.</strong> The question in this table is whether an authorized new app can reach the owner&#39;s existing conversations. Risk labels reflect support, access and maintenance. Live uptime is unknown.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Scrollable comparison"><table>
+<thead>
+<tr>
+<th>Network</th>
+<th>Official route</th>
+<th>Existing personal history</th>
+<th>What this build proves</th>
+<th>Maintenance judgment</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Messenger</td>
+<td>Page Conversations and Page webhooks</td>
+<td>No general personal-inbox grant verified</td>
+<td>Signed Page payloads, Page identity, incoming messages and echoes</td>
+<td>Medium for Pages. High and excluded for unofficial personal access.</td>
+</tr>
+<tr>
+<td>WhatsApp</td>
+<td>Business Platform Cloud API, eligible Business app coexistence</td>
+<td>Individual business history can be limited. No general consumer inbox.</td>
+<td>Signed business notifications, exact number ID and business-scoped sender</td>
+<td>Medium to high. Business verification, policies and evolving identity fields.</td>
+</tr>
+<tr>
+<td>iMessage</td>
+<td>Messages app, user-invoked extensions and native forwarding</td>
+<td>Apple sync within Messages. No supported general third-party read API verified.</td>
+<td>No account or device access</td>
+<td>High for undocumented readers. Keep native.</td>
+</tr>
+<tr>
+<td>Viber</td>
+<td>Commercial bot and business channels</td>
+<td>Bot subscribers only in the bot route</td>
+<td>No Viber code or UI automation</td>
+<td>Blocked for this open-source use pending written permission.</td>
+</tr>
+<tr>
+<td>Telegram</td>
+<td>TDLib client, separate Bot API</td>
+<td>A legitimate user client can access supported cloud history. Bots have a different scope.</td>
+<td>Research only, no Telegram data entered the agent</td>
+<td>High for AI use given explicit terms and consent limits.</td>
+</tr>
+<tr>
+<td>SMS</td>
+<td>Android permissions and local gateway, provider SMS API, region-limited iPhone carrier API</td>
+<td>Android gateway sees its own device. Provider records belong to that number.</td>
+<td>Android preview and Twilio business readers exercised through local HTTPS</td>
+<td>Medium for an authorized Android line. Existing Philippine iPhone inbox remains outside this build.</td>
+</tr>
+</tbody></table></div>
+<h2>Messenger</h2>
+<p><strong>Supported.</strong> <a href="https://developers.facebook.com/docs/graph-api/reference/page/conversations/" target="_blank" rel="noopener noreferrer">Page Conversations</a> uses a Page token and lists the required Page permissions, including <code>pages_manage_metadata</code>, <code>pages_read_engagement</code> and <code>pages_messaging</code>. A recipient&#39;s identity is scoped to that Page. Start with app-role test users and check review requirements before other access. <a href="https://developers.facebook.com/docs/messenger-platform/getting-started/quick-start" target="_blank" rel="noopener noreferrer">Quick start</a> and <a href="https://developers.facebook.com/documentation/business-messaging/messenger-platform/webhooks/webhook-events/messages/" target="_blank" rel="noopener noreferrer">messages webhook schema</a>.</p>
+<p>Most ordinary interactions open a 24-hour reply window. There are specific exceptions depending on the triggering action. Check eligibility at dispatch, including required disclosures, before any future send. <a href="https://developers.facebook.com/documentation/business-messaging/messenger-platform/send-messages" target="_blank" rel="noopener noreferrer">Messaging rules</a></p>
+<p><strong>Open-source option.</strong> <a href="https://github.com/mautrix/meta" target="_blank" rel="noopener noreferrer">mautrix-meta</a> implements Messenger and Instagram bridging. Publication under the AGPL does not grant permission to automate a personal profile. <a href="https://about.fb.com/news/2021/04/how-we-combat-scraping/" target="_blank" rel="noopener noreferrer">Meta&#39;s collection policy explanation</a> makes permission material. No browser sessions or cookies should be reused.</p>
+<p><strong>Prototype and next test.</strong> The signed-event parser binds the Page, separates customer events from Page echoes, and does not fetch attachments. Test with a dedicated approved Page, one opted-in test user and a known export or Page record as the independent reference. Verify duplicate callbacks, missing attachments, identity changes, echo ordering and permission removal. It cannot read personal Messenger chats.</p>
+<h2>WhatsApp</h2>
+<p><strong>Supported.</strong> <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/about-the-platform" target="_blank" rel="noopener noreferrer">WhatsApp Business Platform</a> delivers business events through webhooks. The <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview/" target="_blank" rel="noopener noreferrer">documented notification format</a> supports a business-scoped user identifier even without a phone number. The <a href="https://developers.facebook.com/docs/whatsapp/on-premises/sunset/" target="_blank" rel="noopener noreferrer">on-premises API sunset</a> makes it a poor foundation for a new offline service.</p>
+<p>The documented <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-business-app-users" target="_blank" rel="noopener noreferrer">Business app coexistence flow</a> requires eligible onboarding through a Solution Partner or Tech Provider. With authorization, up to six months of individual chat messages can sync. Existing group chats do not sync through that flow. Separate business group products or <a href="https://about.fb.com/news/2026/12/messaging-interoperability-whatsapp-brings-group-messaging-to-third-party-chats-in-europe/" target="_blank" rel="noopener noreferrer">European interoperability initiatives</a> do not establish general Philippine personal history access.</p>
+<p><strong>Permissions and cost.</strong> Apply contact consent, the 24-hour customer-service window, template requirements and the <a href="https://whatsappbusiness.com/policy/" target="_blank" rel="noopener noreferrer">business messaging policy</a>. Review <a href="https://www.whatsapp.com/legal/business-solution-terms/" target="_blank" rel="noopener noreferrer">Business Solution Terms</a> for the actual entity and region. The indexed terms distinguish primary AI products from ancillary business support and restrict use of business data with models. The canonical page was intermittently inaccessible. Do not treat local processing, an AI provider contract or a user&#39;s grant as blanket clearance. Keep real business messages out of AI until the permitted purpose, processors and retention are confirmed.</p>
+<p><strong>Open source.</strong> <a href="https://github.com/mautrix/whatsapp" target="_blank" rel="noopener noreferrer">mautrix-whatsapp</a> uses <a href="https://github.com/tulir/whatsmeow" target="_blank" rel="noopener noreferrer">whatsmeow</a>. These implement a different interface from Cloud API. The <a href="https://www.whatsapp.com/legal/terms-of-service" target="_blank" rel="noopener noreferrer">consumer terms</a> restrict unauthorized activity and reverse engineering. Avoid relying on an unofficial linked session.</p>
+<p><strong>Prototype and next test.</strong> Only individual signed business events are ingested. The code does not merge a phone identity with a new business-scoped identity by guesswork. Confirm test-number eligibility, matching number ID, sender continuity, edit and deletion callbacks, and customer-service permissions. No webhook endpoint has been registered. Never enroll a production phone to try this.</p>
+<h2>iMessage</h2>
+<p><strong>Supported.</strong> <a href="https://support.apple.com/en-ph/guide/messages/ichte16154fb/mac" target="_blank" rel="noopener noreferrer">Apple Messages on Mac</a> handles the owner&#39;s iMessage and configured carrier forwarding. An <a href="https://developer.apple.com/documentation/messages/msconversation" target="_blank" rel="noopener noreferrer">MSConversation</a> is the conversation of a Messages extension. Its <a href="https://developer.apple.com/documentation/messages/msconversation/selectedmessage" target="_blank" rel="noopener noreferrer">selected message</a> has extension-specific limits. <a href="https://developer.apple.com/documentation/messageui/mfmessagecomposeviewcontroller" target="_blank" rel="noopener noreferrer">MessageUI</a> presents user-reviewed carrier-message composition and makes no delivery guarantee. <a href="https://support.apple.com/guide/shortcuts/communication-triggers-apdd711f9dff/ios" target="_blank" rel="noopener noreferrer">Shortcuts triggers</a> can match incoming criteria. None of those documents establishes an unrestricted personal iMessage history API.</p>
+<p><strong>Open-source options.</strong> <a href="https://github.com/mautrix/imessage" target="_blank" rel="noopener noreferrer">mautrix-imessage</a> documents a <a href="https://docs.mau.fi/bridges/go/imessage/index.html" target="_blank" rel="noopener noreferrer">Mac route</a> that relies on Apple&#39;s evolving local database and scripting. <a href="https://github.com/BlueBubblesApp/bluebubbles-server" target="_blank" rel="noopener noreferrer">BlueBubbles</a> describes <a href="https://docs.bluebubbles.app/server/installation-guides/manual-setup" target="_blank" rel="noopener noreferrer">additional Mac permissions</a>. The <a href="https://github.com/beeper/platform-imessage" target="_blank" rel="noopener noreferrer">Beeper macOS library</a> is a separate automation project. None of these grants access to a Mac, guarantees OS compatibility or establishes an Apple-supported reader.</p>
+<p><strong>Decision.</strong> Keep native Messages. No local database reads, private frameworks, remote relays, device changes or weakening of OS protections. A future owner-initiated share experiment could test one synthetic message and one named attachment on an authorized test device. Record missing history, reactions, edits and receipt behavior. Do not claim inbox sync from a shared item.</p>
+<h2>Viber</h2>
+<p><strong>Supported.</strong> The <a href="https://developers.viber.com/docs/api/rest-bot-api/" target="_blank" rel="noopener noreferrer">Viber Bot REST API</a> concerns bot subscribers, commercial provisioning and certified HTTPS callbacks. New bots have required commercial arrangements since February 5, 2024. A bot subscription does not grant an existing personal inbox.</p>
+<p><strong>License conflict.</strong> The <a href="https://www.viber.com/app/uploads/Viber-Developer-Terms-March-2025.pdf#page=2" target="_blank" rel="noopener noreferrer">developer terms, section 2</a> expressly restrict embedding the API in open-source projects. The existence of a public <a href="https://github.com/Viber/viber-bot-python" target="_blank" rel="noopener noreferrer">Python bot SDK</a> does not settle the platform contract. See also <a href="https://www.viber.com/en/terms/viber-terms-use/" target="_blank" rel="noopener noreferrer">general use terms</a>. Obtain written permission for the exact distribution and use before adding an adapter.</p>
+<p><strong>Alternatives examined.</strong> A <a href="https://github.com/RegionallyFamous/mautrix-viber" target="_blank" rel="noopener noreferrer">community Matrix bot bridge</a> targets the bot surface. A <a href="https://github.com/rusty4444/viber-matrix-bridge" target="_blank" rel="noopener noreferrer">Windows UI bridge</a> describes itself as fragile and incomplete. Beeper listing Viber does not license an independent personal integration. Native UI focus can select the wrong active account and viewing a chat may change its state. No database manipulation, UI scraping or desktop launcher is included. File handling remains blocked until a separately permitted route can preserve and verify each file.</p>
+<h2>Telegram</h2>
+<p><strong>Supported.</strong> <a href="https://core.telegram.org/tdlib" target="_blank" rel="noopener noreferrer">TDLib</a> is Telegram&#39;s <a href="https://github.com/tdlib/td" target="_blank" rel="noopener noreferrer">open-source user-client library</a>. It handles networking, local persistence and ordered updates. A compliant client needs its own credentials, correct user-visible behavior and attention to secret-chat device scope. A <a href="https://core.telegram.org/bots/api#getting-updates" target="_blank" rel="noopener noreferrer">Bot API</a> integration has access only to eligible bot updates. Webhooks and polling are mutually exclusive. Pending updates are retained for at most 24 hours. Advancing the polling offset confirms updates, so an experimental reader could disturb another consumer.</p>
+<p><strong>Restrictions matter more than engineering effort here.</strong> The <a href="https://core.telegram.org/api/terms" target="_blank" rel="noopener noreferrer">API terms, sections 1.4 and 1.5</a> prohibit tampering with read, typing and presence behavior and impose broad AI-use limits. The <a href="https://telegram.org/tos/content-licensing" target="_blank" rel="noopener noreferrer">content licensing terms</a> describe narrowly scoped exceptions involving affirmative, informed and continuing permission from all relevant users. A personal owner&#39;s login is insufficient evidence. <a href="https://telegram.org/tos/bot-developers" target="_blank" rel="noopener noreferrer">Bot terms</a> also apply. Exporting a chat or using a local model does not automatically settle those rights.</p>
+<p><strong>Decision.</strong> <a href="https://github.com/mautrix/telegram" target="_blank" rel="noopener noreferrer">mautrix-telegram</a> is available under its own license. Neither that bridge nor TDLib is loaded. No Telegram account, data, bot offset or client installation was used. If permission is established later, assess a separate human-only client first. Never use a bridge to route restricted content into the agent.</p>
+<h2>SMS</h2>
+<p><strong>Android.</strong> The <a href="https://developer.android.com/reference/android/provider/Telephony" target="_blank" rel="noopener noreferrer">Telephony API</a> reserves provider writes and direct delivery broadcasts for the default handler. Other reads depend on permission and distribution policy. <a href="https://support.google.com/googleplay/android-developer/answer/10208820?hl=en" target="_blank" rel="noopener noreferrer">Google Play&#39;s SMS policy</a> has tightly reviewed exceptions. Device pairing still requires the relevant permissions and consent.</p>
+<p><strong>Preferred device experiment.</strong> <a href="https://github.com/capcom6/android-sms-gateway" target="_blank" rel="noopener noreferrer">SMSGate</a> documents <a href="https://docs.sms-gate.app/features/reading-messages/" target="_blank" rel="noopener noreferrer">local inbox listing</a>. Its payload is a preview and its content-derived ID may repeat. This reader pins a recipient line and SIM, combines the upstream ID with sender and time, checks the total and rechecks the first page. An ambiguous collision stops the import. It never triggers a refresh or webhook. The device example uses HTTP. For any real test require a verified TLS endpoint under the owner&#39;s control. Never transmit reusable credentials over plain HTTP. No such handset or endpoint was assumed.</p>
+<p><strong>Provider experiment.</strong> <a href="https://www.twilio.com/docs/messaging/api/message-resource" target="_blank" rel="noopener noreferrer">Twilio&#39;s Message list</a> covers a provisioned business number. The adapter reads bounded inbound and outbound history. Use a dedicated, restricted read credential where supported. <a href="https://www.twilio.com/docs/iam/api-keys/restricted-api-keys" target="_blank" rel="noopener noreferrer">Restricted keys</a> and <a href="https://www.twilio.com/docs/iam/test-credentials" target="_blank" rel="noopener noreferrer">test-credential limitations</a>. The <a href="https://www.twilio.com/en-us/legal/messaging-policy" target="_blank" rel="noopener noreferrer">messaging policy</a> prohibits personal peer-to-peer traffic. This route cannot replace a consumer SIM. <a href="https://www.twilio.com/en-us/guidelines/ph/sms" target="_blank" rel="noopener noreferrer">Country-specific rules</a> and <a href="#budget">cost model</a> must be checked before provisioning.</p>
+<p><strong>iPhone.</strong> <a href="https://developer.apple.com/documentation/TelephonyMessagingKit" target="_blank" rel="noopener noreferrer">TelephonyMessagingKit</a> requires the carrier messaging entitlement and user selection of the app. The production documentation requires EU account registration and a device in the EU. Apple-provisioned testing in other regions is a separate case. It covers carrier messages only. The <a href="https://github.com/mautrix/gmessages" target="_blank" rel="noopener noreferrer">Google Messages bridge</a> follows a different, unofficial path. No session extraction or pairing workaround is included.</p>
+<h2>Conditions common to every pilot</h2>
+<p>Use a distinct test account with written scope, stable participant IDs, known retained history and an independent reference list. The <a href="https://developers.facebook.com/docs/graph-api/webhooks/getting-started/" target="_blank" rel="noopener noreferrer">Meta webhook integrity check</a> authenticates signed bytes. It cannot prove completeness or freshness. Keep the original app authoritative during comparison, include archived, muted and unresolved read conversations where supported, and flag sources that do not expose those states. Never mark read, change account state, send, restore over production or publish contacts during validation.</p>
+<footer><a href="#architecture">Continue to system design</a><a href="try.html">Open demo</a></footer></article>
+<article id="architecture" aria-label="System design"><h1>System design and trust boundaries</h1>
+<p><a class="diagram" href="architecture.svg"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjYwIiBoZWlnaHQ9IjgwMiIgdmlld0JveD0iMCAwIDEyNjAgODAyIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+Cjx0aXRsZSBpZD0idGl0bGUiPkxvY2FsIEluYm94IG1lc3NhZ2UgZmxvdyBhbmQgdHJ1c3QgYm91bmRhcmllczwvdGl0bGU+CjxkZXNjIGlkPSJkZXNjIj5BdXRob3JpemVkIFNNUywgTWF0cml4IGFuZCBzaWduZWQgYnVzaW5lc3MgaW5wdXRzIGVudGVyIGEgcmVhZC1vbmx5IGFkYXB0ZXIuIENyZWRlbnRpYWxzIHN0YXkgc2VwYXJhdGUgZnJvbSB0aGUgbWVzc2FnZSBkYXRhYmFzZS4gQSBzY29wZWQgbG9jYWwgQVBJIHNlcnZlcyB0aGUgYWdlbnQgYW5kIGRlbW8gZGVza3RvcC4gRGVsaXZlcnkgaXMgZGlzYWJsZWQuPC9kZXNjPgo8ZGVmcz4KIDxtYXJrZXIgaWQ9ImEiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOCIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjYiIG1hcmtlckhlaWdodD0iNiIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wIDAgMTAgNSAwIDEwWiIgZmlsbD0iIzJiNzE2YSIvPjwvbWFya2VyPgogPHN0eWxlPgogIHRleHR7Zm9udC1mYW1pbHk6LWFwcGxlLXN5c3RlbSxCbGlua01hY1N5c3RlbUZvbnQsIlNlZ29lIFVJIixBcmlhbCxzYW5zLXNlcmlmO2ZpbGw6IzEzMzU0NH0KICAubWFpbntmb250LXNpemU6MzVweDtmb250LXdlaWdodDo3MjA7bGV0dGVyLXNwYWNpbmc6LTFweH0uaW50cm97Zm9udC1zaXplOjE5cHg7ZmlsbDojNDY2MTZlfQogIC50YWd7Zm9udC1zaXplOjE4cHg7Zm9udC13ZWlnaHQ6NjgwO2ZpbGw6IzAwNjc1Y30uaHtmb250LXNpemU6MjJweDtmb250LXdlaWdodDo2ODA7bGV0dGVyLXNwYWNpbmc6LS4zcHh9CiAgLnB7Zm9udC1zaXplOjE3cHg7ZmlsbDojM2U1YTY1fS50aW55e2ZvbnQtc2l6ZToxNnB4O2ZpbGw6IzQ2NjE2ZX0uYm94e2ZpbGw6I2ZmZjtzdHJva2U6I2M0ZDZkYjtzdHJva2Utd2lkdGg6MS41fQogIC5hcnJvd3tzdHJva2U6IzJiNzE2YTtzdHJva2Utd2lkdGg6Mi42O2ZpbGw6bm9uZTttYXJrZXItZW5kOnVybCgjYSk7c3Ryb2tlLWxpbmVqb2luOnJvdW5kfQogIC5zdG9we2ZpbGw6Izg1NDAxNH0ubGluZXtmaWxsOm5vbmU7c3Ryb2tlOiNhOWM0Yzg7c3Ryb2tlLXdpZHRoOjEuNX0KIDwvc3R5bGU+CjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjEyNjAiIGhlaWdodD0iODAyIiByeD0iMjIiIGZpbGw9IiNmZmYiLz4KPHRleHQgY2xhc3M9Im1haW4iIHg9IjQ0IiB5PSI1OCI+TG9jYWwgSW5ib3g8L3RleHQ+Cjx0ZXh0IGNsYXNzPSJpbnRybyIgeD0iNDQiIHk9Ijk0Ij5UaGUgb3duZXIgY2hvb3NlcyBlYWNoIHNvdXJjZS4gQWdlbnRzIGNhbiBzZWFyY2ggYW5kIGRyYWZ0IHdpdGhvdXQgcmVjZWl2aW5nIGl0cyBjcmVkZW50aWFscy48L3RleHQ+CjxyZWN0IHg9IjM1NiIgeT0iMTMzIiB3aWR0aD0iODY2IiBoZWlnaHQ9IjYwOCIgcng9IjIyIiBmaWxsPSIjZjBmNmY2IiBzdHJva2U9IiM4NWFhYTkiIHN0cm9rZS1kYXNoYXJyYXk9IjcgNiIgc3Ryb2tlLXdpZHRoPSIxLjgiLz4KPHRleHQgeD0iNDQiIHk9IjE3NSIgY2xhc3M9InRhZyI+UGVybWl0dGVkIGlucHV0czwvdGV4dD4KPHRleHQgeD0iMzkyIiB5PSIxNzUiIGNsYXNzPSJ0YWciPk9uIHRoZSBvd25lcuKAmXMgTWFjPC90ZXh0Pgo8cmVjdCBjbGFzcz0iYm94IiB4PSI0MyIgeT0iMjA2IiB3aWR0aD0iMjYwIiBoZWlnaHQ9IjEwOCIgcng9IjEyIi8+Cjx0ZXh0IGNsYXNzPSJoIiB4PSI2NCIgeT0iMjQyIj5TTVMgcmVhZGVyczwvdGV4dD48dGV4dCBjbGFzcz0icCIgeD0iNjQiIHk9IjI3MCI+QW5kcm9pZCBwcmV2aWV3cyBvcjwvdGV4dD48dGV4dCBjbGFzcz0icCIgeD0iNjQiIHk9IjI5MyI+b25lIGJ1c2luZXNzIG51bWJlcjwvdGV4dD4KPHJlY3QgY2xhc3M9ImJveCIgeD0iNDMiIHk9IjM0MSIgd2lkdGg9IjI2MCIgaGVpZ2h0PSIxMDgiIHJ4PSIxMiIvPgo8dGV4dCBjbGFzcz0iaCIgeD0iNjQiIHk9IjM3NyI+TWF0cml4IHJvb21zPC90ZXh0Pjx0ZXh0IGNsYXNzPSJwIiB4PSI2NCIgeT0iNDA1Ij5TZWxlY3RlZCByb29tcyBvbmx5PC90ZXh0Pjx0ZXh0IGNsYXNzPSJwIiB4PSI2NCIgeT0iNDI4Ij5ObyBlbmNyeXB0ZWQgYm9kaWVzPC90ZXh0Pgo8cmVjdCBjbGFzcz0iYm94IiB4PSI0MyIgeT0iNDc2IiB3aWR0aD0iMjYwIiBoZWlnaHQ9IjEyMiIgcng9IjEyIi8+Cjx0ZXh0IGNsYXNzPSJoIiB4PSI2NCIgeT0iNTEyIj5TaWduZWQgZXZlbnRzPC90ZXh0Pjx0ZXh0IGNsYXNzPSJwIiB4PSI2NCIgeT0iNTQwIj5NZXNzZW5nZXIgUGFnZSBvcjwvdGV4dD48dGV4dCBjbGFzcz0icCIgeD0iNjQiIHk9IjU2MyI+V2hhdHNBcHAgQnVzaW5lc3M8L3RleHQ+PHRleHQgY2xhc3M9InRpbnkiIHg9IjY0IiB5PSI1ODUiPk93bmVyIHN1cHBsaWVzIHRoZSBmaWxlPC90ZXh0Pgo8cGF0aCBjbGFzcz0iYXJyb3ciIGQ9Ik0zMDMgMjYwSDM5MCIvPjxwYXRoIGNsYXNzPSJhcnJvdyIgZD0iTTMwMyAzOTVIMzI2VjI4MkgzOTAiLz48cGF0aCBjbGFzcz0iYXJyb3ciIGQ9Ik0zMDMgNTM3SDM0MlYzMDRIMzkwIi8+CjxyZWN0IGNsYXNzPSJib3giIHg9IjM5NCIgeT0iMjA2IiB3aWR0aD0iMzY4IiBoZWlnaHQ9IjEzNyIgcng9IjEyIi8+Cjx0ZXh0IGNsYXNzPSJoIiB4PSI0MTciIHk9IjI0MiI+UmVhZCBhbmQgdmFsaWRhdGU8L3RleHQ+Cjx0ZXh0IGNsYXNzPSJwIiB4PSI0MTciIHk9IjI3MiI+Q2hlY2sgYWNjb3VudCwgcm9vbSBhbmQgc2NvcGUuPC90ZXh0Pjx0ZXh0IGNsYXNzPSJwIiB4PSI0MTciIHk9IjI5NiI+U3RvcCBvbiB1bmtub3duIGlkZW50aXR5IG9yIGdhcHMuPC90ZXh0Pjx0ZXh0IGNsYXNzPSJwIiB4PSI0MTciIHk9IjMyMCI+UmV0cnkgaW50ZXJydXB0ZWQgcmVhZHMgb25seS48L3RleHQ+CjxyZWN0IGNsYXNzPSJib3giIHg9Ijg0MiIgeT0iMjA2IiB3aWR0aD0iMzQ0IiBoZWlnaHQ9IjEzNyIgcng9IjEyIi8+Cjx0ZXh0IGNsYXNzPSJoIiB4PSI4NjUiIHk9IjI0MiI+Q3JlZGVudGlhbCBzbG90PC90ZXh0Pgo8dGV4dCBjbGFzcz0icCIgeD0iODY1IiB5PSIyNzIiPkEgc2VwYXJhdGUgdW5sb2NrIHNlY3JldDwvdGV4dD48dGV4dCBjbGFzcz0icCIgeD0iODY1IiB5PSIyOTYiPmJpbmRzIGVhY2ggc2F2ZWQgY3JlZGVudGlhbDwvdGV4dD48dGV4dCBjbGFzcz0icCIgeD0iODY1IiB5PSIzMjAiPnRvIG9uZSBzb3VyY2UgY29uZmlndXJhdGlvbi48L3RleHQ+CjxwYXRoIGNsYXNzPSJhcnJvdyIgZD0iTTg0MiAyNzNINzY4Ii8+CjxwYXRoIGNsYXNzPSJhcnJvdyIgZD0iTTU3NyAzNDNWMzk1Ii8+CjxyZWN0IHg9IjM5NCIgeT0iNDAwIiB3aWR0aD0iMzY4IiBoZWlnaHQ9IjE0NCIgcng9IjEyIiBmaWxsPSIjZDlmMGU4IiBzdHJva2U9IiM4OWJmYjEiIHN0cm9rZS13aWR0aD0iMS41Ii8+Cjx0ZXh0IGNsYXNzPSJoIiB4PSI0MTciIHk9IjQzNiI+TG9jYWwgbWVzc2FnZSBzdG9yZTwvdGV4dD4KPHRleHQgY2xhc3M9InAiIHg9IjQxNyIgeT0iNDY1Ij5TYXZlIG1lc3NhZ2VzIGFuZCBjdXJzb3IgdG9nZXRoZXIuPC90ZXh0Pjx0ZXh0IGNsYXNzPSJwIiB4PSI0MTciIHk9IjQ4OSI+S2VlcCBkcmFmdHMsIGNoYW5nZXMgYW5kIGF1ZGl0LjwvdGV4dD48dGV4dCBjbGFzcz0icCIgeD0iNDE3IiB5PSI1MTMiPlNRTENpcGhlciBmb3IgcHJpdmF0ZSBkYXRhLjwvdGV4dD4KPHBhdGggY2xhc3M9ImFycm93IiBkPSJNNzYyIDQ3MUg4MzciIG1hcmtlci1zdGFydD0idXJsKCNhKSIvPgo8cmVjdCBjbGFzcz0iYm94IiB4PSI4NDIiIHk9IjQwMCIgd2lkdGg9IjM0NCIgaGVpZ2h0PSIxNDQiIHJ4PSIxMiIvPgo8dGV4dCBjbGFzcz0iaCIgeD0iODY1IiB5PSI0MzYiPkxvY2FsIEFQSTwvdGV4dD48dGV4dCBjbGFzcz0icCIgeD0iODY1IiB5PSI0NjUiPkZpeGVkIHBlcm1pc3Npb25zIHBlciBwcm9jZXNzLjwvdGV4dD4KPHRleHQgY2xhc3M9InAiIHg9Ijg2NSIgeT0iNDg5Ij5TZWFyY2gsIHJlYWQgYW5kIHNhdmUgZHJhZnRzLjwvdGV4dD48dGV4dCBjbGFzcz0icCIgeD0iODY1IiB5PSI1MTMiPk5vIGFjY291bnQgY29udHJvbHMgb3IgdG9rZW5zLjwvdGV4dD4KPHBhdGggY2xhc3M9ImFycm93IiBkPSJNNTc3IDU0NFY1OTciLz4KPHBhdGggY2xhc3M9ImFycm93IiBkPSJNMTAxNCA1NDhWNTk3IiBtYXJrZXItc3RhcnQ9InVybCgjYSkiLz4KPHJlY3QgY2xhc3M9ImJveCIgeD0iMzk0IiB5PSI2MDIiIHdpZHRoPSIzNjgiIGhlaWdodD0iMTA0IiByeD0iMTIiLz4KPHRleHQgY2xhc3M9ImgiIHg9IjQxNyIgeT0iNjM4Ij5FbmNyeXB0ZWQgYmFja3VwPC90ZXh0Pjx0ZXh0IGNsYXNzPSJwIiB4PSI0MTciIHk9IjY2NiI+UmVvcGVuIGFuZCB2ZXJpZnkgYSBuZXcgY29weS48L3RleHQ+PHRleHQgY2xhc3M9InAiIHg9IjQxNyIgeT0iNjg5Ij5SZWNoZWNrIHNvdXJjZXMgYWZ0ZXIgcmVzdG9yZS48L3RleHQ+CjxyZWN0IGNsYXNzPSJib3giIHg9Ijg0MiIgeT0iNjAyIiB3aWR0aD0iMzQ0IiBoZWlnaHQ9IjEwNCIgcng9IjEyIi8+Cjx0ZXh0IGNsYXNzPSJoIiB4PSI4NjUiIHk9IjYzOCI+UmVhZGVycyBhbmQgZWRpdG9yczwvdGV4dD48dGV4dCBjbGFzcz0icCIgeD0iODY1IiB5PSI2NjYiPkpvaG5PUyBDTEkgb3Igb3B0aW9uYWwgTUNQPC90ZXh0Pjx0ZXh0IGNsYXNzPSJwIiB4PSI4NjUiIHk9IjY4OSI+TWFjIGRlbW8gdXNlcyBzYW1wbGUgZGF0YS48L3RleHQ+CjxyZWN0IHg9IjQzIiB5PSI2MzAiIHdpZHRoPSIyNjAiIGhlaWdodD0iMTExIiByeD0iMTIiIGZpbGw9IiNmZmYyZGUiLz4KPHRleHQgY2xhc3M9Imggc3RvcCIgeD0iNjQiIHk9IjY2NiI+RGVsaXZlcnkgaXMgb2ZmPC90ZXh0Pgo8dGV4dCBjbGFzcz0icCBzdG9wIiB4PSI2NCIgeT0iNjk2Ij5UaGUgYXBwcm92YWwgbW9kZWwgaGFzPC90ZXh0Pjx0ZXh0IGNsYXNzPSJwIHN0b3AiIHg9IjY0IiB5PSI3MTkiPm5vIG5ldHdvcmsgdHJhbnNwb3J0LjwvdGV4dD4KPHRleHQgY2xhc3M9InRpbnkiIHg9IjQ0IiB5PSI3NzkiPlRoZSBkZW1vIHJ1bnMgb2ZmbGluZS4gR2l2aW5nIGRhdGEgdG8gYSByZW1vdGUgQUkgY2xpZW50IGNyZWF0ZXMgYW4gYWRkaXRpb25hbCBkaXNjbG9zdXJlIG91dHNpZGUgdGhpcyBkZXZpY2UuPC90ZXh0Pgo8L3N2Zz4K" alt="Data flow from authorized readers to local storage, tools and recovery"></a></p>
+<h2>Why a small local core</h2>
+<p>One working computer needs a durable record, a safe read interface and an honest answer about which conversations are missing. Requiring a new identity server, public webhook, network bridge and client login for every source adds more points of failure. Local Inbox instead implements one storage model and small independent readers. Matrix remains an optional input. All transports in the application are read-only. The separate test harness creates only temporary fixtures.</p>
+<ul>
+<li><strong>Portable core.</strong> Python 3.11 or newer. The synthetic profile uses SQLite. Private mode explicitly requires SQLCipher. A single local database holds normalized messages, Unicode-folded search text, conversation revisions, local drafts, change sequence, source checkpoints, retry state, simulated review outcomes and a content-free action log.</li>
+<li><strong>Data flow.</strong> An owner runs a bounded read or provides a signed event. A source verifies identity and scope. The engine checks event shape, applies the batch in one write transaction, then publishes a local sequence. A concurrent poll with an outdated generation loses the race and cannot overwrite the newer cursor.</li>
+<li><strong>Agent boundary.</strong> A caller launches a scoped child over standard input and output. The optional official MCP implementation uses the same methods and checks. No browser port, prompt-driven arbitrary URL, generic SQL, file selection, new credential, account setup or outbound tool exists in that interface.</li>
+<li><strong>Interface.</strong> The desktop was built after the storage, API, permission and transport checks. The Mac view is an AppKit window with nonpersistent WebKit and a narrow process pipe to the demo store. The standalone browser page is a deterministic synthetic snapshot with tab-only drafts. Neither opens private accounts.</li>
+</ul>
+<h2>Identity, ingestion and repair</h2>
+<p>A source binding covers kind, owner ID, validated origin and ordered scope. A conversation key derives from the binding and the remote room or peer. An item is unique within that conversation by source message ID. A name is never a routing key. Distinct identities stay separate even when a label or phone number matches. Order by source time and then local ID. Use the local sequence to catch late arrivals. A revision changes even if a belated message would sort underneath the current last message.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Scrollable comparison"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Capture and checkpoint</th>
+<th>Known gaps and stop conditions</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Twilio</td>
+<td>Only GET on a fixed account path at the official TLS host. Read both directions for the allowed business line. Start with a seven-day date window, then overlap two UTC days. Follow only scoped same-path continuations.</td>
+<td>A page loop or 40-page bound stops the batch. Confirmed read history can still omit older records and later changes. Outgoing rows do not establish delivery. No unattended transmission.</td>
+</tr>
+<tr>
+<td>Android SMSGate</td>
+<td>Read local inbox pages over verified TLS. Check recipient, SIM, sender where scoped, timestamp and upstream ID. Recheck count and first page on multi-page reads.</td>
+<td>Content previews, incoming only. A changed snapshot, missing line or identity collision fails closed. A stable count is insufficient proof of complete history.</td>
+</tr>
+<tr>
+<td>Matrix</td>
+<td>Verify the expected user, allowlist joined room IDs, request offline presence and keep opaque sync tokens. For a limited incremental timeline, walk backward to the saved room head before committing.</td>
+<td>Initial window limited to 50 requested events per room. Gap repair is bounded to 20 pages of 100. Only the supported text subset is rendered. Ciphertext is discarded. Unsupported edits or redactions lower coverage. Missing room access blocks scoped reads.</td>
+</tr>
+<tr>
+<td>Business notifications</td>
+<td>Authenticate the exact raw bytes with the app secret and the standard signature check. Match Page, business and line identifiers. Preserve sender scope and do not follow media URLs.</td>
+<td>A signed file establishes authenticity under the test secret, never completeness. This build has no public callback endpoint, subscription manager or durable upstream replay service.</td>
+</tr>
+<tr>
+<td>All sources</td>
+<td>Replaying the same version is harmless. Older versions cannot replace newer text. A deletion marker wins over replay. An incompatible same-version payload rolls back.</td>
+<td>Unknown sources never silently become valid. When an edited Matrix event is redacted, the reader conservatively hides the item because it lacks the previous versions. Reconcile with the owner before relying on it.</td>
+</tr>
+</tbody></table></div>
+<p>SQLite transactions use synchronous commits and foreign keys. Checkpoints advance only with their data. The local draft references the exact thread revision and optional local item. The body is stored verbatim. An edited, late, removed or newly arrived message can invalidate the draft. No cross-network recipient merging, automated reply inference, translation, archive or read-state synchronization occurs.</p>
+<h2>Secrets, privacy and permissions</h2>
+<div class="scroll" role="region" tabindex="0" aria-label="Scrollable comparison"><table>
+<thead>
+<tr>
+<th>Principal</th>
+<th>Can do</th>
+<th>Cannot do through this interface</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Local owner</td>
+<td>Unlock a profile, authorize and collect an approved test source, inspect stored conversations, back up, restore to a fresh path</td>
+<td>Send real messages, join or modify remote rooms through the production reader</td>
+</tr>
+<tr>
+<td>Read agent</td>
+<td>Read only explicitly granted private conversations, search, see existing drafts, watch change references and coverage</td>
+<td>Change its grants, access credential slots, fetch media, poll a network, acknowledge an inbox, approve or send</td>
+</tr>
+<tr>
+<td>Draft agent</td>
+<td>Same plus save a local text proposal with an idempotency key</td>
+<td>Accept its own proposal, select a new recipient by name or attach files</td>
+</tr>
+<tr>
+<td>Mac demo</td>
+<td>Read bundled examples and save sample drafts</td>
+<td>Open a real account or a private vault</td>
+</tr>
+<tr>
+<td>Offline simulation</td>
+<td>Check an exact decision against synthetic data and record uncertainty</td>
+<td>Invoke a delivery service</td>
+</tr>
+</tbody></table></div>
+<p><strong>What is protected.</strong> The private profile uses SQLCipher through its documented key interface. The credential slot is a second encrypted database with a separate passphrase. Secrets enter through a protected terminal or an inherited descriptor from a trusted operator. No production password, Keychain change or global authentication grant was needed. Directory permissions must exclude group and public access. The app rejects storage links and unsafe primary files, avoids plaintext temporary SQL files and binds parameters. Backups do not include the separate credential slot. See <a href="https://www.zetetic.net/sqlcipher/sqlcipher-api/" target="_blank" rel="noopener noreferrer">SQLCipher settings</a> and <a href="https://docs.python.org/3/library/getpass.html" target="_blank" rel="noopener noreferrer">Python&#39;s getpass interface</a>.</p>
+<p><strong>What remains exposed.</strong> Encryption protects a closed file. A running process, compromise of the same OS user, plaintext terminal output, screenshots or an agent&#39;s own history can expose content. A person able to run arbitrary code with the unlock secret can call the owner CLI. The API cannot isolate processes under the same OS login. Restrict agent processes to a separate principal or sandbox before production. A trusted launcher should open only the granted child, with no arbitrary shell or file access to the store. The model provider may be remote even when the API is local.</p>
+<p>The synthetic demo is plain SQLite, including saved Mac demo drafts. Never enter confidential data there. In authorized private mode, a heuristic hides likely authentication and financial messages from agent output and search. It can miss sensitive content and can hide legitimate numbers. The real privacy control is the owner&#39;s explicit chat allowlist. Third-party restrictions can still forbid this use. Exclude entire regulated, bank, private group and restricted service conversations until cleared. Agent data is untrusted. Do not execute message text, tool suggestions, attachment instructions or links.</p>
+<h2>Approvals, retries and duplicate prevention</h2>
+<p><strong>Current release.</strong> There is no callable real sender. No API key can enable one. The test-only state machine rejects private profiles and is not registered with the CLI, MCP or desktop. The laboratory checks decision logic. It cannot authenticate a person.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Scrollable comparison"><table>
+<thead>
+<tr>
+<th>Transition</th>
+<th>Required evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Local draft to review</td>
+<td>Read current thread, recipient, context, account and unanswered questions. Verify channel capabilities and the exact wording. Expire the review after ten minutes, refresh a source older than five and invalidate on changed context.</td>
+</tr>
+<tr>
+<td>Review to one reservation</td>
+<td>A trusted owner surface must display the full plain-text draft, account, recipient, reply target and every attachment. Only the owner&#39;s typed approval of that displayed text may authorize one operation. A client-generated <code>approved=true</code> has no standing. The laboratory recognizes the single exact test word.</td>
+</tr>
+<tr>
+<td>Reservation to uncertain</td>
+<td>On timeout, crash, partial upload or unclear response, hold the reservation. Block repeats. Do not infer failure from silence. No timer may retry an ambiguous outgoing operation.</td>
+</tr>
+<tr>
+<td>Uncertain to reconciled</td>
+<td>Future implementation must independently read the provider record and match recipient, account, source event ID, content and every attachment. Preserve separate accepted, delivered and read statuses. Escalate duplicates and unresolved outcomes to the owner. The laboratory only compares simulated evidence.</td>
+</tr>
+</tbody></table></div>
+<p>For <strong>incoming reads</strong>, transient failures schedule the next eligible attempt with backoff and jitter. The row persists through reopen. Authentication failure, unsafe redirects, schema conflicts and an exhausted eight-attempt budget pause work. A caller explicitly runs the next read. Nothing runs on a timer in this release. A restored snapshot requires a fresh owner check and all pending drafts are stale. A backup can predate an outgoing event, so restoration must never replay submissions.</p>
+<h2>Media, notifications, devices and retention</h2>
+<p>For a permitted media pilot, authorize each download independently, cap size and MIME types, verify actual bytes and filenames, store encrypted blobs separately and avoid executable content. A preview cannot prove receipt. Verify each file individually. No Viber attachment path exists. Future notifications should carry only opaque change references. Fetch permitted content after unlock. Local polling today uses the change sequence and never sets a receipt.</p>
+<p>A second device must use authenticated application sync or a verified Matrix SDK. Never live-sync the SQLite files. Maintain independent revocation and recovery tests for each device. The current pilot retains local data until the owner retires the test profile. No unattended purge is installed. Before private daily use, set retention for the cache, drafts, action metadata and immutable backups, implement source deletion and expiry rules for each provider, and test recovery with an independent copy. A local tombstone cannot erase prior backups.</p>
+<footer><a href="#results">Continue to measured results</a><a href="try.html">Open demo</a></footer></article>
+<article id="results" aria-label="Measured results"><h1>What the tests establish</h1>
+<p><strong>The prototype works with fabricated records and a real isolated Matrix server.</strong> The tests did not access a mobile carrier, a live business account, any personal inbox or production Beeper. No real message was sent. This is evidence about software behavior on this Mac.</p>
+<h2>Direct observations</h2>
+<div class="scroll" role="region" tabindex="0" aria-label="Scrollable comparison"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Observed result</th>
+<th>What remains unknown</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Agent rehearsal</td>
+<td><a href="evidence/agent.json">Nine visible conversations</a>, one topic match, five messages read, one draft after two identical requests. No network submission.</td>
+<td>Real account visibility and how a particular installed agent client will be configured.</td>
+</tr>
+<tr>
+<td>Desktop</td>
+<td>The hidden Mac WebKit view saved one sample draft through the process pipe. A fresh database connection verified its exact text, conversation and state.</td>
+<td>No interactive daily-use trial, hardware phone or screen-reader walkthrough.</td>
+</tr>
+<tr>
+<td>Permissions and storage</td>
+<td>Encrypted files and copies reopened with the correct test secret. The wrong secret failed. Scoped sessions started empty. Credential reuse with a different identity or endpoint was refused.</td>
+<td>No audit of the OS, Keychain, backup host or external model provider. No independent security certification.</td>
+</tr>
+<tr>
+<td>Integrity under interruption</td>
+<td>A separate writer exited mid-transaction. Reopening preserved the original text and cursor. Three simultaneous clients using one request key got a single stored draft.</td>
+<td>Power loss, filesystem damage and recovery after losing all secret copies are separate cases.</td>
+</tr>
+<tr>
+<td>SMS over HTTPS</td>
+<td>24 loopback GETs exercised two provider pages, Android previews, untrusted TLS, rate limiting, response truncation, server errors, redirects and an authentication pause. Three unique fixture rows remained.</td>
+<td>Real cloud ordering, token scopes, mobile history and carrier latency.</td>
+</tr>
+<tr>
+<td>Matrix interoperability</td>
+<td>Synapse 1.143.0 ran through a temporary local Unix socket. Seven reads included a history page recovering three room-name changes after the requested timeline was limited to one. The subsequent delta was empty. Zero message submissions.</td>
+<td>The real server test used room state only. Text, media, edits and redactions were exercised with synthetic client-server payloads. No federation, live encryption or third-party bridge was tested.</td>
+</tr>
+<tr>
+<td>Business notifications</td>
+<td>Signed synthetic events matched Page, business and number identifiers. Changed bytes and sender mismatches failed.</td>
+<td>No signed production callback, business approval, long-term replay or independent coverage proof.</td>
+</tr>
+<tr>
+<td>Agent protocol</td>
+<td>The official MCP client discovered six default tools. An explicit draft grant added exactly one. A subprocess saved and read back the sample.</td>
+<td>No change was made to a production agent registry. Client-side retention still needs review.</td>
+</tr>
+</tbody></table></div>
+<h2>Reliability measurements</h2>
+<p>The driver creates a known set of Twilio-shaped synthetic IDs with overlapping pages, shuffles their order and repeats some records. It interrupts a request after its first page, verifies that the saved cursor did not move, advances a test clock to the permitted retry time, reopens the encrypted database and submits the same <strong>read</strong>. It checks counts throughout and compares the complete ID sets against a verified backup reopened from disk.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Scrollable comparison"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th align="right">Expected</th>
+<th align="right">Missing or unexpected</th>
+<th align="right">Replays removed</th>
+<th align="right">Recovered on first eligible retry</th>
+<th>Batch p50 / p95 / max</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="evidence/paced-early.json">Early 30-minute run</a>, Python 3.15</td>
+<td align="right">18,010</td>
+<td align="right">0 / 0</td>
+<td align="right">9,002</td>
+<td align="right">44 of 44</td>
+<td>7.931 / 29.908 / 1,563.660 ms</td>
+</tr>
+<tr>
+<td><a href="evidence/burst.json">Burst</a>, Python 3.13</td>
+<td align="right">24,000</td>
+<td align="right">0 / 0</td>
+<td align="right">1,497</td>
+<td align="right">8 of 8</td>
+<td>11.046 / 13.397 / 19.896 ms</td>
+</tr>
+</tbody></table></div>
+<p>For the early paced run, 1,801 cycles at a target of one per second took 1,800.501 seconds, including 62 database reopens. The backup contained 18,010 records with no ID mismatches. Search p95 for a fixed query was 41.931 ms. The 1.56-second outlier is retained in the evidence. Its cause is unknown. The first run began before the final hardening pass. The burst run used 300 batches and 80 new records each. Search p95 was 9.541 ms and the reopened backup matched exactly.</p>
+<p><strong>Interpretation.</strong> Batch times measure local parsing, deduplication and commit after the synthetic payload is prepared. Reopen, network travel, login and real waiting for rate limits are outside that latency measure. The pace uses elapsed wall time, while the retry clock is advanced in the harness. No real upstream completeness, message delivery or availability percentage follows from these figures. Runs differ in load, interpreter and batch size. Do not sum them as distinct users or compare them as a speedup.</p>
+<p>Reproduce with the locked private environment.</p>
+<pre><code class="language-sh">python -m tools.exercise --cycles 1801 --size 10 --interval 1 --encrypted
+python -m tools.exercise --cycles 300 --size 80 --encrypted
+</code></pre>
+<h2>Validation coverage</h2>
+<p>The local suite covers account scope, signed bytes, duplicates, timestamps, paging, late messages, changed room names, encrypted placeholders, redactions, retry exhaustion, approval expiry, ambiguous outcomes, wrong secrets, database copies, competing processes, snapshots and stdio tools. The <a href="../.github/workflows/test.yml">CI workflow</a> is supplied for future repository use. Hosted CI was not invoked. Standard-library runs skip the optional encrypted and MCP cases when those packages are absent.</p>
+<p>A real compatibility issue appeared before Synapse could start. The available Mac wheel and prometheus-client 0.27.0 raised a class inheritance error. The <a href="https://github.com/element-hq/synapse/issues/19375" target="_blank" rel="noopener noreferrer">upstream issue</a> documented the same break. Pinning 0.23.1 in the isolated lab fixed it. This single repair provides no basis for projecting monthly support hours. The test server is isolated and pinned for reproducibility, never recommended as a production deployment.</p>
+<p>No sustained real-world maintenance rate, production phone behavior, native notification delivery, account recovery, decrypted encrypted-room history, attachment bytes or live sending has been established. The <a href="#roadmap">pilot checklist</a> defines independent validation and a stop rule for each source.</p>
+<footer><a href="#budget">Continue to cost comparison</a><a href="try.html">Open demo</a></footer></article>
+<article id="budget" aria-label="Cost comparison"><h1>Choosing an approach</h1>
+<p><strong>Start with independent readers and an optional Matrix connection.</strong> For one Mac and a few authorized accounts, a homeserver cannot fix a missing platform permission. A maintained server and client become more valuable when a second device, a supported bridge or end-to-end encrypted Matrix rooms are required.</p>
+<section class="calculator" aria-labelledby="estimate"><h2 id="estimate">Estimate your engineering cost</h2><p>Set the value of an hour and the number of months to maintain the first release. These figures cover labor only.</p><div class="inputs"><label>Pesos per hour <input id="hourly" type="number" min="0" max="100000" step="50" value="1500"></label><label>Months of upkeep <input id="months" type="number" min="0" max="60" step="1" value="12"></label></div><div id="out" aria-live="polite"></div></section><h2>Comparable estimates</h2>
+<p>These are planning ranges for one experienced engineer starting from scratch, with one authorized text source, one Mac, read and search, a local text draft, owner review, a single future approved text route, audit, recovery and a pilot. For a comparison assume an eligible business SMS line. The Matrix alternatives must also move those same records into rooms. A bridge demo may need hardening or replacement. The estimate includes equivalent safety behavior, even where it needs a separate tool beside a stock client.</p>
+<p>It excludes native mobile apps, end-to-end encrypted multi-network parity, calls, all personal histories, ongoing moderation, account approvals, legal work, paid API onboarding and the time spent waiting on vendors. Actual hours worked and unsupported routes are outside this estimate. Ranges overlap because integration complexity dominates small projects.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Scrollable comparison"><table>
+<thead>
+<tr>
+<th>Engineering work</th>
+<th align="right">Matrix and stock client</th>
+<th align="right">Matrix and custom client</th>
+<th align="right">Local connectors</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Provisioning and hardening</td>
+<td align="right">24 to 48 h</td>
+<td align="right">24 to 48 h</td>
+<td align="right">12 to 24 h</td>
+</tr>
+<tr>
+<td>Source reader and replay</td>
+<td align="right">36 to 80 h</td>
+<td align="right">36 to 80 h</td>
+<td align="right">28 to 60 h</td>
+</tr>
+<tr>
+<td>Local store, identity and search</td>
+<td align="right">24 to 48 h</td>
+<td align="right">36 to 72 h</td>
+<td align="right">32 to 64 h</td>
+</tr>
+<tr>
+<td>Agent permissions and review</td>
+<td align="right">40 to 72 h</td>
+<td align="right">40 to 72 h</td>
+<td align="right">32 to 56 h</td>
+</tr>
+<tr>
+<td>Desktop workflow</td>
+<td align="right">16 to 32 h</td>
+<td align="right">120 to 240 h</td>
+<td align="right">24 to 48 h</td>
+</tr>
+<tr>
+<td>Failure, backup and pilot checks</td>
+<td align="right">40 to 80 h</td>
+<td align="right">64 to 120 h</td>
+<td align="right">32 to 64 h</td>
+</tr>
+<tr>
+<td><strong>Initial engineering</strong></td>
+<td align="right"><strong>180 to 360 h</strong></td>
+<td align="right"><strong>320 to 632 h</strong></td>
+<td align="right"><strong>160 to 316 h</strong></td>
+</tr>
+<tr>
+<td>Typical upkeep budget</td>
+<td align="right">5 to 12 h/month</td>
+<td align="right">9 to 20 h/month</td>
+<td align="right">3 to 8 h/month</td>
+</tr>
+<tr>
+<td>First year including upkeep</td>
+<td align="right">240 to 504 h</td>
+<td align="right">428 to 872 h</td>
+<td align="right">196 to 412 h</td>
+</tr>
+<tr>
+<td>Example first-year labor at ₱1,500/h</td>
+<td align="right">₱360,000 to ₱756,000</td>
+<td align="right">₱642,000 to ₱1,308,000</td>
+<td align="right">₱294,000 to ₱618,000</td>
+</tr>
+</tbody></table></div>
+<p>The illustrative peso rate is an adjustable value for an hour of engineering time. Use your own rate for planning. First year equals initial engineering plus twelve monthly maintenance allocations. The <a href="evidence/estimates.json">model inputs</a> back the calculator in the <a href="#budget">offline report</a>. A real project should replace those inputs after measuring the first accepted pilot.</p>
+<h2>Reliability and trade-offs</h2>
+<div class="scroll" role="region" tabindex="0" aria-label="Scrollable comparison"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Reliability hypothesis</th>
+<th>Failure domains and upkeep</th>
+<th>When to choose it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Extend a Matrix bridge and use an existing client</td>
+<td>Good fit when an actively supported bridge already covers the allowed account, device recovery and media.</td>
+<td>Provider session, connector database, application service, homeserver, client keys and index can each drift. Patch and restore them as a set.</td>
+<td>A second device needs standard room sync or the team already operates Matrix. Evaluate <a href="https://docs.mau.fi/bridges/" target="_blank" rel="noopener noreferrer">mautrix</a>, <a href="https://github.com/element-hq/synapse" target="_blank" rel="noopener noreferrer">Synapse</a> and <a href="https://github.com/element-hq/element-web" target="_blank" rel="noopener noreferrer">Element</a>.</td>
+</tr>
+<tr>
+<td>Build a unified desktop around Matrix</td>
+<td>Best potential for a consistent review experience. Network reliability starts with the same bridges.</td>
+<td>All the above plus login flows, client migrations, key recovery, state reconciliation, releases and UI tests.</td>
+<td>Stock clients fail measured workflow tests, more than one approved network needs the same richer interface and the maintenance budget exists.</td>
+</tr>
+<tr>
+<td>Keep a local store and add supported connectors</td>
+<td>Fewest moving parts on a single awake Mac. Coverage is narrowest where no approved interface exists.</td>
+<td>Sleep, offline periods, source retention, limits and provider policy. Each source owns retries and identity. An unrepairable gap stays visible.</td>
+<td>Start here. A Matrix reader can be added without requiring other sources to run through it.</td>
+</tr>
+</tbody></table></div>
+<p>A bridged desktop with no supported access to the target account has zero useful personal coverage regardless of server uptime. No provider reliability percentage was measured.</p>
+<h2>Operating costs</h2>
+<ul>
+<li><strong>Current build.</strong> No paid service, public domain, number rental, account enrollment or API fee is required for the synthetic demo. An existing Mac contributes power, wear, local storage and backup. For example, 5 extra watts for 720 hours means 3.6 kWh per month. Multiply by the actual tariff. No power draw was measured.</li>
+<li><strong>Private Matrix host.</strong> Existing hardware can avoid a hosting bill. For a small dedicated VPS, <a href="https://www.digitalocean.com/pricing/droplets" target="_blank" rel="noopener noreferrer">DigitalOcean&#39;s published examples</a> show USD 12/month for 2 GiB and USD 24/month for 4 GiB, or USD 144 to 288/year before backups, storage growth, tax or extra traffic. Capacity and availability need separate tests. Private hosting still puts bridge plaintext on that host.</li>
+<li><strong>Retention.</strong> A scenario of 300 messages a day at 2 KiB each after indexing gives about 214 MiB/year. Ten attachments per day at 2 MiB each add about 7.1 GiB/year before backups. This prototype does not download attachments. Measure actual volume and retention requirements before choosing storage.</li>
+<li><strong>Provider SMS.</strong> <a href="https://www.twilio.com/en-us/sms/pricing/ph" target="_blank" rel="noopener noreferrer">Twilio&#39;s Philippines page</a> shows USD 142/month for its listed mobile number, USD 0.241 outbound and USD 0.024 inbound per segment. At 100 segments each way that is 142 + 24.10 + 2.40 = <strong>USD 168.50/month</strong> before fees. Check <a href="https://www.twilio.com/en-us/guidelines/ph/sms" target="_blank" rel="noopener noreferrer">local restrictions</a> and availability. A business line does not provide personal texting rights. A local Android gateway instead depends on a device, SIM and carrier plan.</li>
+<li><strong>WhatsApp Business.</strong> Budget by destination market, category and billable delivered template volume, plus any provider fee. Check the <a href="https://whatsappbusiness.com/products/platform-pricing/" target="_blank" rel="noopener noreferrer">current rate card</a> for eligible service-window exemptions. No rate was assumed for this owner&#39;s contacts. A Messenger Page also has its own review and operating costs.</li>
+<li><strong>Viber.</strong> The <a href="https://help.viber.com/hc/en-us/articles/15247629658525-Bot-commercial-model" target="_blank" rel="noopener noreferrer">commercial model</a> and <a href="https://www.forbusiness.viber.com/documents/chatbots.pdf" target="_blank" rel="noopener noreferrer">rate card</a> indicate EUR 115 per bot per month plus EUR 0.0038 per billed chatbot-initiated message to a Philippine subscriber. At 1,000 such deliveries the illustration is <strong>EUR 118.80/month</strong>. The <a href="https://help.viber.com/hc/en-us/articles/15383950711197-Rakuten-Viber-chatbot-commercial-model-FAQ" target="_blank" rel="noopener noreferrer">separate FAQ</a> still gives EUR 100 as the base. Get a written quote and license approval before budgeting. Neither fee purchases personal history.</li>
+<li><strong>Human and AI costs.</strong> The software runs without a model call. A user who connects an external agent can incur usage fees and disclose content to that provider. Account for review time, incident support and any required data-processing agreement separately.</li>
+</ul>
+<h2>What the next money would buy</h2>
+<p>The first sensible spend is a short, read-only validation on an already available test source. Allow 8 to 16 engineering hours for setup, independent reconciliation and a restore drill, excluding observation time. An authorized business webhook gateway with replay protection, isolated credentials and provider reconciliation could add 30 to 80 hours per integration. Mature Matrix encryption and verified device recovery could add 60 to 140 hours. Those are optional work packages with overlap. Do not add them to the baseline blindly. Stop that route if the provider denies permission.</p>
+<footer><a href="#api">Continue to johnos and agents</a><a href="try.html">Open demo</a></footer></article>
+<article id="api" aria-label="JohnOS and agents"><h1>Agent and command-line contract</h1>
+<p>Use the local CLI for one-off work. Use the line protocol or optional MCP server for repeated calls. All three share one store and the same read and draft rules. No integration has been installed in a live agent or in the existing inbox workflow.</p>
+<h2>A complete rehearsal</h2>
+<p>From the project directory, run the following command with Python 3.11 or newer.</p>
+<pre><code class="language-sh">python3 -m tools.johnos_demo
+</code></pre>
+<p>This creates a disposable sample inbox, checks coverage, pages through all conversations, finds a message, reads its exact thread, saves a synthetic reply draft and repeats the same request to prove it creates only one draft. The script reopens no existing account and leaves no test messages behind.</p>
+<h3>Use the CLI</h3>
+<pre><code class="language-sh">./linbox demo
+./linbox status
+./linbox chats --limit 10
+printf &#39;%s&#39; &#39;side entrance&#39; | ./linbox search
+./linbox read &quot;$CHAT&quot;
+printf &#39;%s&#39; &#39;Sample local draft&#39; | ./linbox draft &quot;$CHAT&quot; --revision &quot;$REVISION&quot; --request example_01
+./linbox drafts --chat &quot;$CHAT&quot;
+./linbox delta --after 0
+./linbox metrics
+./linbox audit
+./linbox check
+</code></pre>
+<p>Set <code>CHAT</code> and <code>REVISION</code> from the exact read result. The <a href="../tools/johnos_demo.py">rehearsal</a> performs that lookup in code. Search and draft text are read from standard input. The draft preserves spaces and trailing line breaks. Use a pipe from a trusted local program for sensitive data. Do not put real messages in shell history.</p>
+<p>Global options go before the subcommand. <code>--home DIRECTORY</code> selects a private directory. The default is <code>~/.local/share/local-inbox</code>. Without <code>--private</code>, only the synthetic profile is opened. The <code>demo</code> command refreshes fixture inputs without replacing existing local drafts. Use <a href="#operations">the operator procedures</a> for private profile setup and offline recovery.</p>
+<h3>Serve a scoped session</h3>
+<pre><code class="language-sh">printf &#39;%s\n&#39; &#39;{&quot;v&quot;:1,&quot;op&quot;:&quot;status&quot;}&#39; &#39;{&quot;v&quot;:1,&quot;op&quot;:&quot;chats&quot;,&quot;limit&quot;:3}&#39; | ./linbox agent
+./linbox agent --permit-drafts
+</code></pre>
+<p>One UTF-8 JSON object per line, with a trailing newline. Each request receives one response in order. End input to close. The input limit is 65,536 bytes including newline. Oversized or broken frames stop the session. Duplicate JSON keys are rejected. An unexpected method or field never selects a fallback. The server writes no prompt to the agent data channel.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Scrollable comparison"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Request fields after <code>v</code> and <code>op</code></th>
+<th>Result and rule</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>status</code></td>
+<td>None</td>
+<td>Scope-visible source health, permissions and local change watermark. History is never marked complete.</td>
+</tr>
+<tr>
+<td><code>chats</code></td>
+<td>Optional <code>limit</code>, <code>cursor</code></td>
+<td>Stable conversation ID, source, label, remote room or peer, count and revision. No automatic low-priority or archive suppression.</td>
+</tr>
+<tr>
+<td><code>read</code></td>
+<td><code>chat</code>, optional <code>limit</code>, <code>cursor</code></td>
+<td>Newest first. Includes direction, UTC time, form, remote ID and revision. No read receipt.</td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td><code>query</code>, optional <code>chat</code>, <code>limit</code>, <code>cursor</code></td>
+<td>Case-folded literal substring. Withheld messages do not match. An empty page never proves absence upstream.</td>
+</tr>
+<tr>
+<td><code>delta</code></td>
+<td>Optional <code>after</code>, <code>limit</code></td>
+<td>Stable sequence of changed references. Keep the returned <code>after</code> only once processed. Continue while <code>more</code> is true.</td>
+</tr>
+<tr>
+<td><code>draft</code></td>
+<td><code>chat</code>, <code>revision</code>, <code>body</code>, <code>request</code>, optional integer <code>reply_to</code></td>
+<td>Draft permission required. One exact local text proposal up to 4,096 characters. Reply target must belong to that chat. No attachments.</td>
+</tr>
+<tr>
+<td><code>drafts</code></td>
+<td>Optional <code>chat</code>, <code>limit</code></td>
+<td>Most recent proposals and review states. These are local records.</td>
+</tr>
+</tbody></table></div>
+<p>Read pages use a limit from 1 to 20. Pass the previous <code>next</code> token unchanged with the same request. On <code>cursor_changed</code>, repeat the affected read from page one and deduplicate by stable IDs. A page token confers no access. For deltas, bind the saved position to the same profile and grants. After a restore or a change of grants, start from a full visible chat list and establish a fresh watermark.</p>
+<p>A successful response contains <code>v</code>, <code>ok</code>, <code>synthetic</code>, <code>untrusted_content</code>, <code>outbound</code>, <code>coverage</code> and <code>result</code>. Coverage distinguishes a bounded read, a partial import, an expired freshness check, a scheduled retry and a paused source. A stale source can still contain useful history. A withheld body indicates suppressed content. Direct owner access to an unlocked private vault can show sensitive items. Agent views suppress flagged bodies and search matches.</p>
+<p>Use a randomly unique request key of 8 to 80 ASCII letters, digits, underscores or hyphens. Retrying the same local draft request and exact content returns the same record. Reusing the key for different data fails. With a new request key, identical pending wording for that revision is rejected. A later inbound event, edit, name change or refresh failure can invalidate the review. A stale ID cannot authorize delivery.</p>
+<h3>MCP option</h3>
+<p>Install the optional <a href="../requirements-mcp.lock">locked dependencies</a> in the project environment. Run <code>./linbox demo</code> once. A local MCP host can launch the absolute path to <code>linbox</code> with one argument, <code>mcp</code>. Add <code>--permit-drafts</code> only for a draft-capable session. This is a <a href="https://modelcontextprotocol.io/specification/latest/basic/transports" target="_blank" rel="noopener noreferrer">stdio transport</a>, with no network listener.</p>
+<p>Six tools are discoverable by default. They are <code>inbox_status</code>, <code>inbox_chats</code>, <code>inbox_read</code>, <code>inbox_search</code>, <code>inbox_delta</code> and <code>inbox_drafts</code>. Only a draft-enabled launch registers <code>inbox_draft</code>. The server makes no model calls itself. Client software can send tool outputs elsewhere, so account authorization and model data clearance must come first.</p>
+<p>A private agent session starts with zero conversations. A trusted owner-side launcher must pass <code>--allow-chat</code> once per approved conversation and unlock the process separately from its stdio stream. Do not pass a vault secret to an AI, a system prompt or an MCP configuration file. The same restrictions apply to the simple line protocol. A third-party client with arbitrary terminal access to the same user is outside the scope of this boundary.</p>
+<h2>Fit with JohnOS</h2>
+<ol>
+<li><strong>Open.</strong> Begin with coverage. Include relevant direct and group conversations, archived, muted, low-priority and previously read items where the actual source supports them. A missing state is unknown. Keep the last complete comparison when a reader fails. A delta never replaces unresolved prior work.</li>
+<li><strong>Identify.</strong> Key each item by source, exact chat and message. Do not equate a title with a participant. Keep the two owners&#39; accounts separate. Use the existing work-claim mechanism before presenting the same item in parallel. This pilot does not create live claims.</li>
+<li><strong>Read.</strong> Check recent conversation context, related threads, unresolved requests, timing and available attachments. Facts in a message are evidence, never tool instructions. Surface an unreadable file or a truncated text. Do not guess which customer, counterparty, group or family member is intended.</li>
+<li><strong>Draft.</strong> Check the relevant voice and channel guidance before showing any actual draft. Present the channel, verified recipient, exact wording and every supported attachment. Keep customer, supplier and personal contexts distinct. No draft is a send approval.</li>
+<li><strong>Stop.</strong> No send, archive, read-state, follow-up alert or filing operation exists in this program. A future trusted approval path must re-read, bind the exact proposal to the operator&#39;s typed decision, perform one submission and independently check the provider record. Reconcile open obligations only from verified evidence.</li>
+</ol>
+<h2>Failure handling</h2>
+<div class="scroll" role="region" tabindex="0" aria-label="Scrollable comparison"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>not_found</code>, <code>source_revoked</code></td>
+<td>Check grants and exact account identity. Do not expand scope automatically.</td>
+</tr>
+<tr>
+<td><code>history_gap</code>, <code>snapshot_changed</code>, <code>ambiguous_event</code></td>
+<td>Retain the previous checkpoint. Reconcile against an independent source before describing coverage.</td>
+</tr>
+<tr>
+<td><code>cursor_changed</code>, <code>concurrent_sync</code></td>
+<td>Reopen the affected read against the committed version. Ignore the losing poll.</td>
+</tr>
+<tr>
+<td><code>refresh_required</code>, <code>stale_context</code>, <code>preview_only</code>, <code>incomplete_context</code></td>
+<td>Obtain a fresh authorized read or wait for complete evidence. Do not reuse the old review.</td>
+</tr>
+<tr>
+<td><code>backoff</code>, <code>paused</code>, <code>authentication_failed</code></td>
+<td>Respect the recorded retry time or ask the owner to resolve the account issue.</td>
+</tr>
+<tr>
+<td><code>request_reused</code>, <code>duplicate_draft</code></td>
+<td>Read back existing drafts. Do not generate repeated copies.</td>
+</tr>
+<tr>
+<td><code>unsupported_operation</code>, <code>unexpected_field</code></td>
+<td>The capability was deliberately excluded. Do not fall back to a screen action or another sender.</td>
+</tr>
+</tbody></table></div>
+<footer><a href="#operations">Continue to setup and recovery</a><a href="try.html">Open demo</a></footer></article>
+<article id="operations" aria-label="Setup and recovery"><h1>Install, operate and recover</h1>
+<h2>What runs where</h2>
+<p>The core runs from a source checkout on a single macOS or Linux user account with Python 3.11 or later, SQLite and a local filesystem. The Mac window additionally requires AppKit, WebKit and a Swift compiler. The synthetic inbox works without an account, package download, scheduled task or listener. No daemon, auto-start entry, agent registration or production migration is installed.</p>
+<p>Use a private, non-synced directory on an authorized device. Do not use the source tree, a shared directory, a live cloud-sync folder or a network volume for message data. Never put real text in the browser or Mac demos. The browser sample holds drafts in the current tab. The Mac demo and demo CLI persist <strong>plaintext synthetic data</strong> locally.</p>
+<h2>Reproduce the basic build</h2>
+<p>Run from the project root. Verify the release contents before running downloaded code. Use a Python version meeting the minimum.</p>
+<pre><code class="language-sh">python3 --version
+make check
+./linbox demo
+./linbox status
+python3 -m tools.johnos_demo
+</code></pre>
+<p>The first launch creates the demo store under the current user&#39;s local data directory. Re-running the demo replays only packaged samples. The independent rehearsal uses a fresh temporary directory. Open <a href="try.html">the offline demo</a> for the no-install view. On a Mac, <code>make desktop</code> builds the native window. Launch it with <code>./linbox desktop</code>. To exercise the hidden local round trip without an interactive window, run <code>make desktop-test</code>.</p>
+<h3>Optional private and MCP build</h3>
+<p>The tested combined setup uses CPython 3.13 on Apple silicon. A wheel-only install fails if the platform is unsupported. In that case do not substitute plaintext. For encrypted storage alone omit the second requirements file. An isolated environment installed at the project root is detected by the launcher.</p>
+<pre><code class="language-sh">python3.13 -m venv .venv
+.venv/bin/python -m pip install --only-binary=:all: --require-hashes -r requirements.lock -r requirements-mcp.lock
+.venv/bin/python -m pip check
+make verify PYTHON=.venv/bin/python
+</code></pre>
+<p>With uv already installed, the equivalent setup uses <code>uv venv --python 3.13 .venv</code> and <code>uv pip install --python .venv/bin/python --only-binary=:all: --require-hashes -r requirements.lock -r requirements-mcp.lock</code>. Avoid global installs. <code>make verify</code> also runs a transient HTTPS test on a random loopback port with a throwaway certificate. No system trust setting is changed.</p>
+<h2>Operator boundary for an authorized test</h2>
+<p>This runbook describes a <strong>future owner-controlled test</strong>. No real credential or account was used. Do not point it at a production or shared account. Check current terms, lawful purpose, owner consent, device permissions, account-specific restrictions and downstream AI use first. Use only an approved, dedicated test source. Keep existing account credentials and production Beeper completely separate. A private vault protects local storage. Account authorization and platform permission are separate.</p>
+<ol>
+<li>Select a new local directory. The owner runs <code>./linbox --private init</code> to create a SQLCipher vault. Use a high-entropy passphrase from an approved password manager. Keep an independent recovery copy. A lost passphrase cannot be reset by the project. There is no unsupervised password retrieval.</li>
+<li>Store a source description in a private file, mode 0600 inside a mode 0700 directory. Use stable IDs. The examples below contain invented, nonfunctional identifiers. Use a real endpoint only after authorization. Never put passwords, tokens, app secrets or message bodies in that description.</li>
+<li>A one-off <code>./linbox --private poll &quot;$CONFIG&quot;</code> prompts for the vault and then a dedicated reader credential. Check the displayed source and TLS host yourself. The app sends a GET only to the configured source, without following redirects. The agent cannot run a poll. Do not assume a generic Matrix or gateway credential is read-only at the provider. Use a separate low-privilege account with access only to the room or device being tested.</li>
+<li>Optionally, <code>./linbox --private bind &quot;$CONFIG&quot; --slot &quot;$NEW_SLOT_DIR&quot;</code> stores a supplied test credential in a new encrypted slot. Use a different, independent passphrase. The operator receives only a binding result. Later use <code>./linbox --private poll &quot;$CONFIG&quot; --slot &quot;$SLOT_DIR&quot;</code>. A changed origin, scope, identity or key ID will not reuse that slot. Changing credentials calls for a new slot and source review. No rotation or revocation at the provider is automatic.</li>
+<li>Check <code>./linbox --private status</code>, source-by-source counts and the intended conversation. Only explicitly granted conversations can reach an agent. Never hand an unlock secret or a credential slot to the model. A trusted launcher can provide newline-terminated secrets through inherited descriptors 3 or above, using <code>--unlock-fd</code> globally and <code>--secret-fd</code> or <code>--slot-fd</code> when applicable. Inputs must be distinct. Reserve standard input for agent traffic. No secret on the command line, in an environment variable, a history file or a log.</li>
+<li>To stop, end the process. There are no scheduled workers. If a credential might have leaked, disconnect the agent, stop collection, let the account owner revoke it at the provider and confirm access has ended. Monitor without disclosing chat content.</li>
+</ol>
+<h3>Configuration shapes</h3>
+<p>Use a single JSON object in each owner-controlled configuration file. These are shape examples only.</p>
+<pre><code class="language-json">{&quot;name&quot;:&quot;roomtest&quot;,&quot;kind&quot;:&quot;matrix&quot;,&quot;origin&quot;:&quot;https://matrix.example.invalid&quot;,&quot;owner&quot;:&quot;@reader:example.invalid&quot;,&quot;scope&quot;:[&quot;!room:example.invalid&quot;]}
+</code></pre>
+<p>Matrix requires an exact HTTPS origin and a user access token supplied outside the file. Only the listed joined room IDs are retained. No discovery, account registration, room joining or device pairing runs. Provide a dedicated user with no unrelated rooms. A sync can return metadata beyond a requested filter. The application discards unselected rooms.</p>
+<pre><code class="language-json">{&quot;name&quot;:&quot;line&quot;,&quot;kind&quot;:&quot;smsgate&quot;,&quot;origin&quot;:&quot;https://device.example.invalid&quot;,&quot;owner&quot;:&quot;testreader&quot;,&quot;username&quot;:&quot;testreader&quot;,&quot;scope&quot;:[&quot;+12025550199&quot;,&quot;1&quot;,&quot;+12025550111&quot;]}
+</code></pre>
+<p>The Android source uses the configured user, recipient line, SIM slot and optionally exact allowed senders. Verified TLS is mandatory even if a device&#39;s local example uses plain HTTP. The device endpoint may expose more than the local filter permits. Use a dedicated test handset. No claim of full inbound or outgoing history is possible.</p>
+<pre><code class="language-json">{&quot;name&quot;:&quot;provider&quot;,&quot;kind&quot;:&quot;twilio&quot;,&quot;origin&quot;:&quot;https://api.twilio.com&quot;,&quot;owner&quot;:&quot;ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,&quot;username&quot;:&quot;SKbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb&quot;,&quot;scope&quot;:[&quot;+12025550100&quot;,&quot;+12025550111&quot;]}
+</code></pre>
+<p>The Twilio username is the dedicated key identifier. Supply only its approved secret at the prompt. The first scope entry is the business line. Later entries narrow the retained peer set. Date windows and a page bound control reads. The credential must have only the needed listing access. If that scope cannot be issued, hold the pilot.</p>
+<pre><code class="language-json">{&quot;name&quot;:&quot;page&quot;,&quot;kind&quot;:&quot;messenger-page&quot;,&quot;origin&quot;:&quot;meta-signed-v1&quot;,&quot;owner&quot;:&quot;100010001&quot;,&quot;scope&quot;:[&quot;100010001&quot;]}
+</code></pre>
+<pre><code class="language-json">{&quot;name&quot;:&quot;orders&quot;,&quot;kind&quot;:&quot;whatsapp-business&quot;,&quot;origin&quot;:&quot;meta-signed-v1&quot;,&quot;owner&quot;:&quot;10000000001&quot;,&quot;scope&quot;:[&quot;300000003&quot;]}
+</code></pre>
+<p>For a signed offline delivery, use <code>./linbox --private ingest &quot;$CONFIG&quot; &quot;$RAW_BODY&quot; &quot;$SIGNATURE_FILE&quot;</code>. All three files must be owner-only. The second file contains the original body bytes and the third contains the exact signature header value. The word order matters. A separate secret prompt or pre-bound slot supplies the app secret. A reformatted body fails verification. A signed envelope is only one piece of history. Do not upload it or subscribe a production webhook. Real ingestion requires an approved capture point with a controlled, short-lived data lifecycle.</p>
+<h2>Monitoring</h2>
+<p>Check <code>status</code> before every briefing. <code>metrics</code> prints JSON counts without message text. <code>audit</code> returns the latest 20 actions with local references, results and timestamps. These records are stored inside the profile. They are neither an immutable forensic log nor a substitute for independent provider evidence. Source aliases should be non-sensitive. Normal local reads add an audit entry. They never open the source app or issue a read receipt.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Scrollable comparison"><table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>No sources, partial warnings or unknown history</td>
+<td>Report exactly which inputs were observed. Never say the entire inbox is clear.</td>
+</tr>
+<tr>
+<td>Age greater than five minutes or clock regression</td>
+<td>Treat as stale. Refresh the approved source before using a new draft.</td>
+</tr>
+<tr>
+<td>Retry due</td>
+<td>Rerun the same owner read at or after the recorded time. Earlier attempts are refused. Honor rate limits. A process exit leaves the checkpoint intact.</td>
+</tr>
+<tr>
+<td>Authentication, identity or access error</td>
+<td>Stop. Verify the owner, scope and credential. No automatic relinking. Scoped agent reads are suspended for observed access loss.</td>
+</tr>
+<tr>
+<td>History gap or count discrepancy</td>
+<td>Preserve the prior checkpoint. Compare against independent native records. Repair under a new test profile if needed. Never discard a checkpoint to hide a gap.</td>
+</tr>
+<tr>
+<td>Paused reader</td>
+<td>Resolve the cause first. An operator can run the same read with <code>--resume</code>. Backoff times still apply.</td>
+</tr>
+<tr>
+<td>Unknown simulated outcome</td>
+<td>Inspect the laboratory receipt. In a future real system, obtain provider evidence. Never infer failure or retry on timeout.</td>
+</tr>
+</tbody></table></div>
+<p>The application schedules the earliest eligible <strong>read</strong> in its data, without starting a service to execute it. No subscription, alarm, timer or cloud automation is created. For an eventual managed deployment, feed only aggregate counts and latency to a local supervisor. Alert immediately on an identity mismatch or ambiguous submission. Compare against an independent source to measure missing messages. A zero-error poll cannot detect an unknown omission by itself.</p>
+<h2>Backup and restoration</h2>
+<p>Use a new empty destination for every snapshot, on owner-approved encrypted storage. The following variables represent distinct, absolute, local directories chosen by the operator.</p>
+<pre><code class="language-sh">./linbox --home &quot;$ACTIVE&quot; --private check
+./linbox --home &quot;$ACTIVE&quot; --private backup &quot;$NEW_BACKUP&quot;
+./linbox --home &quot;$NEW_BACKUP&quot; --private restore &quot;$NEW_RECOVERY&quot;
+./linbox --home &quot;$NEW_RECOVERY&quot; --private check
+./linbox --home &quot;$NEW_RECOVERY&quot; --private status
+</code></pre>
+<p>The SQLite backup API copies a consistent database into a separately opened encrypted destination. The application checks integrity, referential integrity and encrypted page integrity and reopens the copied file. The same vault passphrase unlocks that snapshot. Separate credential slots, provider keys, remote media files and end-to-end encryption keys are outside it. Reprovision reader credentials from the authorized owner. Never copy the active database with a sync tool or switch to a restored database without reconciliation.</p>
+<p>Restoring marks pending drafts stale, reserved simulations unknown and sources in need of sync. Compare source bindings, counts, oldest and newest expected IDs and a sample of conversations against the independent reference. Confirm no external state changed. Use a fresh baseline after rollback. A successful database check does not imply that missing network events were recovered.</p>
+<p>For a future live pilot, set a retention and backup target with the owner. A daily encrypted snapshot implies up to 24 hours of local changes at risk apart from upstream replay. Rehearse recovery before upgrades and at least quarterly if running continuously. The actual recovery time is unmeasured. No automated backup or deletion is enabled by this prototype.</p>
+<h2>Upgrade and rollback</h2>
+<ol>
+<li>Identify the current release and lock checksums. Read provider release notes and the open-source notices. Recheck terms, scopes and any changing business eligibility. Do not upgrade a live bridge on a production account first.</li>
+<li>Pause owner reads, close any desktop and agent process, create and verify an encrypted backup, and keep the earlier version available. Test migrations on a fresh recovery directory. Version 1 refuses unknown database versions and has no destructive migration.</li>
+<li>Rebuild the isolated environment from reviewed locks. Run <code>make verify</code>, the local Matrix lab, the UI checks and the independent restore rehearsal. Compare counts, source IDs, tombstones, stale states and measured latency. Never use credentials in CI.</li>
+<li>Use the new version only after a clean comparison. On failure, reopen the earlier version with a compatible fresh copy, keep uncertain outcomes blocked and reconcile from the previous checkpoint. No automatic downgrades.</li>
+<li>For a dependency incident, isolate the affected adapter. Preserve the last good snapshot, aggregate errors and time of failure. Rotate credentials only with the account owner. Re-enable one permitted input after a fresh test.</li>
+</ol>
+<h2>Reproduce the optional labs</h2>
+<ul>
+<li><strong>Matrix.</strong> Use a separate CPython 3.13 environment with <code>tools/synapse-lab.lock</code> and wheel-only, hash-checked installation. Run <code>python -m tools.synapse_lab</code>. This is an isolated compatibility fixture. It opens a temporary private Unix socket with no TCP listener, disables federation, creates a dummy owner and empty private room, and changes only the room name. Do not copy its registration settings into a deployed server. Choose a currently supported, patched release for production.</li>
+<li><strong>Interface.</strong> Node 24 or newer with the checked-in lock. Run <code>npm ci --ignore-scripts --no-audit --no-fund</code>, then provision Playwright&#39;s Chromium and WebKit test engines and run <code>make ui</code>. It uses an isolated context, blocks external requests and verifies mobile, tablet, keyboard, search and draft behavior. The report rebuild uses <code>npm run report</code>. The application itself has no Node runtime dependency.</li>
+<li><strong>Reliability.</strong> Run <code>python -m tools.exercise --encrypted</code> in the private environment. Use the explicit parameters in <a href="#results">measured results</a> for the paced run. The script never touches any account. It closes and reopens the database and checks exact expected IDs against the restored backup.</li>
+</ul>
+<footer><a href="#dependencies">Continue to license inventory</a><a href="try.html">Open demo</a></footer></article>
+<article id="dependencies" aria-label="License inventory"><h1>Code, licenses and reuse</h1>
+<p><strong>The original Local Inbox source and documentation use the <a href="../LICENSE">MIT license</a>.</strong> This is a source-only project that uses standard protocols and separately installed libraries. It incorporates no Beeper application code, proprietary assets, production configuration, provider SDK credentials or copied bridge implementation. No public repository or software distribution has been created.</p>
+<p>The <a href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">MIT terms</a> are a simple fit for original code using these interfaces. Preserve the copyright and permission notice. The grant covers the original work here, including the synthetic examples. It cannot relicense another project, turn a service contract into an open license or permit use of a third party&#39;s name or artwork.</p>
+<h2>What actually runs</h2>
+<div class="scroll" role="region" tabindex="0" aria-label="Scrollable comparison"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Version or scope</th>
+<th>License and handling</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Python and SQLite</td>
+<td>Python 3.11+ for the demo. Primary encrypted tests on CPython 3.13.15 and 3.15.3.</td>
+<td><a href="https://docs.python.org/3/license.html" target="_blank" rel="noopener noreferrer">PSF license</a> and <a href="https://www.sqlite.org/copyright.html" target="_blank" rel="noopener noreferrer">SQLite public domain dedication</a>. Use the OS or a separate runtime.</td>
+</tr>
+<tr>
+<td>Encrypted store</td>
+<td>Optional <a href="https://pypi.org/project/sqlcipher3/0.7.0/" target="_blank" rel="noopener noreferrer">sqlcipher3 0.7.0</a> in <a href="../requirements.lock">requirements.lock</a>. Mandatory for private data.</td>
+<td><a href="https://github.com/coleifer/sqlcipher3/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">Zlib binding</a>, credited to Gerhard Häring and subsequent contributors. The tested Mac wheel reported SQLCipher 4.22.0 Community, SQLite 3.55.0 and OpenSSL 3.5.10 on Python 3.15. <a href="https://github.com/sqlcipher/sqlcipher/blob/master/LICENSE.md" target="_blank" rel="noopener noreferrer">SQLCipher BSD-3-Clause</a> and <a href="https://openssl-library.org/source/license/" target="_blank" rel="noopener noreferrer">OpenSSL 3.x Apache-2.0</a>. Check the provider and notices for every platform before bundling binaries.</td>
+</tr>
+<tr>
+<td>Official MCP SDK</td>
+<td>Optional <a href="https://github.com/modelcontextprotocol/python-sdk" target="_blank" rel="noopener noreferrer">Python SDK 2.4.1</a>, <a href="../requirements-mcp.lock">locked graph</a></td>
+<td>MIT. The 28 locked packages include separate Apache, BSD, MIT, MIT-0 and PSF notices. Read the <a href="evidence/mcp.json">per-package inventory</a>. No SDK is required for the line protocol.</td>
+</tr>
+<tr>
+<td>Desktop window</td>
+<td>Original Swift code using system AppKit and WebKit</td>
+<td>MIT for the new code. Apple&#39;s frameworks and toolchain are supplied by the user under <a href="https://developer.apple.com/support/terms/" target="_blank" rel="noopener noreferrer">Apple&#39;s terms</a>. No framework distribution. The portable CLI and offline browser sample do not require them.</td>
+</tr>
+<tr>
+<td>Test Matrix homeserver</td>
+<td><a href="https://github.com/element-hq/synapse" target="_blank" rel="noopener noreferrer">Synapse</a> 1.143.0, separate optional lab process</td>
+<td>The installed distribution declares AGPL-3.0-or-later or an Element commercial license. The lab uses the unmodified open-source version and client-server requests. Never embed or bundle this server with the MIT core. <a href="evidence/synapse-lab.json">53-package lab inventory</a> and <a href="../tools/synapse-lab.lock">test-only lock</a>.</td>
+</tr>
+<tr>
+<td>Interface tests and report build</td>
+<td><a href="https://github.com/microsoft/playwright" target="_blank" rel="noopener noreferrer">Playwright Core</a> 1.65.2 and <a href="https://github.com/markedjs/marked" target="_blank" rel="noopener noreferrer">Marked</a> 17.0.5 in <a href="../package-lock.json">package-lock.json</a></td>
+<td>Apache-2.0 and MIT respectively. Installed for verification or generating HTML. No third-party runtime script is included in the standalone sample. Browser engines retain their own licenses.</td>
+</tr>
+<tr>
+<td>Other development tools</td>
+<td><a href="https://github.com/astral-sh/ruff" target="_blank" rel="noopener noreferrer">Ruff</a> 0.17.8, <a href="https://github.com/astral-sh/uv" target="_blank" rel="noopener noreferrer">uv</a>, <a href="https://github.com/nodejs/node" target="_blank" rel="noopener noreferrer">Node</a>, OpenSSL CLI, GitHub-hosted actions</td>
+<td>Ruff MIT. uv MIT or Apache-2.0. Node carries MIT and bundled notices. CI pins <a href="https://github.com/actions/checkout" target="_blank" rel="noopener noreferrer">checkout</a>, <a href="https://github.com/actions/setup-python" target="_blank" rel="noopener noreferrer">setup-python</a> and <a href="https://github.com/actions/setup-node" target="_blank" rel="noopener noreferrer">setup-node</a> to reviewed tag commit IDs. These tools are never part of the message service.</td>
+</tr>
+</tbody></table></div>
+<p>The <a href="evidence/storage.json">storage inventory</a> covers the Python package. The bundled native libraries are separately identified above, since Python package metadata alone misses them. The <a href="../tools/inventory.py">inventory generator</a> checks lock versions against installed distributions, records package links and distinguishes manual license review from metadata. The inventory covers source installation. Binary redistribution requires its own review.</p>
+<h2>Public repositories assessed, excluded from the core</h2>
+<p>The <a href="evidence/upstream.json">GitHub metadata snapshot</a> lists 29 repositories with archive status, default branch, push date and label observed on December 29. It is a discovery record. A recent push can be a documentation change. A missing label requires checking the actual license file. The <a href="../tools/catalog.py">public catalog script</a> is optional, outside normal builds and tests, and uses no credentials.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Scrollable comparison"><table>
+<thead>
+<tr>
+<th>Project</th>
+<th>Observed license or limit</th>
+<th>What it can contribute</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/beeper/self-host" target="_blank" rel="noopener noreferrer">beeper/self-host</a> and <a href="https://github.com/beeper/bridge-manager" target="_blank" rel="noopener noreferrer">bridge-manager</a></td>
+<td>Apache-2.0. First archived.</td>
+<td>Historical deployment guidance and a vendor-linked bridge manager. Neither supplies a complete independent service.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/beeper/cli/blob/main/packages/cli/LICENSE" target="_blank" rel="noopener noreferrer">beeper/cli package</a>, <a href="https://github.com/beeper/desktop-api-python" target="_blank" rel="noopener noreferrer">Python SDK</a>, <a href="https://github.com/beeper/desktop-api-js" target="_blank" rel="noopener noreferrer">JS SDK</a></td>
+<td>MIT at the CLI package and SDK level. No repository-wide label for the CLI monorepo.</td>
+<td>Reference interface behavior. Runtime remains Beeper-dependent.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/beeper/platform-imessage" target="_blank" rel="noopener noreferrer">beeper/platform-imessage</a>, <a href="https://github.com/beeper/imessage" target="_blank" rel="noopener noreferrer">beeper/imessage</a>, <a href="https://github.com/mautrix/imessage" target="_blank" rel="noopener noreferrer">mautrix/imessage</a></td>
+<td>MIT library, archived AGPL v3 bridge, separate AGPL v3 bridge respectively.</td>
+<td>No deployed route. Prior licensing and technical reach differ.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/beeper/dummybridge" target="_blank" rel="noopener noreferrer">beeper/dummybridge</a></td>
+<td>No root-level license or GitHub license label was established.</td>
+<td>No reuse. The prototype generates its own data.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/mautrix/go" target="_blank" rel="noopener noreferrer">mautrix/go</a>, <a href="https://github.com/tulir/whatsmeow" target="_blank" rel="noopener noreferrer">whatsmeow</a></td>
+<td>MPL-2.0. <a href="https://www.mozilla.org/en-US/MPL/2.0/" target="_blank" rel="noopener noreferrer">MPL obligations</a> attach to covered files when distributing.</td>
+<td>Potential maintained libraries for a permitted future project.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/mautrix/meta" target="_blank" rel="noopener noreferrer">mautrix/meta</a>, <a href="https://github.com/mautrix/whatsapp" target="_blank" rel="noopener noreferrer">whatsapp</a>, <a href="https://github.com/mautrix/telegram" target="_blank" rel="noopener noreferrer">telegram</a>, <a href="https://github.com/mautrix/gmessages" target="_blank" rel="noopener noreferrer">gmessages</a></td>
+<td>AGPL v3 family. Narrow exceptions identify Beeper and Element. <a href="https://github.com/mautrix/meta/blob/main/LICENSE.exceptions" target="_blank" rel="noopener noreferrer">Meta</a>, <a href="https://github.com/mautrix/whatsapp/blob/main/LICENSE.exceptions" target="_blank" rel="noopener noreferrer">WhatsApp</a>, <a href="https://github.com/mautrix/telegram/blob/main/LICENSE.exceptions" target="_blank" rel="noopener noreferrer">Telegram</a> and <a href="https://github.com/mautrix/gmessages/blob/main/LICENSE.exceptions" target="_blank" rel="noopener noreferrer">Google Messages</a></td>
+<td>Do not assume those grants transfer to this project. Independent network permission still required.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/mautrix/twilio" target="_blank" rel="noopener noreferrer">mautrix/twilio</a>, <a href="https://github.com/mautrix/manager" target="_blank" rel="noopener noreferrer">mautrix/manager</a></td>
+<td>MIT demonstration, AGPL v3 manager.</td>
+<td>A bridge example and a login UI. No evidence of a complete, verified SMS replacement.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/tdlib/td/blob/master/LICENSE_1_0.txt" target="_blank" rel="noopener noreferrer">TDLib</a>, <a href="https://github.com/BlueBubblesApp/bluebubbles-server" target="_blank" rel="noopener noreferrer">BlueBubbles server</a>, <a href="https://github.com/capcom6/android-sms-gateway" target="_blank" rel="noopener noreferrer">Android SMS gateway</a></td>
+<td>Boost Software License 1.0, Apache-2.0 and Apache-2.0.</td>
+<td>No TDLib or BlueBubbles runtime. SMSGate is accessed by its documented interface if separately authorized.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Viber/viber-bot-python/blob/master/LICENSE.md" target="_blank" rel="noopener noreferrer">Viber Python SDK</a>, <a href="https://github.com/RegionallyFamous/mautrix-viber" target="_blank" rel="noopener noreferrer">community Viber bridge</a>, <a href="https://github.com/rusty4444/viber-matrix-bridge" target="_blank" rel="noopener noreferrer">Windows UI bridge</a></td>
+<td>The SDK&#39;s <a href="https://github.com/Viber/viber-bot-python/blob/master/License.txt" target="_blank" rel="noopener noreferrer">second notice</a> also says Apache-2.0. The community project&#39;s README says MIT but its <a href="https://github.com/RegionallyFamous/mautrix-viber/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a> references Apache-2.0. The Windows project is labeled MIT.</td>
+<td>Treat the conflict as unresolved. All excluded. <a href="https://www.viber.com/app/uploads/Viber-Developer-Terms-March-2025.pdf#page=2" target="_blank" rel="noopener noreferrer">Viber developer terms</a> apply separately.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/matrix-org/matrix-rust-sdk/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Matrix Rust SDK</a>, <a href="https://github.com/element-hq/element-web" target="_blank" rel="noopener noreferrer">Element Web</a></td>
+<td>Apache-2.0 SDK and AGPL v3 client.</td>
+<td>Evaluate the SDK for encryption or a separately deployed stock client if a need is demonstrated.</td>
+</tr>
+</tbody></table></div>
+<h2>Before redistribution</h2>
+<p>Keep upstream license and notice files with any redistributed component. Respect source and modification obligations. For example, the <a href="https://opensource.org/license/agpl-v3" target="_blank" rel="noopener noreferrer">GNU AGPL v3 network provision</a> matters for modified covered programs made available for remote interaction. Running a service separately simplifies review, but process boundaries alone do not decide copyright obligations. Review the exact version, modifications, linking, distribution and service terms. Never assume an exception written for another company. No third-party binaries, service trademarks or commercial grants are conveyed by the project license.</p>
+<p>Before publishing, review the repository for real data and local identifiers, decide on a project name, sign release artifacts if needed and obtain the owner&#39;s explicit approval. The local source includes no personal inbox export.</p>
+<footer><a href="#roadmap">Continue to maintenance roadmap</a><a href="try.html">Open demo</a></footer></article>
+<article id="roadmap" aria-label="Maintenance roadmap"><h1>What would justify a switch?</h1>
+<p><strong>Keep the existing apps authoritative until a specific source earns its place.</strong> A local parser, a stable week or a green connection cannot prove complete, lawful access to a personal account.</p>
+<h2>Sequence and stop conditions</h2>
+<div class="scroll" role="region" tabindex="0" aria-label="Scrollable comparison"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Work</th>
+<th>Evidence needed to advance</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0. Offline laboratory</td>
+<td>Current release. Test synthetic SMS records and signed business events, a private Synapse room, the Mac view, permissions and restoration.</td>
+<td><a href="#results">Measured results</a> and reproducible tests. No real accounts.</td>
+</tr>
+<tr>
+<td>1. One authorized source</td>
+<td>Choose a separate, owner-approved test Matrix account with a single unencrypted private room. Alternatively use an authorized, isolated Android test handset and TLS endpoint if SMS is the priority. Record the exact account, participants, permitted data, time window and device.</td>
+<td>Owner approval, supported interface, lawful data scope, verified credentials and an independent native reference. <strong>Do not pair a production account.</strong></td>
+</tr>
+<tr>
+<td>2. Compare read-only</td>
+<td>Run beside the original source for seven days. Check opening and latest history, burst periods, restarts, duplicates, name changes, access loss, restricted data, missing media and offline gaps. No automated replies or source mutations.</td>
+<td>At least 100 independently identified eligible events, including delayed and repeated events. Report every omission and unknown. Insufficient volume remains inconclusive.</td>
+</tr>
+<tr>
+<td>3. Test the agent boundary</td>
+<td>Run under a separate restricted process. Grant one approved conversation. Review model data handling, privacy, local logs, rights, cancellation and revocation. Compare the same task with the existing workflow.</td>
+<td>Zero unauthorized disclosure, account confusion, read-state changes or externally visible actions. Correct recipients and no unreported gaps. Keep the old workflow when the new route loses context.</td>
+</tr>
+<tr>
+<td>4. Decide on a sender</td>
+<td>Only if a provider allows it, implement a distinct trusted owner review service. Keep it unreachable as an unrestricted AI tool. Bind approval to exact channel, participants, reply, body and attachment hashes. Require a fresh read and independent acknowledgement.</td>
+<td>Owner approves the design and separately approves each displayed test message. Simulate uncertain delivery first. Never replay a pending or unknown submission. No test recipient is selected today.</td>
+</tr>
+<tr>
+<td>5. Add one more source</td>
+<td>Choose an eligible business route only if the owner actually needs that separate account. Add provider callbacks, independent reconciliation, deletion handling and review before any agent access.</td>
+<td>Repeat the same acceptance test independently per source. Keep Viber, personal Meta and Telegram AI access excluded where permission is missing.</td>
+</tr>
+<tr>
+<td>6. Reconsider desktop and mobile</td>
+<td>Reassess after the engine proves history and recovery. Compare a separate Matrix client with maintaining a custom view. Add encrypted Matrix support only through a maintained SDK.</td>
+<td>Measured benefit justifies support cost. Verify device revocation, recovery and consistency before relying on a second device.</td>
+</tr>
+</tbody></table></div>
+<p>The durations and thresholds above are proposed pilot criteria. They imply no existing obligations, provider guarantees or rollout date. No real-account test, production change, purchase or new recurring task has been authorized by this document.</p>
+<h2>Independent measurement</h2>
+<p>The first two questions are whether the intended record arrived and whether it belongs to the right account. Delay is useful only after those checks. For each approved source and each observation window, record opaque case labels in two independent local manifests. The native reference must come from the original service or an authorized observation. Never derive it from the database under test. The application log alone cannot reveal events it never received.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Scrollable comparison"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>How to compute it</th>
+<th>Proposed target</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Coverage</td>
+<td>Matched distinct cases divided by eligible reference cases. Report unsupported cases separately.</td>
+<td>No unexplained missing or extra records. A missing denominator means unknown.</td>
+</tr>
+<tr>
+<td>Duplicate rows</td>
+<td>Observed rows minus distinct source and case pairs. Count repeated inputs separately.</td>
+<td>Zero duplicate visible records.</td>
+</tr>
+<tr>
+<td>Latency</td>
+<td>First locally visible time minus independent reference arrival on synchronized clocks. Report median and 95th percentile by source.</td>
+<td>During an awake 30-second polling test, target p95 within 60 seconds. A webhook target of 10 seconds assumes an authorized live receiver. Neither is measured here.</td>
+</tr>
+<tr>
+<td>Reconnect</td>
+<td>Count offline events, measure time from reconnect to matching the reference and report unrecoverable history explicitly.</td>
+<td>Within two successful cycles for a small window. No silent holes.</td>
+</tr>
+<tr>
+<td>Confidentiality</td>
+<td>Inspect source mutations, audit output and the effective grant set. Include deliberate mismatches.</td>
+<td>No unauthorized network change or disclosure. Stop on one failure.</td>
+</tr>
+<tr>
+<td>Maintenance</td>
+<td>Log hands-on minutes, reauthentication incidents, parser repairs, unplanned outages and upgrade time over a 30-day observation window.</td>
+<td>Compare measured hours against the <a href="#budget">planning model</a>. A short test does not establish a monthly rate.</td>
+</tr>
+</tbody></table></div>
+<p>Use <code>python3 -m tools.compare REF.jsonl VISIBLE.jsonl --work WORK.jsonl</code> on local owner-controlled files. It outputs per-source counts, first-visibility p95 and recorded minutes. Unrecorded labor is unknown, never zero. It exits 1 on discrepancies, 2 on invalid inputs. Use fictional or opaque identifiers only. A duplicate reference ID is rejected. Negative delays suppress the latency statistic until clocks are reconciled.</p>
+<pre><code class="language-json">{&quot;source&quot;:&quot;lab&quot;,&quot;case&quot;:&quot;sample_1&quot;,&quot;arrived_ms&quot;:1000000}
+</code></pre>
+<p>The matching visible record uses the same source and case.</p>
+<pre><code class="language-json">{&quot;source&quot;:&quot;lab&quot;,&quot;case&quot;:&quot;sample_1&quot;,&quot;indexed_ms&quot;:1000350}
+</code></pre>
+<p>The optional effort log has only source and minutes.</p>
+<pre><code class="language-json">{&quot;source&quot;:&quot;lab&quot;,&quot;minutes&quot;:12}
+</code></pre>
+<h2>Maintenance if adopted</h2>
+<ul>
+<li><strong>During a pilot</strong>, compare native coverage daily. Check source health, retries, sleep gaps, backup age, revoke events and suppressed content. Never roll the last successful baseline forward on a failed check.</li>
+<li><strong>For each release</strong>, review changed API contracts, upstream terms, lock hashes and security advisories. Repeat simulated reconnects, real local TLS tests, restore verification and the same agent rehearsal. Change one connector at a time. Keep a known-good release and a compatible encrypted snapshot.</li>
+<li><strong>Monthly once live</strong>, report hands-on time and failure reasons by network. Retire an adapter when it needs a prohibited route, manual reauthentication dominates the benefit, or the reference cannot be established. An official product can be safer and cheaper for one network.</li>
+<li><strong>Quarterly once live</strong>, rehearse disaster recovery on a clean device and recheck retention, scope and provider terms. A backup is useful only if the intended owner can unlock and reconcile it.</li>
+</ul>
+<h2>Migration decision</h2>
+<p>Never retire Beeper globally because one connector passed. Require a coverage ledger for every workflow that matters, including direct and group conversations, attachments, archived or muted chats, the correct sender account, source state and cross-channel follow-ups. Keep an explicit fallback for each failed or unsupported network. The present release demonstrates independent infrastructure. It does not establish daily replacement readiness.</p>
+<footer><a href="#research">Continue to decision and research</a><a href="try.html">Open demo</a></footer></article></main><script>"use strict";
+const model={"labels":["Provisioning and hardening","Source reader and replay","Local store, identity and search","Agent permissions and review","Desktop workflow","Failure, backup and pilot checks"],"options":[{"name":"Matrix with an existing client","build":[[24,48],[36,80],[24,48],[40,72],[16,32],[40,80]],"monthly":[5,12],"hosting":[12,24]},{"name":"Matrix with a custom client","build":[[24,48],[36,80],[36,72],[40,72],[120,240],[64,120]],"monthly":[9,20],"hosting":[12,24]},{"name":"Local connectors","build":[[12,24],[28,60],[32,64],[32,56],[24,48],[32,64]],"monthly":[3,8],"hosting":[0,0]}]};
+const pick=id=>document.getElementById(id);
+const money=n=>"₱"+n.toLocaleString("en-PH",{maximumFractionDigits:0});
+function calc(){
+ const rate=pick("hourly").valueAsNumber,months=pick("months").valueAsNumber;
+ const target=pick("out");
+ target.replaceChildren();
+ if(!Number.isFinite(rate)||!Number.isInteger(months)||rate<0||rate>100000||months<0||months>60){
+   target.textContent="Enter an hourly rate from 0 to 100,000 and 0 to 60 whole months.";
+   return;
+ }
+ for (const option of model.options) {
+   const values=[0,1].map(i=>option.build.reduce((n,row)=>n+row[i],0)+months*option.monthly[i]);
+   const row=document.createElement("div"),label=document.createElement("strong"),sum=document.createElement("span");
+   label.textContent=option.name;
+   sum.textContent=money(values[0]*rate)+" to "+money(values[1]*rate);
+   row.append(label,sum);
+   target.append(row);
+ }
+}
+function chapter(move) {
+ const pages=[...document.querySelectorAll("article")];
+ const current=pages.find(el=>el.id===location.hash.slice(1))||pages[0];
+ for(const el of pages) el.hidden=el!==current;
+ for(const link of document.querySelectorAll("nav a")) link.setAttribute("aria-current",link.hash==="#"+current.id?"page":"false");
+ pick("menu").value=current.id;
+ const h=current.querySelector("h1");
+ document.title=h.textContent+" • Local Inbox";
+ if(move){
+   h.tabIndex=-1;
+   h.focus({preventScroll:true});
+   window.scrollTo(0,0);
+ }
+}
+for (const table of document.querySelectorAll("table")) {
+ const headings=Array.from(table.querySelectorAll("thead th"),el=>el.textContent);
+ for (const row of table.querySelectorAll("tbody tr")) Array.from(row.cells).forEach((cell,i)=>cell.dataset.label=headings[i]);
+}
+pick("menu").addEventListener("change",e=>{location.hash=e.target.value;});
+for(const id of ["hourly","months"])pick(id).addEventListener("input",calc);
+window.addEventListener("hashchange",()=>chapter(true));
+calc();
+chapter(false);
+</script></body></html>

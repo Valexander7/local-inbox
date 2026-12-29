@@ -1,0 +1,39 @@
+{
+  "object": "whatsapp_business_account",
+  "entry": [
+    {
+      "id": "10000000001",
+      "changes": [
+        {
+          "field": "messages",
+          "value": {
+            "messaging_product": "whatsapp",
+            "metadata": {
+              "phone_number_id": "300000003"
+            },
+            "messages": [
+              {
+                "from_user_id": "ZZ.100010001",
+                "id": "wamid.local.A",
+                "timestamp": "1798537500",
+                "type": "text",
+                "text": {
+                  "body": "Could I collect the blue notebooks on Friday?"
+                }
+              },
+              {
+                "from_user_id": "ZZ.100010001",
+                "id": "wamid.local.B",
+                "timestamp": "1798537730",
+                "type": "text",
+                "text": {
+                  "body": "I can be there before lunch."
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

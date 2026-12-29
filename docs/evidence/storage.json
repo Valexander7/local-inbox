@@ -1,0 +1,9 @@
+[
+  {
+    "basis": "notice review",
+    "license": "Zlib",
+    "name": "sqlcipher3",
+    "source": "https://pypi.org/project/sqlcipher3/0.7.0/",
+    "version": "0.7.0"
+  }
+]

@@ -1,0 +1,29 @@
+{
+  "backup_items": 24000,
+  "backup_mismatches": 0,
+  "batch_ms": {
+    "max": 19.896,
+    "p50": 11.046,
+    "p95": 13.397,
+    "p99": 16.115
+  },
+  "cadence_seconds": 0.0,
+  "cycles": 300,
+  "database_reopens": 10,
+  "disconnects": 8,
+  "distinct_found": 24000,
+  "driver": "sqlcipher3 0.7.0",
+  "elapsed_seconds": 5.641,
+  "first_retry_ms_p95": 16.37,
+  "largest_count_mismatch": 0,
+  "missing": 0,
+  "platform": "darwin-arm64",
+  "recovered_on_first_retry": 8,
+  "replays_suppressed": 1497,
+  "runtime": "3.13.15",
+  "search_ms_p95": 9.541,
+  "size": 80,
+  "transport": "synthetic Twilio GET replies, no network",
+  "unexpected": 0,
+  "unique_expected": 24000
+}
