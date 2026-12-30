@@ -1,37 +1,78 @@
-# Local Inbox
+# One inbox for everything
 
-Search conversations from several messaging services in one inbox and save replies on your own device. Local Inbox is an independent, MIT-licensed prototype for a local alternative to Beeper.
+**Local Inbox** lets your AI agent search across all the chats you choose to share. Ask once, even if you forget which app the message was in. Your agent can check the original conversations and draft a reply for you to review.
 
-**The demo uses made-up conversations.** It runs offline, connects to no accounts and cannot send messages. Keep your existing apps for real chats.
+**Try it offline.** The prototype includes nine sample chats across Matrix, Messenger Page, WhatsApp Business, Android SMS and business SMS. It connects to no live accounts and cannot send messages.
 
-[Try it offline](#try-it-offline) · [Start contributing](CONTRIBUTING.md) · [Architecture](docs/architecture.md) · [Roadmap](docs/roadmap.md)
+[Try the demo](#try-it-offline) · [Connect an agent](#connect-an-agent) · [Start contributing](#where-to-help) · [Roadmap](docs/roadmap.md)
 
-![Local Inbox showing sample Matrix, WhatsApp Business, Messenger Page and SMS chats beside a conversation about a meeting time](docs/inbox.png)
+## How an agent works across chats
+
+> Can two more people join the workshop? Check my chats and draft a reply.
+
+A search for `workshop` finds two conversations. Reading the surrounding messages changes what the agent can safely say.
+
+| Conversation | What the messages tell us |
+| --- | --- |
+| [Messenger Page](fixtures/page.json) · Robin Tan | Robin asks whether beginners can join, then asks if there is room for two. |
+| [Matrix](fixtures/matrix.json) · Saturday crew | The group mentions twelve chairs in the hall and eight confirmed attendees. |
+
+Twelve chairs and eight attendees might suggest four free seats. The messages don't confirm that these are the same workshop or that bookings are open. The agent can flag that gap and save this draft in Robin's Messenger thread.
+
+> Thanks for asking! Let me check whether we have two spots left before I confirm.
+
+Local Inbox provides the tools. Your agent interprets the messages and writes the draft. The offline demo lets you follow the same steps yourself without an AI model.
 
 ## Try it offline
 
-1. Choose **Code → Download ZIP** on GitHub and unzip the folder. You can also clone the repository.
-2. Open [docs/try.html](docs/try.html) from that folder in your browser. No installation is needed.
-3. Search for **side entrance**, open **Studio planning** and save a sample reply. Return to the chat list if you're on a narrow screen. Select **Drafts** to find your reply. Reloading clears browser drafts.
+1. [Download the project ZIP](https://github.com/Valexander7/local-inbox/archive/refs/heads/main.zip), unzip it and open [docs/try.html](docs/try.html) in your browser. No installation or sign-in is needed.
+2. Search for **workshop**. Read **Saturday crew**, then open **Robin Tan**. On a phone, use **Back to chats** to switch conversations.
+3. Type a sample reply and choose **Save draft**. Return to the list and open **Drafts**. Reloading the page clears browser drafts.
+
+![Local Inbox showing sample conversations across five sources, with a Matrix chat about a changed meeting time open](docs/inbox.png)
+
+## Connect an agent
+
+Use the [command line](docs/api.md#use-the-cli) or [JSON protocol](docs/api.md#serve-a-scoped-session). For a client that supports the Model Context Protocol (MCP), install the [optional dependencies](docs/operations.md#optional-private-and-mcp-build), run `./linbox demo` and configure the client to launch the full path to `linbox` with the argument `mcp`.
+
+The sample inbox starts read-only. Add `--permit-drafts` to let the agent save drafts. It cannot send messages or mark them as read.
+
+| Agent task | [MCP tools](docs/api.md#mcp-option) |
+| --- | --- |
+| Check which sources are current and which chats are visible | `inbox_status`, `inbox_chats` |
+| Find matching messages and read each conversation in context | `inbox_search`, `inbox_read` |
+| Catch up on changes since the last check | `inbox_delta` |
+| Review local drafts or save one with permission | `inbox_drafts`, `inbox_draft` |
+
+In a [private session](docs/api.md#mcp-option), the agent starts with **no chats**. Grant access with `--allow-chat` for each approved conversation. Local Inbox makes no model calls. Check where your AI client sends tool results before sharing private data.
 
 ## Run the code
 
-On macOS or Linux, use Python 3.11 or newer with SQLite. The basic demo needs no extra Python packages. From a terminal, run
+Use Python 3.11 or newer with SQLite on macOS or Linux. The sample inbox needs no extra Python packages.
 
 ```sh
 git clone https://github.com/Valexander7/local-inbox.git
 cd local-inbox
+./linbox demo
+printf '%s\n' '{"v":1,"op":"search","query":"workshop"}' | ./linbox agent
+```
+
+The search returns one match from each of the two conversations above. Use the `chat` ID from each result to [read the available context](docs/api.md#serve-a-scoped-session).
+
+For a second example, run the [scripted agent demo](tools/johnos_demo.py) and the project checks.
+
+```sh
 python3 -m tools.johnos_demo
 make check
 ```
 
-The Python demo creates a temporary inbox. Expect nine chats, one search match, one saved draft and zero network submissions. The checks use Make. Without Make, run `python3 -m unittest discover -s tests -t . -q` for the unit tests.
+The script creates a temporary inbox, finds the message about the side entrance and reads five messages in **Studio planning**. It repeats the same draft request and verifies that only one draft was saved. Nothing is sent. Without Make, run `python3 -m unittest discover -s tests -t . -q` for the unit tests.
 
-To keep working with the samples, run `./linbox demo` and `./linbox chats`. On a Mac with Swift installed, run `make desktop` and `./linbox desktop`. Both store sample data locally in plain text. Use fictional messages only.
+The CLI demo stores sample data locally in plain text. Use fictional messages only. For the native Mac demo, install Swift and run `make desktop` followed by `./linbox desktop`.
 
 ## Where to help
 
-The next milestone is to spot missing or repeated messages after a connection drops. The [contributor guide](CONTRIBUTING.md) has small tasks you can reproduce without a phone, account or API key. The [test results](docs/results.md) show which checks already pass and what still needs evidence.
+Help make the answers dependable. [Test overlapping Matrix history after a reconnect](https://github.com/Valexander7/local-inbox/issues/4) or [check what an agent can still see after access is revoked](https://github.com/Valexander7/local-inbox/issues/5). Both tasks use invented messages. See the [contributor guide](CONTRIBUTING.md), [open issues](https://github.com/Valexander7/local-inbox/issues) and [test results](docs/results.md).
 
 ## What is usable
 
@@ -52,4 +93,4 @@ The next milestone is to spot missing or repeated messages after a connection dr
 | Agent commands and MCP | [API contract](docs/api.md) and [end-to-end example](tools/johnos_demo.py) |
 | Results and next decision | [Measured results](docs/results.md) and [maintenance roadmap](docs/roadmap.md) |
 
-Original project code and documentation use the [MIT License](LICENSE). Third-party software and messaging platforms keep their own terms. Local Inbox has no affiliation with Beeper.
+Local Inbox is an independent, local-first prototype for a Beeper alternative. The code and documentation use the [MIT License](LICENSE). Third-party software and messaging platforms keep their own terms. Local Inbox has no affiliation with Beeper.
