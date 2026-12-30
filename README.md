@@ -1,24 +1,37 @@
 # Local Inbox
 
-An independent, local-first messaging prototype for a single owner and explicitly scoped AI tools. It reads approved test sources, stores messages locally, searches, and saves drafts. **There is no real send operation.** Nothing connects to Beeper.
+Search conversations from several messaging services in one inbox and save replies on your own device. Local Inbox is an independent, MIT-licensed prototype for a local alternative to Beeper.
 
-[Open the offline demo](docs/try.html) · [Read the full report](docs/report.html) · [Inspect the architecture](docs/architecture.svg)
+**The demo uses made-up conversations.** It runs offline, connects to no accounts and cannot send messages. Keep your existing apps for real chats.
 
-## Try it with no account
+[Try it offline](#try-it-offline) · [Start contributing](CONTRIBUTING.md) · [Architecture](docs/architecture.md) · [Roadmap](docs/roadmap.md)
 
-Open the demo in a browser to explore the sample conversations. It makes no network requests. Browser drafts disappear on reload. The Mac demo and CLI use plain synthetic data stored on this device. Do not enter private messages in a demo.
+![Local Inbox showing sample Matrix, WhatsApp Business, Messenger Page and SMS chats beside a conversation about a meeting time](docs/inbox.png)
 
-With Python 3.11 or later and SQLite, run from this folder.
+## Try it offline
+
+1. Choose **Code → Download ZIP** on GitHub and unzip the folder. You can also clone the repository.
+2. Open [docs/try.html](docs/try.html) from that folder in your browser. No installation is needed.
+3. Search for **side entrance**, open **Studio planning** and save a sample reply. Return to the chat list if you're on a narrow screen. Select **Drafts** to find your reply. Reloading clears browser drafts.
+
+## Run the code
+
+On macOS or Linux, use Python 3.11 or newer with SQLite. The basic demo needs no extra Python packages. From a terminal, run
 
 ```sh
+git clone https://github.com/Valexander7/local-inbox.git
+cd local-inbox
 python3 -m tools.johnos_demo
-./linbox demo
-./linbox chats
-printf '%s' 'side entrance' | ./linbox search
 make check
 ```
 
-To launch the Mac demo, use `make desktop` and `./linbox desktop`, or open the supplied Mac launcher. The application uses a restricted WebKit view talking to the local engine over a pipe. No local web server is required.
+The Python demo creates a temporary inbox. Expect nine chats, one search match, one saved draft and zero network submissions. The checks use Make. Without Make, run `python3 -m unittest discover -s tests -t . -q` for the unit tests.
+
+To keep working with the samples, run `./linbox demo` and `./linbox chats`. On a Mac with Swift installed, run `make desktop` and `./linbox desktop`. Both store sample data locally in plain text. Use fictional messages only.
+
+## Where to help
+
+The next milestone is to spot missing or repeated messages after a connection drops. The [contributor guide](CONTRIBUTING.md) has small tasks you can reproduce without a phone, account or API key. The [test results](docs/results.md) show which checks already pass and what still needs evidence.
 
 ## What is usable
 
@@ -39,4 +52,4 @@ To launch the Mac demo, use `make desktop` and `./linbox desktop`, or open the s
 | Agent commands and MCP | [API contract](docs/api.md) and [end-to-end example](tools/johnos_demo.py) |
 | Results and next decision | [Measured results](docs/results.md) and [maintenance roadmap](docs/roadmap.md) |
 
-Original project code and documentation use the [MIT License](LICENSE). Third-party software and messaging platforms keep their own terms. No production migration, auto-start item, public endpoint or hosted repository is configured.
+Original project code and documentation use the [MIT License](LICENSE). Third-party software and messaging platforms keep their own terms. Local Inbox has no affiliation with Beeper.

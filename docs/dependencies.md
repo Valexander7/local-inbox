@@ -1,6 +1,6 @@
 # Code, licenses and reuse
 
-**The original Local Inbox source and documentation use the [MIT license](../LICENSE).** This is a source-only project that uses standard protocols and separately installed libraries. It incorporates no Beeper application code, proprietary assets, production configuration, provider SDK credentials or copied bridge implementation. No public repository or software distribution has been created.
+**The original Local Inbox source and documentation use the [MIT license](../LICENSE).** This is a source-only project that uses standard protocols and separately installed libraries. It incorporates no Beeper application code, proprietary assets, production configuration, provider SDK credentials or copied bridge implementation.
 
 The [MIT terms](https://opensource.org/license/mit) are a simple fit for original code using these interfaces. Preserve the copyright and permission notice. The grant covers the original work here, including the synthetic examples. It cannot relicense another project, turn a service contract into an open license or permit use of a third party's name or artwork.
 
@@ -39,4 +39,4 @@ The [GitHub metadata snapshot](evidence/upstream.json) lists 29 repositories wit
 
 Keep upstream license and notice files with any redistributed component. Respect source and modification obligations. For example, the [GNU AGPL v3 network provision](https://opensource.org/license/agpl-v3) matters for modified covered programs made available for remote interaction. Running a service separately simplifies review, but process boundaries alone do not decide copyright obligations. Review the exact version, modifications, linking, distribution and service terms. Never assume an exception written for another company. No third-party binaries, service trademarks or commercial grants are conveyed by the project license.
 
-Before publishing, review the repository for real data and local identifiers, decide on a project name, sign release artifacts if needed and obtain the owner's explicit approval. The local source includes no personal inbox export.
+Before publishing a release, review the files and commit history for private data and local identifiers. Keep personal inbox exports out of the source tree.

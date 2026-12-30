@@ -59,7 +59,7 @@ class Links(HTMLParser):
 
 
 def main():
-    for p in [ROOT / "README.md", *DOCS.glob("*.md")]:
+    for p in [ROOT / "README.md", ROOT / "CONTRIBUTING.md", *DOCS.glob("*.md")]:
         body = p.read_text()
         check(
             len(body) > 500 and not any(d in body for d in ("\u2014", "\u2013")),

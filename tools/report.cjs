@@ -46,7 +46,7 @@ const html='<!doctype html><html lang="en"><head><meta charset="utf-8">'+
  '<aside><header><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v14H9l-5 4zm4 5h8m-8 4h5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>Local Inbox</strong></header>'+
  '<p>Research and build notes<br>29 December 2026</p><nav aria-label="Chapters">'+nav+'</nav>'+
  '<select id="menu" aria-label="Chapter">'+menu+'</select><a class="demo" href="try.html">Open sample inbox</a></aside>'+
- '<main><div class="edition"><span>Private prototype</span><span>Version 0.1.0</span></div>'+sections+
+ '<main><div class="edition"><span>Local Inbox prototype</span><span>Version 0.1.0</span></div>'+sections+
  '</main><script>'+js+'</script></body></html>\n';
 const dest=path.join(dir,"report.html");
 if(process.argv.includes("--check")){
