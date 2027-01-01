@@ -27,6 +27,24 @@ class ValidationTests(unittest.TestCase):
         )
         self.assertIsNone(r["sources"][0]["maintenance_minutes"])
 
+    def test_duplicate_cannot_hide_missing_message_from_another_source(self):
+        reference = [
+            {"source": "alpha", "case": "shared", "arrived_ms": 1000},
+            {"source": "beta", "case": "shared", "arrived_ms": 1000},
+        ]
+        indexed = [
+            {"source": "alpha", "case": "shared", "indexed_ms": 1010},
+            {"source": "alpha", "case": "shared", "indexed_ms": 1020},
+        ]
+
+        report = compare(reference, indexed)
+
+        self.assertFalse(report["reference_match"])
+        counts = {
+            row["source"]: (row["duplicates"], row["missing"]) for row in report["sources"]
+        }
+        self.assertEqual(counts, {"alpha": (1, 0), "beta": (0, 1)})
+
     def test_skew(self):
         self.indexed[0]["indexed_ms"] = 999
         r = compare(self.reference, self.indexed)
