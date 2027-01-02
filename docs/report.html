@@ -918,6 +918,70 @@ make verify PYTHON=.venv/bin/python
 <li><strong>Interface.</strong> Node 24 or newer with the checked-in lock. Run <code>npm ci --ignore-scripts --no-audit --no-fund</code>, then provision Playwright&#39;s Chromium and WebKit test engines and run <code>make ui</code>. It uses an isolated context, blocks external requests and verifies mobile, tablet, keyboard, search and draft behavior. The report rebuild uses <code>npm run report</code>. The application itself has no Node runtime dependency.</li>
 <li><strong>Reliability.</strong> Run <code>python -m tools.exercise --encrypted</code> in the private environment. Use the explicit parameters in <a href="#results">measured results</a> for the paced run. The script never touches any account. It closes and reopens the database and checks exact expected IDs against the restored backup.</li>
 </ul>
+<h2>Single Matrix room pilot checklist</h2>
+<ul>
+<li><input disabled="" type="checkbox"> Record owner approval, dedicated test account,
+private unencrypted room, participants, permitted
+data, device and seven-day test window.</li>
+<li><input disabled="" type="checkbox"> Verify HTTPS, lawful scope and reader credentials.</li>
+<li><input disabled="" type="checkbox"> Independently count eligible events using the
+original service and opaque case identifiers.</li>
+<li><input disabled="" type="checkbox"> Compare history, duplicates, delayed events,
+participant name changes and missing media.</li>
+<li><input disabled="" type="checkbox"> Test offline operation, restart and reconnect.</li>
+<li><input disabled="" type="checkbox"> Record recovery time, omissions and unknown gaps.</li>
+<li><input disabled="" type="checkbox"> Preserve the previous checkpoint if gaps remain.</li>
+<li><input disabled="" type="checkbox"> Stop on unauthorized disclosure or source mutation.</li>
+<li><input disabled="" type="checkbox"> Mark fewer than 100 eligible events as inconclusive.</li>
+</ul>
+<p>Keep production accounts separate and automated replies
+disabled.</p>
+<h3>Fictional example</h3>
+<div class="scroll" role="region" tabindex="0" aria-label="Scrollable comparison"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Room</td>
+<td>sample-room</td>
+</tr>
+<tr>
+<td>Test window</td>
+<td>7 days</td>
+</tr>
+<tr>
+<td>Eligible events</td>
+<td>105</td>
+</tr>
+<tr>
+<td>Matched events</td>
+<td>104</td>
+</tr>
+<tr>
+<td>Duplicate rows</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Missing events</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Reconnect</td>
+<td>Two successful cycles</td>
+</tr>
+<tr>
+<td>Unresolved gap</td>
+<td>case-105</td>
+</tr>
+<tr>
+<td>Outcome</td>
+<td>Not passed</td>
+</tr>
+</tbody></table></div>
+<p>This example is fictional, not a live test result.</p>
 <footer><a href="#dependencies">Continue to license inventory</a><a href="try.html">Open demo</a></footer></article>
 <article id="dependencies" aria-label="License inventory"><h1>Code, licenses and reuse</h1>
 <p><strong>The original Local Inbox source and documentation use the <a href="../LICENSE">MIT license</a>.</strong> This is a source-only project that uses standard protocols and separately installed libraries. It incorporates no Beeper application code, proprietary assets, production configuration, provider SDK credentials or copied bridge implementation.</p>
