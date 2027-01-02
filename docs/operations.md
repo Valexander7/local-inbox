@@ -127,6 +127,7 @@ A local release can be generated once from a clean Git checkout with `python3 -m
 - **Matrix.** Use a separate CPython 3.13 environment with `tools/synapse-lab.lock` and wheel-only, hash-checked installation. Run `python -m tools.synapse_lab`. This is an isolated compatibility fixture. It opens a temporary private Unix socket with no TCP listener, disables federation, creates a dummy owner and empty private room, and changes only the room name. Do not copy its registration settings into a deployed server. Choose a currently supported, patched release for production.
 - **Interface.** Node 24 or newer with the checked-in lock. Run `npm ci --ignore-scripts --no-audit --no-fund`, then provision Playwright's Chromium and WebKit test engines and run `make ui`. It uses an isolated context, blocks external requests and verifies mobile, tablet, keyboard, search and draft behavior. The report rebuild uses `npm run report`. The application itself has no Node runtime dependency.
 - **Reliability.** Run `python -m tools.exercise --encrypted` in the private environment. Use the explicit parameters in [measured results](results.md) for the paced run. The script never touches any account. It closes and reopens the database and checks exact expected IDs against the restored backup.
+
 ## Single Matrix room pilot checklist
 
 - [ ] Record owner approval, dedicated test account,
@@ -161,10 +162,3 @@ disabled.
 | Outcome | Not passed |
 
 This example is fictional, not a live test result.
-
-
-
-
-
-
-
